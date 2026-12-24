@@ -9,10 +9,9 @@
   <meta name="apple-mobile-web-app-title" content="يومية يسمين" />
   <meta name="description" content="تطبيق بسيط لإدارة مزرعة دجاج تسمين (يومية يسمين + إعداد الدورة + الوزن الأسبوعي كوب 500) يعمل بدون إنترنت." />
   <title>يومية يسمين - إدارة مزرعة تسمين</title>
-  <link id="app-icon-link" rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
-  <link id="manifest-link" rel="manifest" href="./manifest.json" />
+  <link id="app-icon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23166534'/%3E%3Ccircle cx='96' cy='96' r='68' fill='%23f8faf7'/%3E%3Cpath d='M96 48c-16 0-28 12-28 28 0 6 2 11 5 16-9 6-15 16-15 28 0 18 17 30 38 30s38-12 38-30c0-12-6-22-15-28 3-5 5-10 5-16 0-16-12-28-28-28z' fill='%23166534'/%3E%3Ccircle cx='86' cy='73' r='4.5' fill='%23fff'/%3E%3Ccircle cx='106' cy='73' r='4.5' fill='%23fff'/%3E%3Cpath d='M90 83l6 8 6-8z' fill='%23f59e0b'/%3E%3Crect x='72' y='112' width='48' height='8' rx='4' fill='%23dcfce7'/%3E%3Crect x='72' y='126' width='36' height='7' rx='3.5' fill='%23dcfce7'/%3E%3C/svg%3E" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23166534'/%3E%3Ccircle cx='96' cy='96' r='68' fill='%23f8faf7'/%3E%3Cpath d='M96 48c-16 0-28 12-28 28 0 6 2 11 5 16-9 6-15 16-15 28 0 18 17 30 38 30s38-12 38-30c0-12-6-22-15-28 3-5 5-10 5-16 0-16-12-28-28-28z' fill='%23166534'/%3E%3Ccircle cx='86' cy='73' r='4.5' fill='%23fff'/%3E%3Ccircle cx='106' cy='73' r='4.5' fill='%23fff'/%3E%3Cpath d='M90 83l6 8 6-8z' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link id="manifest-link" rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22%D9%8A%D9%88%D9%85%D9%8A%D8%A9%20%D9%8A%D8%B3%D9%85%D9%8A%D9%86%22%2C%22short_name%22%3A%22%D9%8A%D9%88%D9%85%D9%8A%D8%A9%20%D9%8A%D8%B3%D9%85%D9%8A%D9%86%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22dir%22%3A%22rtl%22%2C%22lang%22%3A%22ar%22%2C%22background_color%22%3A%22%23f8faf7%22%2C%22theme_color%22%3A%22%23166534%22%7D" />
   <style>
     :root {
       --bg: #f4f7f3;
@@ -449,48 +448,6 @@
       cursor: not-allowed;
     }
 
-    .day-nav.is-done {
-      border-color: #15803d;
-      background: #f0fdf4;
-    }
-
-    .day-label-row {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .day-done-badge {
-      display: none;
-      align-items: center;
-      gap: 3px;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      background: #16a34a;
-      color: #fff;
-    }
-
-    .day-done-badge.show {
-      display: inline-flex;
-    }
-
-    .finish-day-card {
-      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
-      border: 2px solid #16a34a;
-    }
-
-    .finish-day-meta {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #14532d;
-      margin-bottom: 10px;
-      text-align: center;
-    }
-
     /* Dynamic Item Cards (Feed / Medicine) */
     .item-card {
       background: #f9fbf9;
@@ -833,166 +790,6 @@
       font-size: 0.9rem;
       color: var(--primary);
     }
-    .chat-box {
-      max-height: 460px;
-    }
-    .chat-msg.loading {
-      background: var(--surface-soft);
-      border: 1.5px dashed var(--border-strong);
-      color: var(--text-muted);
-      font-weight: 700;
-      font-style: normal;
-      width: auto;
-      max-width: 90%;
-    }
-    .chat-msg.error {
-      background: var(--danger-soft);
-      border: 1.5px solid #f87171;
-      color: #7f1d1d;
-      width: 100%;
-      max-width: 100%;
-      font-weight: 700;
-    }
-    .chat-msg strong {
-      font-weight: 900;
-      color: var(--primary);
-    }
-    .chat-msg.user strong {
-      color: #fff;
-    }
-    .chat-msg.error strong {
-      color: #991b1b;
-    }
-    .chat-msg-body {
-      white-space: pre-wrap;
-      word-wrap: break-word;
-    }
-    .src-tag.gemini {
-      background: #dcfce7;
-      color: #14532d;
-    }
-    .src-tag.offline {
-      background: #fef3c7;
-      color: #92400e;
-    }
-    .src-tag.err {
-      background: #fee2e2;
-      color: #991b1b;
-    }
-    .chat-status-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 10px;
-      margin-bottom: 10px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--text-muted);
-    }
-    .chat-status-bar.online {
-      background: #f0fdf4;
-      border-color: #86efac;
-      color: #14532d;
-    }
-    .vet-settings-grid {
-      display: grid;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .vet-check-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
-    }
-    .vet-check-row input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      min-height: 20px;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
-    .source-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .source-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.86rem;
-    }
-    .source-item-main {
-      flex: 1;
-      min-width: 0;
-    }
-    .source-item-title {
-      font-weight: 800;
-      color: var(--text);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .source-item-meta {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 2px;
-    }
-    .type-pill {
-      display: inline-block;
-      padding: 1px 6px;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-    .type-pill.pdf {
-      background: #fee2e2;
-      color: #991b1b;
-    }
-    .source-del-btn {
-      min-width: 36px;
-      min-height: 36px;
-      border-radius: 8px;
-      border: 1px solid #fca5a5;
-      background: var(--danger-soft);
-      color: var(--danger);
-      font-weight: 900;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .key-toggle-btn {
-      min-width: 44px;
-      min-height: 48px;
-      padding: 0 10px;
-      border: 2px solid var(--border);
-      border-radius: var(--radius-sm);
-      background: #fff;
-      cursor: pointer;
-      font-size: 1.05rem;
-      flex-shrink: 0;
-    }
 
     .nav-btn {
       background: none;
@@ -1281,20 +1078,12 @@
           </button>
           <input type="file" id="input-import-file" class="hidden-input" accept=".json,application/json" />
         </div>
-        <div class="btn-row" style="margin-top: 10px;">
-          <button type="button" class="btn btn-amber" id="btn-share-report">
-            إرسال تقرير الدورة (للقراءة فقط)
-          </button>
-          <button type="button" class="btn btn-outline" id="btn-export-report">
-            تحميل التقرير (HTML)
-          </button>
-        </div>
         <div style="margin-top: 12px;">
           <button type="button" class="btn btn-danger btn-block btn-sm" id="btn-reset-cycle">
             بدء دورة جديدة (مسح البيانات الحالية)
           </button>
         </div>
-        <div class="helper-text" id="backup-info">التقرير للقراءة فقط يعرض ملخص الدورة والأوزان واليوميات بدون أي تعديل وبدون مفتاح الذكاء الاصطناعي — مناسب لإرساله عبر واتساب لأي شخص للاطلاع.</div>
+        <div class="helper-text" id="backup-info">احتفظ بنسخة احتياطية بشكل دوري لعدم فقدان السجلات عند تغيير الهاتف.</div>
       </div>
 
       <div class="card" id="install-card">
@@ -1313,13 +1102,10 @@
 
     <!-- ==================== PAGE 2: DAILY SHEET ==================== -->
     <section id="page-daily" class="page active">
-      <div class="day-nav no-print" id="day-nav-bar">
+      <div class="day-nav no-print">
         <button type="button" id="btn-prev-day" aria-label="اليوم السابق">&#8594;</button>
         <div class="day-center">
-          <div class="day-label-row">
-            <div class="day-label" id="nav-day-label">اليوم 1</div>
-            <span class="day-done-badge" id="nav-day-done-badge">✓ مكتمل</span>
-          </div>
+          <div class="day-label" id="nav-day-label">اليوم 1</div>
           <div class="day-date" id="nav-day-date">—</div>
         </div>
         <button type="button" id="btn-next-day" aria-label="اليوم التالي">&#8592;</button>
@@ -1518,7 +1304,7 @@
             تحميل صورة اليومية
           </button>
           <button type="button" class="btn btn-amber" id="btn-share-daily">
-            إرسال صورة اليومية مباشرة
+            إرسال / مشاركة
           </button>
         </div>
         <div class="btn-row" style="margin-top:8px;">
@@ -1532,21 +1318,6 @@
         <div class="share-preview-box" id="daily-preview-wrap" style="display:none;">
           <div style="font-size:0.85rem; font-weight:700; color:var(--primary); margin-bottom:6px;">معاينة صورة اليومية الجاهزة للإرسال</div>
           <img id="daily-preview-img" alt="معاينة يومية يسمين" />
-        </div>
-      </div>
-
-      <!-- Finish Day & Move to Next Day -->
-      <div class="card finish-day-card no-print" id="finish-day-card">
-        <div class="finish-day-meta" id="finish-day-meta">
-          بعد الانتهاء من كتابة يومية اليوم اضغط بالأسفل لحفظها والانتقال لليوم التالي.
-        </div>
-        <button type="button" class="btn btn-primary btn-block" id="btn-finish-day" style="font-size:1.06rem; min-height:52px;">
-          ✅ تم اليوم — انتقال لليوم التالي
-        </button>
-        <div class="btn-row" id="unfinish-day-wrap" style="display:none; margin-top:8px;">
-          <button type="button" class="btn btn-outline btn-sm btn-block" id="btn-unfinish-day">
-            إلغاء علامة «مكتمل» لهذا اليوم
-          </button>
         </div>
       </div>
     </section>
@@ -1590,32 +1361,6 @@
             </thead>
             <tbody id="weekly-table-body"></tbody>
           </table>
-        </div>
-      </div>
-
-      <!-- Share / Download Weekly Cobb 500 Image -->
-      <div class="card no-print">
-        <h3 class="card-title">
-          تحميل وإرسال شيت الوزن الأسبوعي
-          <span class="badge">صورة PNG مباشرة</span>
-        </h3>
-        <div class="btn-row">
-          <button type="button" class="btn btn-amber" id="btn-share-weekly">
-            إرسال صورة الوزن مباشرة
-          </button>
-          <button type="button" class="btn btn-primary" id="btn-download-weekly-img">
-            تحميل صورة الوزن
-          </button>
-        </div>
-        <div class="btn-row" style="margin-top:8px;">
-          <button type="button" class="btn btn-outline btn-sm" id="btn-print-weekly">
-            طباعة / PDF
-          </button>
-        </div>
-        <div class="helper-text" id="weekly-share-hint">يرسل صورة جدول الوزن الأسبوعي مباشرة إلى واتساب أو تليجرام دون حفظها على جهازك (على روابط HTTPS).</div>
-        <div class="share-preview-box" id="weekly-preview-wrap" style="display:none;">
-          <div style="font-size:0.85rem; font-weight:700; color:var(--primary); margin-bottom:6px;">معاينة صورة الوزن الأسبوعي — يمكنك الضغط مطولًا عليها لحفظها أو إرسالها</div>
-          <img id="weekly-preview-img" alt="معاينة شيت الوزن الأسبوعي" />
         </div>
       </div>
     </section>
@@ -1773,14 +1518,9 @@
       <!-- Veterinary Smart Chat -->
       <div class="card">
         <h2 class="card-title">
-          شات المساعد البيطري الذكي
+          شات المساعد البيطري (من ملفاتك على Drive)
           <span class="badge" id="kb-count-badge">10 مراجع</span>
         </h2>
-
-        <div class="chat-status-bar" id="chat-status-bar">
-          <span id="chat-mode-indicator">🟡 وضع البحث المحلي (بدون إنترنت)</span>
-          <span id="chat-pdf-indicator" style="display:none;"></span>
-        </div>
 
         <div class="chip-row" id="vet-chips">
           <button type="button" class="q-chip" data-q="النيوكاسل">النيوكاسل</button>
@@ -1806,82 +1546,30 @@
         </div>
 
         <div class="chat-box" id="vet-chat-box">
-          <div class="chat-msg bot">
-            <div class="chat-msg-body">مرحبًا! هذا المساعد البيطري المتخصص في دجاج التسمين يدعم:
-• البحث السريع في مراجعك بدون إنترنت.
-• الذكاء الاصطناعي **Gemini** عند تشغيل النت (يرد من **ملفاتك + العلم البيطري العام** مع ذاكرة لأسئلة المتابعة وربط ببيانات دورتك).
-• رفع ملفاتك بصيغ **PDF / TXT / MD / JSON** من الموبايل أو Google Drive.</div>
-            <div class="src-tag">جاهز — أضف مفتاح Google AI Studio بالأسفل لتفعيل الوضع العلمي الكامل</div>
-          </div>
+          <div class="chat-msg bot">مرحبًا! تم ربط هذا المساعد بملخص ملفات مجلد «دواجن» على Drive لديك (أمراض، تحصينات، تطهير، عرج، تغذية، كولستريديا). اسألني عن أي موضوع أو اختر زرًا من الأعلى.<div class="src-tag">يعمل فورًا بدون إنترنت</div></div>
         </div>
 
         <div class="chat-input-row">
-          <input type="text" id="vet-chat-input" placeholder="اسأل سؤالًا علميًا أو صف حالة العنبر..." />
+          <input type="text" id="vet-chat-input" placeholder="اكتب سؤالك هنا (مثال: علاج الكلوستريديا أو خطوات التحصين)..." />
           <button type="button" class="btn btn-primary" id="btn-vet-send" style="flex-shrink:0;">إرسال</button>
         </div>
 
         <div class="btn-row" style="margin-top:10px;">
-          <button type="button" class="btn btn-outline btn-sm" id="btn-import-kb">+ رفع ملفات مصادر (PDF / TXT / MD / JSON)</button>
-          <input type="file" id="input-kb-file" class="hidden-input" multiple accept=".txt,.md,.json,.pdf,text/plain,application/json,application/pdf" />
+          <button type="button" class="btn btn-outline btn-sm" id="btn-import-kb">+ إضافة ملف مصدر (.txt/.md/.json)</button>
+          <input type="file" id="input-kb-file" class="hidden-input" accept=".txt,.md,.json,text/plain,application/json" />
           <button type="button" class="btn btn-outline btn-sm" id="btn-clear-chat">مسح المحادثة</button>
         </div>
 
-        <details class="api-box" id="sources-details">
-          <summary>📚 إدارة ملفاتي المضافة (<span id="custom-sources-count">0</span>)</summary>
-          <p style="font-size:0.82rem; color:var(--text-muted); margin:6px 0 4px;">
-            ملفات TXT/MD/JSON تُقسّم تلقائيًا لمقاطع بحث دقيقة بدون حد 6000 حرف. ملفات PDF تُحفظ على الجهاز (IndexedDB) وتُرسل مباشرة إلى Gemini عند تفعيل علامة ✓ بجانبها.
+        <details class="api-box">
+          <summary>تفعيل الذكاء الاصطناعي بالإنترنت (Gemini API — اختياري)</summary>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin:6px 0 8px;">
+            إذا أضفت مفتاح Gemini API (يُحفظ على جهازك فقط)، سيصيغ الشات إجابات ذكية مجمعة من ملفاتك عند وجود إنترنت. بدونه يبحث الشات مباشرة في ملفاتك بدون نت.
           </p>
-          <div class="source-list" id="custom-sources-list"></div>
-        </details>
-
-        <details class="api-box" id="gemini-settings-details">
-          <summary>⚙️ إعدادات الذكاء الاصطناعي (Google AI Studio — Gemini)</summary>
-          <div class="vet-settings-grid">
-            <p style="font-size:0.83rem; color:var(--text-muted); margin:0;">
-              المفتاح يُحفظ على جهازك فقط ولا يُرسل لأي جهة غير خوادم Google Gemini الرسمية.
-            </p>
-            <div class="chat-input-row">
-              <input type="password" id="gemini-api-key" placeholder="الصق مفتاح Google AI Studio هنا" autocomplete="off" />
-              <button type="button" class="key-toggle-btn" id="btn-toggle-key" title="إظهار/إخفاء المفتاح">👁</button>
-            </div>
-            <div class="btn-row">
-              <button type="button" class="btn btn-primary btn-sm" id="btn-save-api-key">حفظ المفتاح</button>
-              <button type="button" class="btn btn-outline btn-sm" id="btn-test-api-key">اختبار الاتصال</button>
-              <button type="button" class="btn btn-danger btn-sm" id="btn-remove-api-key">حذف</button>
-            </div>
-
-            <div class="field">
-              <label for="gemini-model-select" style="font-size:0.84rem;">موديل Gemini</label>
-              <div class="chat-input-row">
-                <select id="gemini-model-select" style="min-height:44px; font-size:0.95rem;">
-                  <option value="gemini-3.6-flash">gemini-3.6-flash (موصى به — متوازن وقوي)</option>
-                  <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (الأسرع وتوفير الحصة)</option>
-                  <option value="gemini-3.8-flash">gemini-3.8-flash (الأقوى علميًا)</option>
-                  <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (احتياطي)</option>
-                </select>
-                <button type="button" class="btn btn-outline btn-sm" id="btn-refresh-models" style="flex-shrink:0;" title="جلب الموديلات المتاحة على مفتاحك">تحديث</button>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="vet-answer-mode" style="font-size:0.84rem;">طريقة الإجابة</label>
-              <select id="vet-answer-mode" style="min-height:44px; font-size:0.95rem;">
-                <option value="hybrid">ملفاتي + العلم البيطري العام (موصى به — الأقوى)</option>
-                <option value="sources_only">من ملفاتي المرفوعة والمدمجة فقط</option>
-              </select>
-            </div>
-
-            <label class="vet-check-row">
-              <input type="checkbox" id="vet-use-farm-context" checked />
-              إرفاق بيانات دورتي الحالية (العمر، العدد، النافق، الوزن)
-            </label>
-            <label class="vet-check-row">
-              <input type="checkbox" id="vet-use-memory" checked />
-              تفعيل ذاكرة المحادثة (لفهم أسئلة المتابعة)
-            </label>
-
-            <div class="helper-text" id="api-key-status">الحالة: وضع البحث المباشر من الملفات (بدون نت).</div>
+          <div class="chat-input-row">
+            <input type="password" id="gemini-api-key" placeholder="الصق مفتاح Gemini API هنا" autocomplete="off" />
+            <button type="button" class="btn btn-primary btn-sm" id="btn-save-api-key">حفظ</button>
           </div>
+          <div class="helper-text" id="api-key-status">الحالة: وضع البحث المباشر من الملفات (بدون نت).</div>
         </details>
       </div>
     </section>
@@ -2027,8 +1715,6 @@
         return {
           dailyNumber: '',
           date: '',
-          completed: false,
-          completedAt: '',
           mort: { h1: '', h2: '', h3: '', h4: '', iso: '' },
           cull: '',
           sold: '',
@@ -2106,8 +1792,6 @@
           state.days[dayNum] = createDefaultDay(dayNum);
         }
         const d = state.days[dayNum];
-        if (typeof d.completed !== 'boolean') d.completed = false;
-        if (typeof d.completedAt !== 'string') d.completedAt = '';
         if (!d.mort) d.mort = { h1: '', h2: '', h3: '', h4: '', iso: '' };
         if (!Array.isArray(d.feeds) || d.feeds.length === 0) {
           d.feeds = [{ name: '', inTon: '', inKg: '', outTon: '', outKg: '', outType: 'consumption', notes: '' }];
@@ -2383,201 +2067,6 @@
         showToast('تم تصدير النسخة الاحتياطية بنجاح', 'success');
       });
 
-      function escHtml(str) {
-        return String(str === null || str === undefined ? '' : str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function buildReadOnlyReportHTML() {
-        const farmName = (state.setup.farmName || '').trim() || 'مزرعة تسمين';
-        const startDate = state.setup.startDate || '—';
-        const curDay = state.currentDay;
-        const curCalc = computeUpToDay(curDay);
-        const initH1 = num(state.setup.chicks.h1);
-        const initH2 = num(state.setup.chicks.h2);
-        const initH3 = num(state.setup.chicks.h3);
-        const initH4 = num(state.setup.chicks.h4);
-        const initTotal = initH1 + initH2 + initH3 + initH4;
-        const mortPct = initTotal > 0 ? (curCalc.cumMortAndCull / initTotal) * 100 : 0;
-
-        // Collect all days that exist with any data or completed flag
-        const dayNums = Object.keys(state.days).map(Number).filter(function (n) { return n >= 1; }).sort(function (a, b) { return a - b; });
-        const completedCount = dayNums.filter(function (n) { return state.days[n] && state.days[n].completed; }).length;
-
-        const activeDays = dayNums.filter(function (n) {
-          const d = state.days[n];
-          if (!d) return false;
-          if (d.completed || d.dailyNumber || d.date || d.temp || d.water || d.light || d.cull || d.sold || d.solarIn || d.solarOut) return true;
-          if (d.mort && (d.mort.h1 || d.mort.h2 || d.mort.h3 || d.mort.h4 || d.mort.iso)) return true;
-          if (Array.isArray(d.feeds) && d.feeds.some(function (f) { return f.name || f.inTon || f.inKg || f.outTon || f.outKg; })) return true;
-          if (Array.isArray(d.meds) && d.meds.some(function (m) { return m.name || m.inKg || m.inG || m.outKg || m.outG; })) return true;
-          return false;
-        });
-
-        const weeklyRows = COBB_CATALOG.map(function (cat) {
-          const m = computeWeekMetrics(cat);
-          const wDiffCls = m.wDiffG === null ? '' : (m.wDiffG >= 0 ? 'good' : 'bad');
-          const fcrCls = m.fcrDiff === null ? '' : (m.fcrDiff <= 0 ? 'good' : 'bad');
-          return '<tr>' +
-            '<td><strong>اليوم ' + cat.day + '</strong></td>' +
-            '<td>' + fmtInt(cat.weight) + '</td>' +
-            '<td>' + (m.actualW !== null ? fmtInt(m.actualW) : '—') + '</td>' +
-            '<td class="' + wDiffCls + '">' + (m.wDiffG !== null ? ((m.wDiffG >= 0 ? '+' : '') + fmtInt(m.wDiffG)) : '—') + '</td>' +
-            '<td>' + (m.feedPerBirdG > 0 ? fmtInt(m.feedPerBirdG) : '—') + '</td>' +
-            '<td>' + cat.fcr.toFixed(3) + '</td>' +
-            '<td class="' + fcrCls + '">' + (m.fcrActual !== null ? m.fcrActual.toFixed(3) : '—') + '</td>' +
-            '<td>' + fmtInt(m.calc.cumMortAndCull) + ' (' + fmtDec(m.mortPct, 2) + '%)</td>' +
-            '<td>' + fmtDec(m.calc.cumFeedConsKg, 1) + '</td>' +
-            '<td>' + fmtDec(m.calc.cumSolarOut, 1) + '</td>' +
-          '</tr>';
-        }).join('');
-
-        const dailyRows = activeDays.length > 0 ? activeDays.map(function (n) {
-          const d = state.days[n];
-          const c = computeUpToDay(n);
-          const dDate = getDayDisplayDate(n) || '—';
-          const status = d.completed ? '<span class="pill done">✓ مكتمل</span>' : '<span class="pill">قيد التسجيل</span>';
-          const feedsTxt = (d.feeds || []).filter(function (f) {
-            return f.name || num(f.inTon) || num(f.inKg) || num(f.outTon) || num(f.outKg);
-          }).map(function (f) {
-            const outKg = feedPairToKg(f.outTon, f.outKg);
-            const inKg = feedPairToKg(f.inTon, f.inKg);
-            const parts = [];
-            if (inKg > 0) parts.push('وارد ' + fmtTonKg(inKg));
-            if (outKg > 0) parts.push((f.outType === 'transfer' ? 'محول ' : 'منصرف ') + fmtTonKg(outKg));
-            return (f.name || 'علف') + (parts.length ? ': ' + parts.join(' / ') : '');
-          }).join(' • ') || '—';
-
-          const medsTxt = (d.meds || []).filter(function (m) {
-            return m.name || num(m.inKg) || num(m.inG) || num(m.outKg) || num(m.outG);
-          }).map(function (m) {
-            const outG = medPairToG(m.outKg, m.outG);
-            const inG = medPairToG(m.inKg, m.inG);
-            const parts = [];
-            if (inG > 0) parts.push('وارد ' + fmtKgG(inG));
-            if (outG > 0) parts.push('منصرف ' + fmtKgG(outG));
-            return (m.name || 'دواء') + (parts.length ? ': ' + parts.join(' / ') : '');
-          }).join(' • ') || '—';
-
-          return '<tr>' +
-            '<td><strong>' + n + '</strong><div class="sub">' + escHtml(dDate) + '</div></td>' +
-            '<td>' + status + '</td>' +
-            '<td>' + fmtInt(c.openingBirds) + '</td>' +
-            '<td>' + fmtInt(c.dayMort) + (num(d.cull) > 0 ? '<div class="sub">فرزة: ' + fmtInt(d.cull) + '</div>' : '') + '</td>' +
-            '<td>' + (num(d.sold) > 0 ? fmtInt(d.sold) + (num(d.soldWeight) > 0 ? '<div class="sub">' + fmtDec(d.soldWeight, 1) + ' كجم</div>' : '') : '—') + '</td>' +
-            '<td><strong>' + fmtInt(c.closingBirds) + '</strong></td>' +
-            '<td>' + escHtml(d.temp || '—') + ' / ' + escHtml(d.water || '—') + ' / ' + escHtml(d.light || '—') + '</td>' +
-            '<td>' + fmtDec(c.solarCurr, 1) + ' ل</td>' +
-            '<td class="wrap-cell">' + escHtml(feedsTxt) + '</td>' +
-            '<td class="wrap-cell">' + escHtml(medsTxt) + '</td>' +
-          '</tr>';
-        }).join('') : '<tr><td colspan="10" style="padding:18px;color:#4b5d4e;">لا توجد يوميات مسجلة بعد.</td></tr>';
-
-        const nowLabel = new Date().toLocaleString('ar-EG');
-        return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8" />' +
-          '<meta name="viewport" content="width=device-width, initial-scale=1.0" />' +
-          '<title>تقرير دورة تسمين — ' + escHtml(farmName) + '</title>' +
-          '<style>' +
-          '*{box-sizing:border-box}body{margin:0;padding:14px;background:#f4f7f3;color:#152218;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:15px;line-height:1.45}' +
-          '.wrap{max-width:1080px;margin:0 auto}' +
-          '.hero{background:#166534;color:#fff;border-radius:16px;padding:18px 20px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}' +
-          '.hero h1{margin:0;font-size:1.35rem;font-weight:900}.hero p{margin:4px 0 0;opacity:.9;font-size:.9rem}' +
-          '.print-btn{background:#fff;color:#166534;border:none;border-radius:10px;padding:10px 16px;font-weight:800;font-family:inherit;font-size:.95rem;cursor:pointer}' +
-          '.ro-note{background:#fef3c7;border:1px solid #f59e0b;color:#92400e;border-radius:10px;padding:8px 12px;font-size:.86rem;font-weight:700;margin-bottom:14px}' +
-          '.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}' +
-          '.kpi{background:#fff;border:1px solid #d4ded2;border-radius:12px;padding:12px;text-align:center}' +
-          '.kpi .lbl{font-size:.8rem;color:#4b5d4e;font-weight:700}.kpi .val{font-size:1.25rem;font-weight:900;color:#166534;margin-top:2px;font-variant-numeric:tabular-nums}' +
-          '.kpi.warn .val{color:#b91c1c}.kpi.amber .val{color:#b45309}' +
-          '.card{background:#fff;border:1px solid #d4ded2;border-radius:14px;padding:14px;margin-bottom:14px;overflow:hidden}' +
-          '.card h2{margin:0 0 10px;font-size:1.1rem;color:#166534;border-bottom:2px solid #dcfce7;padding-bottom:6px}' +
-          '.tbl-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.86rem}' +
-          'th,td{padding:8px 7px;border-bottom:1px solid #e2e8e0;text-align:center;vertical-align:top;white-space:nowrap}' +
-          'th{background:#166534;color:#fff;font-weight:800}tbody tr:nth-child(even){background:#f8fbf7}' +
-          'td.good{background:#dcfce7;color:#14532d;font-weight:800}td.bad{background:#fee2e2;color:#991b1b;font-weight:800}' +
-          'td.wrap-cell{white-space:normal;min-width:160px;text-align:right;font-size:.82rem}' +
-          '.sub{font-size:.74rem;color:#4b5d4e;margin-top:2px}.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:800;background:#eef3ed;color:#4b5d4e}' +
-          '.pill.done{background:#dcfce7;color:#14532d}' +
-          '.footer{text-align:center;color:#4b5d4e;font-size:.8rem;padding:8px}' +
-          '@media print{body{background:#fff;padding:0}.print-btn,.ro-note{display:none}.card,.hero{box-shadow:none;break-inside:avoid}}' +
-          '</style></head><body><div class="wrap">' +
-          '<div class="hero"><div><h1>تقرير دورة تسمين — ' + escHtml(farmName) + '</h1>' +
-          '<p>تاريخ بدء الدورة: ' + escHtml(startDate) + ' • تاريخ إنشاء التقرير: ' + escHtml(nowLabel) + '</p></div>' +
-          '<button class="print-btn" onclick="window.print()">طباعة / حفظ PDF</button></div>' +
-          '<div class="ro-note">👁 نسخة تقرير للقراءة فقط — تم إنشاؤها من تطبيق يومية يسمين لمشاركة الأرقام والنتائج بأمان دون تعديل.</div>' +
-          '<div class="kpis">' +
-            '<div class="kpi"><div class="lbl">عدد الاستقبال الكلي</div><div class="val">' + fmtInt(initTotal) + '</div></div>' +
-            '<div class="kpi"><div class="lbl">العمر الحالي</div><div class="val">اليوم ' + curDay + '</div></div>' +
-            '<div class="kpi"><div class="lbl">الرصيد المتبقي</div><div class="val">' + fmtInt(curCalc.closingBirds) + '</div></div>' +
-            '<div class="kpi warn"><div class="lbl">النافق والفرزة التراكمي</div><div class="val">' + fmtInt(curCalc.cumMortAndCull) + ' (' + fmtDec(mortPct, 2) + '%)</div></div>' +
-            '<div class="kpi amber"><div class="lbl">رصيد السولار الحالي</div><div class="val">' + fmtDec(curCalc.solarCurr, 1) + ' ل</div></div>' +
-            '<div class="kpi"><div class="lbl">الأيام المكتملة</div><div class="val">' + completedCount + '</div></div>' +
-          '</div>' +
-          '<div class="card"><h2>توزيع الاستقبال الأولي على العنابر</h2><div class="kpis" style="margin:0">' +
-            '<div class="kpi"><div class="lbl">عنبر 1</div><div class="val">' + fmtInt(initH1) + '</div></div>' +
-            '<div class="kpi"><div class="lbl">عنبر 2</div><div class="val">' + fmtInt(initH2) + '</div></div>' +
-            '<div class="kpi"><div class="lbl">عنبر 3</div><div class="val">' + fmtInt(initH3) + '</div></div>' +
-            '<div class="kpi"><div class="lbl">عنبر 4</div><div class="val">' + fmtInt(initH4) + '</div></div>' +
-          '</div></div>' +
-          '<div class="card"><h2>مقارنة الوزن الأسبوعي — كوب 500 (مختلط)</h2><div class="tbl-wrap"><table><thead><tr>' +
-            '<th>الأسبوع</th><th>وزن الكتالوج (جم)</th><th>الفعلي (جم)</th><th>الفرق</th><th>علف/طائر (جم)</th><th>FCR كتالوج</th><th>FCR فعلي</th><th>النافق التراكمي</th><th>العلف التراكمي (كجم)</th><th>السولار (ل)</th>' +
-          '</tr></thead><tbody>' + weeklyRows + '</tbody></table></div></div>' +
-          '<div class="card"><h2>سجل اليوميات المسجلة (' + activeDays.length + ' يوم)</h2><div class="tbl-wrap"><table><thead><tr>' +
-            '<th>اليوم</th><th>الحالة</th><th>العدد أول</th><th>نافق اليوم</th><th>المباع</th><th>العدد آخر</th><th>حرارة / ماء / إضاءة</th><th>رصيد السولار</th><th>العلف</th><th>الأدوية</th>' +
-          '</tr></thead><tbody>' + dailyRows + '</tbody></table></div></div>' +
-          '<div class="footer">تم التصدير من تطبيق «يومية يسمين» — تقرير للقراءة فقط</div>' +
-          '</div></body></html>';
-      }
-
-      function getReportFilename() {
-        const safeFarm = (state.setup.farmName || 'farm').replace(/[^\u0600-\u06FFa-zA-Z0-9_-]/g, '_');
-        return 'تقرير-' + safeFarm + '-' + getTodayISO() + '.html';
-      }
-
-      function exportReadOnlyReport() {
-        saveState();
-        const htmlStr = buildReadOnlyReportHTML();
-        const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = getReportFilename();
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-        showToast('تم تحميل تقرير الدورة (للقراءة فقط)', 'success');
-      }
-
-      async function shareReadOnlyReport() {
-        saveState();
-        const htmlStr = buildReadOnlyReportHTML();
-        const filename = getReportFilename();
-        try {
-          if (typeof File === 'function' && navigator.share) {
-            const file = new File([htmlStr], filename, { type: 'text/html' });
-            if (navigator.canShare && navigator.canShare({ files: [file] })) {
-              await navigator.share({
-                title: 'تقرير دورة تسمين — ' + ((state.setup.farmName || '').trim() || 'يومية يسمين'),
-                files: [file]
-              });
-              return;
-            }
-          }
-        } catch (e) {
-          if (e && e.name === 'AbortError') return;
-        }
-        // Fallback: download the file and guide user
-        exportReadOnlyReport();
-        showToast('تم تحميل ملف التقرير — أرسله من مدير الملفات عبر واتساب', 'success');
-      }
-
-      document.getElementById('btn-export-report').addEventListener('click', exportReadOnlyReport);
-      document.getElementById('btn-share-report').addEventListener('click', shareReadOnlyReport);
-
       document.getElementById('btn-import-backup').addEventListener('click', function () {
         document.getElementById('input-import-file').click();
       });
@@ -2632,38 +2121,12 @@
       // -------------------- Page 2: Daily Sheet --------------------
       function updateDailyCalculatedUI() {
         const day = state.currentDay;
-        const d = getDayObj(day);
         const calc = computeUpToDay(day);
 
         document.getElementById('nav-day-label').textContent = 'اليوم ' + day;
         const dispDate = getDayDisplayDate(day);
         document.getElementById('nav-day-date').textContent = dispDate || 'بدون تاريخ';
         document.getElementById('btn-prev-day').disabled = day <= 1;
-
-        const navBar = document.getElementById('day-nav-bar');
-        const doneBadge = document.getElementById('nav-day-done-badge');
-        const finishBtn = document.getElementById('btn-finish-day');
-        const finishMeta = document.getElementById('finish-day-meta');
-        const unfinishWrap = document.getElementById('unfinish-day-wrap');
-        const nextDay = day + 1;
-        const totalDone = Object.keys(state.days).filter(function (k) {
-          return state.days[k] && state.days[k].completed;
-        }).length;
-
-        if (navBar) navBar.classList.toggle('is-done', !!d.completed);
-        if (doneBadge) doneBadge.classList.toggle('show', !!d.completed);
-        if (finishBtn) {
-          finishBtn.textContent = d.completed
-            ? '✅ حفظ التعديلات والانتقال لليوم ' + nextDay + ' ←'
-            : '✅ تم اليوم ' + day + ' — انتقال لليوم ' + nextDay + ' ←';
-        }
-        if (finishMeta) {
-          const doneCountText = totalDone > 0 ? (' | الأيام المكتملة: ' + totalDone) : '';
-          finishMeta.textContent = d.completed
-            ? '✓ هذا اليوم مكتمل (يمكنك التعديل بحرية في أي وقت)' + doneCountText
-            : 'بعد الانتهاء من كتابة يومية اليوم اضغط بالأسفل لحفظها والانتقال لليوم التالي.' + doneCountText;
-        }
-        if (unfinishWrap) unfinishWrap.style.display = d.completed ? 'flex' : 'none';
 
         document.getElementById('strip-birds').textContent = fmtInt(calc.closingBirds);
         document.getElementById('strip-mort').textContent = fmtInt(calc.cumMortAndCull);
@@ -2987,38 +2450,6 @@
           saveState();
           renderMedList();
         });
-
-        document.getElementById('btn-finish-day').addEventListener('click', function () {
-          if (saveTimer) {
-            clearTimeout(saveTimer);
-            saveTimer = null;
-          }
-          const finishedDay = state.currentDay;
-          const d = getDayObj(finishedDay);
-          const wasCompleted = !!d.completed;
-          d.completed = true;
-          d.completedAt = new Date().toISOString();
-          state.currentDay = finishedDay + 1;
-          saveState();
-          renderDaily();
-          document.getElementById('daily-preview-wrap').style.display = 'none';
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          showToast(
-            wasCompleted
-              ? ('تم حفظ تعديلات اليوم ' + finishedDay + ' — أنت الآن في اليوم ' + state.currentDay)
-              : ('تم إنهاء اليوم ' + finishedDay + ' — أنت الآن في اليوم ' + state.currentDay),
-            'success'
-          );
-        });
-
-        document.getElementById('btn-unfinish-day').addEventListener('click', function () {
-          const d = getDayObj(state.currentDay);
-          d.completed = false;
-          d.completedAt = '';
-          saveState();
-          updateDailyCalculatedUI();
-          showToast('تم إلغاء علامة «مكتمل» لليوم ' + state.currentDay, 'success');
-        });
       }
 
       // -------------------- Daily Image / Share / Copy --------------------
@@ -3270,292 +2701,36 @@
         ta.remove();
       }
 
-      // Synchronous DataURL -> File conversion preserves transient user gesture for Web Share API
-      function canvasToPngFile(canvas, filename) {
-        const dataUrl = canvas.toDataURL('image/png');
-        const parts = dataUrl.split(',');
-        const byteStr = atob(parts[1] || '');
-        const arr = new Uint8Array(byteStr.length);
-        for (let i = 0; i < byteStr.length; i++) {
-          arr[i] = byteStr.charCodeAt(i);
-        }
-        return {
-          dataUrl: dataUrl,
-          file: new File([arr], filename, { type: 'image/png' })
-        };
-      }
-
-      async function shareCanvasImageDirect(canvas, filename, title, previewImgId, previewWrapId) {
-        let dataUrl = '';
-        let file = null;
+      async function shareDailySheet() {
+        const text = buildDailyTextSummary();
         try {
-          const built = canvasToPngFile(canvas, filename);
-          dataUrl = built.dataUrl;
-          file = built.file;
-        } catch (e) {
-          showToast('تعذر تجهيز الصورة للمشاركة', 'error');
-          return;
-        }
+          if (navigator.share) {
+            const canvas = generateDailyCanvas();
+            const dataUrl = canvas.toDataURL('image/png');
+            document.getElementById('daily-preview-img').src = dataUrl;
+            document.getElementById('daily-preview-wrap').style.display = 'block';
 
-        const imgEl = document.getElementById(previewImgId);
-        const wrapEl = document.getElementById(previewWrapId);
-        if (imgEl) imgEl.src = dataUrl;
-        if (wrapEl) {
-          wrapEl.style.display = 'block';
-          wrapEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-
-        // 1) Try native direct image sharing (no text-only downgrade!)
-        if (navigator.share && file && typeof File === 'function') {
-          const canShareFiles = !navigator.canShare || navigator.canShare({ files: [file] });
-          if (canShareFiles) {
-            try {
-              await navigator.share({ title: title, files: [file] });
-              return;
-            } catch (e) {
-              if (e && e.name === 'AbortError') return;
-              // Retry strictly with { files: [file] } in case browser rejects title + files combo
-              try {
-                await navigator.share({ files: [file] });
+            const blob = await new Promise(function (resolve) { canvas.toBlob(resolve, 'image/png'); });
+            if (blob && typeof File === 'function') {
+              const file = new File([blob], 'yomia-day-' + state.currentDay + '.png', { type: 'image/png' });
+              if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                await navigator.share({ title: 'يومية يسمين - اليوم ' + state.currentDay, text: text, files: [file] });
                 return;
-              } catch (e2) {
-                if (e2 && e2.name === 'AbortError') return;
               }
             }
+            await navigator.share({ title: 'يومية يسمين - اليوم ' + state.currentDay, text: text });
+            return;
           }
+        } catch (e) {
+          // User canceled share or unsupported
+          if (e && e.name === 'AbortError') return;
         }
-
-        // 2) Never silently send text-only — show clear guidance with the rendered image preview!
-        if (location.protocol === 'file:' || location.protocol === 'content:') {
-          showToast('مشاركة الصورة مباشرة تتطلب فتح التطبيق من رابط HTTPS (أو اضغط مطولًا على الصورة بالأسفل لإرسالها)', 'error');
-        } else {
-          showToast('متصفحك الحالي لا يدعم إرسال الصور مباشرة — اضغط مطولًا على الصورة بالأسفل لمشاركتها أو استخدم «تحميل الصورة»', 'error');
-        }
-      }
-
-      async function shareDailySheet() {
-        const canvas = generateDailyCanvas();
-        const filename = 'yomia-day-' + state.currentDay + '.png';
-        const title = 'يومية يسمين — اليوم ' + state.currentDay;
-        await shareCanvasImageDirect(canvas, filename, title, 'daily-preview-img', 'daily-preview-wrap');
-      }
-
-      // Generate Crisp Arabic RTL PNG for Weekly Cobb 500 Weight Sheet
-      function generateWeeklyCanvas() {
-        const W = 1200;
-        const H = 980;
-        const canvas = document.createElement('canvas');
-        canvas.width = W;
-        canvas.height = H;
-        const ctx = canvas.getContext('2d');
-
-        // Background
-        ctx.fillStyle = '#f4f7f3';
-        ctx.fillRect(0, 0, W, H);
-
-        // Header banner
-        ctx.fillStyle = '#166534';
-        ctx.fillRect(0, 0, W, 128);
-        ctx.direction = 'rtl';
-        ctx.textAlign = 'right';
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 42px system-ui, Tahoma, Arial, sans-serif';
-        ctx.fillText('شيت الوزن الأسبوعي — كوب 500 (مختلط)', W - 44, 58);
-
-        const farmName = (state.setup.farmName || '').trim() || 'مزرعة تسمين';
-        const startDate = state.setup.startDate || '—';
-        const curCalc = computeUpToDay(state.currentDay);
-        ctx.font = 'bold 26px system-ui, Tahoma, Arial, sans-serif';
-        ctx.fillStyle = '#dcfce7';
-        ctx.fillText('المزرعة: ' + farmName + '   |   بدء الدورة: ' + startDate + '   |   العمر الحالي: اليوم ' + state.currentDay, W - 44, 102);
-
-        // KPI Summary bar
-        const kpiY = 152;
-        const kpiH = 96;
-        const kpis = [
-          { lbl: 'الاستقبال الكلي', val: fmtInt(curCalc.totalPlaced) + ' طائر', color: '#166534' },
-          { lbl: 'الرصيد المتبقي', val: fmtInt(curCalc.closingBirds) + ' طائر', color: '#166534' },
-          { lbl: 'النافق التراكمي', val: fmtInt(curCalc.cumMortAndCull) + (curCalc.totalPlaced > 0 ? (' (' + fmtDec((curCalc.cumMortAndCull / curCalc.totalPlaced) * 100, 2) + '%)') : ''), color: '#b91c1c' },
-          { lbl: 'العلف التراكمي', val: fmtDec(curCalc.cumFeedConsKg, 1) + ' كجم', color: '#b45309' }
-        ];
-        const kGap = 18;
-        const kW = (W - 88 - kGap * 3) / 4;
-        kpis.forEach(function (k, idx) {
-          const x = W - 44 - kW - idx * (kW + kGap);
-          ctx.fillStyle = '#ffffff';
-          ctx.strokeStyle = '#d4ded2';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.roundRect(x, kpiY, kW, kpiH, 14);
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.textAlign = 'center';
-          ctx.fillStyle = '#4b5d4e';
-          ctx.font = 'bold 20px system-ui, Tahoma, Arial, sans-serif';
-          ctx.fillText(k.lbl, x + kW / 2, kpiY + 34);
-          ctx.fillStyle = k.color;
-          ctx.font = 'bold 28px system-ui, Tahoma, Arial, sans-serif';
-          ctx.fillText(k.val, x + kW / 2, kpiY + 74);
-        });
-
-        // 4 Week Cards (2x2 clean grid)
-        const cardTop = 278;
-        const cardW = (W - 88 - 24) / 2;
-        const cardH = 290;
-        const positions = [
-          { x: W - 44 - cardW, y: cardTop },
-          { x: 44, y: cardTop },
-          { x: W - 44 - cardW, y: cardTop + cardH + 24 },
-          { x: 44, y: cardTop + cardH + 24 }
-        ];
-
-        COBB_CATALOG.forEach(function (cat, idx) {
-          const pos = positions[idx];
-          const m = computeWeekMetrics(cat);
-
-          ctx.fillStyle = '#ffffff';
-          ctx.strokeStyle = '#9fb29c';
-          ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          ctx.roundRect(pos.x, pos.y, cardW, cardH, 16);
-          ctx.fill();
-          ctx.stroke();
-
-          // Week header strip
-          ctx.fillStyle = '#eef3ed';
-          ctx.beginPath();
-          ctx.roundRect(pos.x + 2, pos.y + 2, cardW - 4, 56, [14, 14, 0, 0]);
-          ctx.fill();
-
-          ctx.textAlign = 'right';
-          ctx.fillStyle = '#166534';
-          ctx.font = 'bold 28px system-ui, Tahoma, Arial, sans-serif';
-          ctx.fillText('الأسبوع ' + (idx + 1) + ' — اليوم ' + cat.day, pos.x + cardW - 20, pos.y + 39);
-
-          ctx.textAlign = 'left';
-          ctx.fillStyle = '#4b5d4e';
-          ctx.font = 'bold 19px system-ui, Tahoma, Arial, sans-serif';
-          ctx.fillText('كتالوج: ' + fmtInt(cat.weight) + ' جم | FCR ' + cat.fcr.toFixed(3), pos.x + 18, pos.y + 38);
-
-          // 2x3 Metric boxes inside each week card
-          const metrics = [
-            {
-              lbl: 'الوزن الفعلي',
-              val: m.actualW !== null ? (fmtInt(m.actualW) + ' جم') : '—',
-              sub: m.wDiffG !== null ? ((m.wDiffG >= 0 ? '+' : '') + fmtInt(m.wDiffG) + ' جم') : 'لم يُسجل',
-              tone: m.wDiffG === null ? 'neutral' : (m.wDiffG >= 0 ? 'good' : 'bad')
-            },
-            {
-              lbl: 'FCR الفعلي',
-              val: m.fcrActual !== null ? m.fcrActual.toFixed(3) : '—',
-              sub: m.fcrDiff !== null ? ((m.fcrDiff <= 0 ? 'أفضل ' : 'أعلى ') + fmtDec(Math.abs(m.fcrDiff), 3)) : ('الهدف ' + cat.fcr.toFixed(3)),
-              tone: m.fcrDiff === null ? 'neutral' : (m.fcrDiff <= 0 ? 'good' : 'bad')
-            },
-            {
-              lbl: 'علف / طائر',
-              val: m.feedPerBirdG > 0 ? (fmtInt(m.feedPerBirdG) + ' جم') : '—',
-              sub: 'كتالوج: ' + fmtInt(cat.cumFeedG) + ' جم',
-              tone: m.feedPerBirdG <= 0 ? 'neutral' : (m.feedPerBirdG <= cat.cumFeedG ? 'good' : 'bad')
-            },
-            {
-              lbl: 'النافق التراكمي',
-              val: fmtInt(m.calc.cumMortAndCull),
-              sub: fmtDec(m.mortPct, 2) + '%',
-              tone: 'neutral'
-            },
-            {
-              lbl: 'العلف التراكمي',
-              val: fmtDec(m.calc.cumFeedConsKg, 1) + ' كجم',
-              sub: 'حتى اليوم ' + cat.day,
-              tone: 'neutral'
-            },
-            {
-              lbl: 'السولار التراكمي',
-              val: fmtDec(m.calc.cumSolarOut, 1) + ' ل',
-              sub: 'منصرف حتى اليوم ' + cat.day,
-              tone: 'neutral'
-            }
-          ];
-
-          const mCols = 2;
-          const mGapX = 12;
-          const mGapY = 10;
-          const mW = (cardW - 36 - mGapX) / mCols;
-          const mH = 62;
-          metrics.forEach(function (mt, mi) {
-            const r = Math.floor(mi / mCols);
-            const c = mi % mCols;
-            const mx = pos.x + cardW - 18 - mW - c * (mW + mGapX);
-            const my = pos.y + 72 + r * (mH + mGapY);
-
-            let bg = '#f4f7f3', border = '#d4ded2', fg = '#152218', subFg = '#4b5d4e';
-            if (mt.tone === 'good') { bg = '#dcfce7'; border = '#4ade80'; fg = '#14532d'; subFg = '#166534'; }
-            if (mt.tone === 'bad') { bg = '#fee2e2'; border = '#f87171'; fg = '#991b1b'; subFg = '#b91c1c'; }
-
-            ctx.fillStyle = bg;
-            ctx.strokeStyle = border;
-            ctx.lineWidth = 1.5;
-            ctx.beginPath();
-            ctx.roundRect(mx, my, mW, mH, 10);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.textAlign = 'right';
-            ctx.fillStyle = '#4b5d4e';
-            ctx.font = 'bold 16px system-ui, Tahoma, Arial, sans-serif';
-            ctx.fillText(mt.lbl, mx + mW - 12, my + 24);
-            ctx.fillStyle = fg;
-            ctx.font = 'bold 21px system-ui, Tahoma, Arial, sans-serif';
-            ctx.fillText(mt.val, mx + mW - 12, my + 50);
-
-            ctx.textAlign = 'left';
-            ctx.fillStyle = subFg;
-            ctx.font = 'bold 15px system-ui, Tahoma, Arial, sans-serif';
-            ctx.fillText(mt.sub, mx + 10, my + 49);
-          });
-        });
-
-        // Footer
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#4b5d4e';
-        ctx.font = 'bold 20px system-ui, Tahoma, Arial, sans-serif';
-        ctx.fillText('تطبيق يومية يسمين — تاريخ الصورة: ' + getTodayISO() + '   |   الأخضر: أفضل من الكتالوج • الأحمر: أقل من الكتالوج', W / 2, H - 32);
-
-        return canvas;
-      }
-
-      function downloadWeeklyImage() {
-        const canvas = generateWeeklyCanvas();
-        const dataUrl = canvas.toDataURL('image/png');
-        const imgEl = document.getElementById('weekly-preview-img');
-        const wrapEl = document.getElementById('weekly-preview-wrap');
-        if (imgEl) imgEl.src = dataUrl;
-        if (wrapEl) wrapEl.style.display = 'block';
-
-        const a = document.createElement('a');
-        a.href = dataUrl;
-        a.download = 'yomia-weekly-cobb500-' + getTodayISO() + '.png';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        showToast('تم تحميل صورة الوزن الأسبوعي بنجاح', 'success');
-      }
-
-      async function shareWeeklySheet() {
-        const canvas = generateWeeklyCanvas();
-        const filename = 'yomia-weekly-cobb500-' + getTodayISO() + '.png';
-        const title = 'شيت الوزن الأسبوعي كوب 500 — ' + ((state.setup.farmName || '').trim() || 'يومية يسمين');
-        await shareCanvasImageDirect(canvas, filename, title, 'weekly-preview-img', 'weekly-preview-wrap');
+        // Fallback: copy text
+        fallbackCopyText(text);
       }
 
       document.getElementById('btn-download-daily-img').addEventListener('click', downloadDailyImage);
       document.getElementById('btn-share-daily').addEventListener('click', shareDailySheet);
-      document.getElementById('btn-download-weekly-img').addEventListener('click', downloadWeeklyImage);
-      document.getElementById('btn-share-weekly').addEventListener('click', shareWeeklySheet);
-      document.getElementById('btn-print-weekly').addEventListener('click', function () {
-        window.print();
-      });
       document.getElementById('btn-copy-daily-text').addEventListener('click', function () {
         const text = buildDailyTextSummary();
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3572,9 +2747,41 @@
       });
 
       // -------------------- Page 3: Weekly Cobb 500 --------------------
+      function getWeeklyHouseWeights(day) {
+        const raw = state.weekly[day];
+        if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+          return {
+            c1: raw.c1 !== undefined ? String(raw.c1) : '',
+            c2: raw.c2 !== undefined ? String(raw.c2) : '',
+            c3: raw.c3 !== undefined ? String(raw.c3) : '',
+            c4: raw.c4 !== undefined ? String(raw.c4) : ''
+          };
+        }
+        // Backward compatibility with legacy single saved value
+        if (hasVal(raw)) {
+          return { c1: String(raw), c2: '', c3: '', c4: '' };
+        }
+        return { c1: '', c2: '', c3: '', c4: '' };
+      }
+
+      function getWeeklyAvgInfo(day) {
+        const hw = getWeeklyHouseWeights(day);
+        const vals = ['c1', 'c2', 'c3', 'c4']
+          .map(function (k) { return hasVal(hw[k]) ? num(hw[k]) : null; })
+          .filter(function (v) { return v !== null && v > 0; });
+        if (vals.length === 0) return { avg: null, count: 0 };
+        const sum = vals.reduce(function (a, b) { return a + b; }, 0);
+        return { avg: sum / vals.length, count: vals.length };
+      }
+
+      function getWeeklyAvgWeight(day) {
+        return getWeeklyAvgInfo(day).avg;
+      }
+
       function computeWeekMetrics(cat) {
         const calc = computeUpToDay(cat.day);
-        const actualW = hasVal(state.weekly[cat.day]) ? num(state.weekly[cat.day]) : null;
+        const avgInfo = getWeeklyAvgInfo(cat.day);
+        const actualW = avgInfo.avg;
         const mortPct = calc.totalPlaced > 0 ? (calc.cumMortAndCull / calc.totalPlaced) * 100 : 0;
 
         // Feed per bird (g) = cumFeedConsKg * 1000 / closingBirds
@@ -3600,6 +2807,7 @@
           cat,
           calc,
           actualW,
+          avgCount: avgInfo.count,
           wDiffG,
           wDiffPct,
           feedPerBirdG,
@@ -3637,9 +2845,29 @@
                   <span class="cat-pill">FCR: ${cat.fcr.toFixed(3)}</span>
                 </div>
               </div>
-              <div class="field">
-                <label for="wk-input-${cat.day}">الوزن الفعلي للطائر (جم) — الخانة الوحيدة للإدخال</label>
-                <input type="number" class="wk-input" id="wk-input-${cat.day}" data-day="${cat.day}" inputmode="decimal" min="0" step="any" value="${escAttr(state.weekly[cat.day])}" placeholder="أدخل متوسط الوزن بالجرام" />
+              <div style="margin-bottom:8px;">
+                <div style="font-size:13px;font-weight:700;color:#145c3e;margin-bottom:6px;">متوسط وزن كل عنبر (جم) — أدخل وزن الـ 4 عنابر:</div>
+                <div class="grid-2" style="gap:8px;">
+                  <div class="field">
+                    <label for="wk-input-${cat.day}-c1">وزن ع1 (جم)</label>
+                    <input type="number" class="wk-house-input" id="wk-input-${cat.day}-c1" data-day="${cat.day}" data-house="c1" inputmode="decimal" min="0" step="any" value="${escAttr(getWeeklyHouseWeights(cat.day).c1)}" placeholder="عنبر 1" />
+                  </div>
+                  <div class="field">
+                    <label for="wk-input-${cat.day}-c2">وزن ع2 (جم)</label>
+                    <input type="number" class="wk-house-input" id="wk-input-${cat.day}-c2" data-day="${cat.day}" data-house="c2" inputmode="decimal" min="0" step="any" value="${escAttr(getWeeklyHouseWeights(cat.day).c2)}" placeholder="عنبر 2" />
+                  </div>
+                  <div class="field">
+                    <label for="wk-input-${cat.day}-c3">وزن ع3 (جم)</label>
+                    <input type="number" class="wk-house-input" id="wk-input-${cat.day}-c3" data-day="${cat.day}" data-house="c3" inputmode="decimal" min="0" step="any" value="${escAttr(getWeeklyHouseWeights(cat.day).c3)}" placeholder="عنبر 3" />
+                  </div>
+                  <div class="field">
+                    <label for="wk-input-${cat.day}-c4">وزن ع4 (جم)</label>
+                    <input type="number" class="wk-house-input" id="wk-input-${cat.day}-c4" data-day="${cat.day}" data-house="c4" inputmode="decimal" min="0" step="any" value="${escAttr(getWeeklyHouseWeights(cat.day).c4)}" placeholder="عنبر 4" />
+                  </div>
+                </div>
+                <div id="wk-avg-bar-${cat.day}" style="margin-top:8px;padding:7px 10px;border-radius:8px;background:#eef7f2;border:1px solid #cce7d8;font-size:13.5px;font-weight:700;color:#0f5c3d;text-align:center;">
+                  ${m.actualW !== null ? ('متوسط الـ ' + m.avgCount + ' عنابر: ' + fmtInt(m.actualW) + ' جم') : 'متوسط الـ 4 عنابر: —'}
+                </div>
               </div>
               <div class="metrics-grid" id="wk-metrics-${cat.day}">
                 <div class="metric-box ${wCls}">
@@ -3695,10 +2923,13 @@
         cardsEl.innerHTML = cardsHtml;
         tbodyEl.innerHTML = tableHtml;
 
-        cardsEl.querySelectorAll('.wk-input').forEach(function (inp) {
+        cardsEl.querySelectorAll('.wk-house-input').forEach(function (inp) {
           inp.addEventListener('input', function () {
             const dNum = parseInt(inp.dataset.day, 10);
-            state.weekly[dNum] = inp.value;
+            const houseKey = inp.dataset.house;
+            const cur = getWeeklyHouseWeights(dNum);
+            cur[houseKey] = inp.value;
+            state.weekly[dNum] = cur;
             scheduleSave();
             updateWeeklyRowInPlace(dNum);
           });
@@ -3718,6 +2949,12 @@
         const fcrText = m.fcrActual === null ? '—' : fmtDec(m.fcrActual, 3);
         const fcrDiffText = m.fcrDiff === null ? '' : ((m.fcrDiff >= 0 ? '+' : '') + fmtDec(m.fcrDiff, 3));
 
+        const avgBarEl = document.getElementById('wk-avg-bar-' + dayNum);
+        if (avgBarEl) {
+          avgBarEl.textContent = m.actualW !== null
+            ? ('متوسط الـ ' + m.avgCount + ' عنابر: ' + fmtInt(m.actualW) + ' جم')
+            : 'متوسط الـ 4 عنابر: —';
+        }
         const metricsEl = document.getElementById('wk-metrics-' + dayNum);
         if (metricsEl) {
           metricsEl.innerHTML = `
@@ -4108,253 +3345,29 @@
 }
       ];
 
-      // -------------------- Upgraded Vet Sources (IndexedDB + Legacy Migration) --------------------
-      const GEMINI_MODEL_STORAGE = 'yomia_gemini_model_v1';
-      const VET_MODE_STORAGE = 'yomia_vet_mode_v1';
-      const VET_FARM_CTX_STORAGE = 'yomia_vet_farm_ctx_v1';
-      const VET_MEMORY_STORAGE = 'yomia_vet_memory_v1';
-      const VET_IDB_NAME = 'yomia_vet_files_db';
-      const VET_IDB_STORE = 'sources';
-      const DEFAULT_GEMINI_MODELS = [
-        'gemini-3.6-flash',
-        'gemini-3.5-flash-lite',
-        'gemini-3.8-flash',
-        'gemini-2.5-flash-lite'
-      ];
-
-      function openVetDB() {
-        return new Promise(function (resolve, reject) {
-          if (!window.indexedDB) {
-            reject(new Error('no_idb'));
-            return;
-          }
-          const req = indexedDB.open(VET_IDB_NAME, 1);
-          req.onupgradeneeded = function (e) {
-            const db = e.target.result;
-            if (!db.objectStoreNames.contains(VET_IDB_STORE)) {
-              db.createObjectStore(VET_IDB_STORE, { keyPath: 'id' });
-            }
-          };
-          req.onsuccess = function () { resolve(req.result); };
-          req.onerror = function () { reject(req.error || new Error('idb_err')); };
-        });
-      }
-
-      async function idbGetAllSources() {
-        try {
-          const db = await openVetDB();
-          return await new Promise(function (resolve, reject) {
-            const tx = db.transaction(VET_IDB_STORE, 'readonly');
-            const req = tx.objectStore(VET_IDB_STORE).getAll();
-            req.onsuccess = function () { resolve(Array.isArray(req.result) ? req.result : []); };
-            req.onerror = function () { reject(req.error); };
-          });
-        } catch (e) {
-          return loadLegacyLocalKB();
-        }
-      }
-
-      async function idbPutSource(src) {
-        const db = await openVetDB();
-        return await new Promise(function (resolve, reject) {
-          const tx = db.transaction(VET_IDB_STORE, 'readwrite');
-          tx.objectStore(VET_IDB_STORE).put(src);
-          tx.oncomplete = function () { resolve(); };
-          tx.onerror = function () { reject(tx.error); };
-        });
-      }
-
-      async function idbDeleteSource(id) {
-        const db = await openVetDB();
-        return await new Promise(function (resolve, reject) {
-          const tx = db.transaction(VET_IDB_STORE, 'readwrite');
-          tx.objectStore(VET_IDB_STORE).delete(id);
-          tx.oncomplete = function () { resolve(); };
-          tx.onerror = function () { reject(tx.error); };
-        });
-      }
-
-      function loadLegacyLocalKB() {
+      function loadCustomKB() {
         try {
           const raw = localStorage.getItem(VET_KB_STORAGE_KEY);
           if (!raw) return [];
           const arr = JSON.parse(raw);
-          if (!Array.isArray(arr)) return [];
-          return arr.map(function (item, idx) {
-            return {
-              id: item.id || ('legacy-' + idx),
-              name: item.title || ('مرجع ' + (idx + 1)),
-              type: 'txt',
-              size: (item.content || '').length,
-              active: true,
-              addedAt: Date.now(),
-              chunks: [{
-                id: (item.id || ('legacy-' + idx)) + '-c0',
-                title: item.title || ('مرجع ' + (idx + 1)),
-                source: item.source || 'ملف مضاف سابقًا',
-                keywords: Array.isArray(item.keywords) ? item.keywords : [],
-                content: item.content || ''
-              }]
-            };
-          });
+          return Array.isArray(arr) ? arr : [];
         } catch (e) {
           return [];
         }
       }
 
-      function chunkText(text, maxLen, overlap) {
-        const clean = String(text || '').replace(/\r\n/g, '\n').trim();
-        if (!clean) return [];
-        const target = maxLen || 2200;
-        const ov = overlap || 220;
-        if (clean.length <= target) return [clean];
-        const chunks = [];
-        let start = 0;
-        while (start < clean.length) {
-          let end = Math.min(start + target, clean.length);
-          if (end < clean.length) {
-            const nl = clean.lastIndexOf('\n', end);
-            const sp = clean.lastIndexOf(' ', end);
-            if (nl > start + Math.floor(target * 0.55)) end = nl;
-            else if (sp > start + Math.floor(target * 0.65)) end = sp;
-          }
-          const part = clean.slice(start, end).trim();
-          if (part) chunks.push(part);
-          if (end >= clean.length) break;
-          start = Math.max(end - ov, start + 1);
+      function saveCustomKB(arr) {
+        try {
+          localStorage.setItem(VET_KB_STORAGE_KEY, JSON.stringify(arr));
+        } catch (e) {
+          showToast('تعذر حفظ المصدر على الجهاز', 'error');
         }
-        return chunks;
       }
 
-      function formatBytes(bytes) {
-        const b = Number(bytes) || 0;
-        if (b < 1024) return b + ' بايت';
-        if (b < 1024 * 1024) return fmtDec(b / 1024, 1) + ' ك.ب';
-        return fmtDec(b / (1024 * 1024), 2) + ' م.ب';
-      }
-
-      let customSources = [];
-      let vetChatHistory = [];
-      let vetBusy = false;
-
-      async function initCustomSources() {
-        customSources = await idbGetAllSources();
-        // One-time migration from legacy localStorage KB if IndexedDB is empty
-        if (customSources.length === 0) {
-          const legacy = loadLegacyLocalKB();
-          if (legacy.length > 0) {
-            try {
-              for (let i = 0; i < legacy.length; i++) {
-                await idbPutSource(legacy[i]);
-              }
-              customSources = legacy;
-              localStorage.removeItem(VET_KB_STORAGE_KEY);
-            } catch (e) {
-              customSources = legacy;
-            }
-          }
-        }
-        renderSourcesList();
-        renderVetTab();
-      }
+      let customKB = loadCustomKB();
 
       function getAllKB() {
-        const list = BUILTIN_VET_KB.slice();
-        customSources.forEach(function (src) {
-          if (src.type !== 'pdf' && Array.isArray(src.chunks)) {
-            src.chunks.forEach(function (ch) { list.push(ch); });
-          }
-        });
-        return list;
-      }
-
-      function getActivePdfSources() {
-        return customSources.filter(function (src) {
-          return src.type === 'pdf' && src.active !== false && src.base64;
-        });
-      }
-
-      function renderSourcesList() {
-        const countEl = document.getElementById('custom-sources-count');
-        const listEl = document.getElementById('custom-sources-list');
-        if (countEl) countEl.textContent = String(customSources.length);
-        if (!listEl) return;
-        listEl.innerHTML = '';
-
-        if (customSources.length === 0) {
-          const empty = document.createElement('div');
-          empty.style.cssText = 'font-size:0.84rem; color:var(--text-muted); padding:6px 2px;';
-          empty.textContent = 'لم تُضف ملفات بعد. اضغط «+ رفع ملفات مصادر» لإضافة كتبك أو ملفات PDF/TXT من جهازك أو Google Drive.';
-          listEl.appendChild(empty);
-          updateChatStatusBar();
-          return;
-        }
-
-        customSources.forEach(function (src) {
-          const item = document.createElement('div');
-          item.className = 'source-item';
-
-          const main = document.createElement('div');
-          main.className = 'source-item-main';
-
-          const title = document.createElement('div');
-          title.className = 'source-item-title';
-          title.textContent = src.name;
-          main.appendChild(title);
-
-          const meta = document.createElement('div');
-          meta.className = 'source-item-meta';
-
-          const pill = document.createElement('span');
-          pill.className = 'type-pill' + (src.type === 'pdf' ? ' pdf' : '');
-          pill.textContent = (src.type || 'txt').toUpperCase();
-          meta.appendChild(pill);
-
-          const info = document.createElement('span');
-          info.textContent = src.type === 'pdf'
-            ? (formatBytes(src.size) + ' • يُرسل مباشرة إلى Gemini')
-            : (formatBytes(src.size) + ' • ' + (Array.isArray(src.chunks) ? src.chunks.length : 1) + ' مقطع بحث');
-          meta.appendChild(info);
-
-          if (src.type === 'pdf') {
-            const lbl = document.createElement('label');
-            lbl.style.cssText = 'display:inline-flex; align-items:center; gap:4px; cursor:pointer; color:var(--primary); font-weight:800;';
-            const cb = document.createElement('input');
-            cb.type = 'checkbox';
-            cb.checked = src.active !== false;
-            cb.style.cssText = 'width:16px; height:16px; min-height:16px; accent-color:var(--primary);';
-            cb.addEventListener('change', async function () {
-              src.active = cb.checked;
-              try { await idbPutSource(src); } catch (e) {}
-              updateChatStatusBar();
-            });
-            lbl.appendChild(cb);
-            lbl.appendChild(document.createTextNode('تفعيل في الشات'));
-            meta.appendChild(lbl);
-          }
-
-          main.appendChild(meta);
-          item.appendChild(main);
-
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'source-del-btn';
-          delBtn.title = 'حذف الملف';
-          delBtn.textContent = '🗑';
-          delBtn.addEventListener('click', function () {
-            openConfirm('حذف المصدر', 'هل تريد حذف «' + src.name + '» من مراجع المساعد البيطري؟', async function () {
-              try { await idbDeleteSource(src.id); } catch (e) {}
-              customSources = customSources.filter(function (s) { return s.id !== src.id; });
-              renderSourcesList();
-              renderVetTab();
-              showToast('تم حذف المصدر', 'success');
-            });
-          });
-          item.appendChild(delBtn);
-
-          listEl.appendChild(item);
-        });
-        updateChatStatusBar();
+        return BUILTIN_VET_KB.concat(customKB);
       }
 
       function normalizeArabic(text) {
@@ -4369,44 +3382,25 @@
           .trim();
       }
 
-      const AR_STOPWORDS = {
-        'في': 1, 'من': 1, 'على': 1, 'الى': 1, 'عن': 1, 'مع': 1, 'او': 1, 'و': 1,
-        'ما': 1, 'هو': 1, 'هي': 1, 'هل': 1, 'كيف': 1, 'ليه': 1, 'ازاي': 1, 'ايه': 1,
-        'عايز': 1, 'عند': 1, 'عندي': 1, 'كان': 1, 'كل': 1, 'بعد': 1, 'قبل': 1, 'ثم': 1,
-        'هذا': 1, 'هذه': 1, 'التي': 1, 'الذي': 1, 'لو': 1, 'لا': 1, 'مش': 1, 'ممكن': 1
-      };
-
-      function searchKB(query, limit) {
+      function searchKB(query) {
         const qNorm = normalizeArabic(query);
         if (!qNorm) return [];
-        const tokens = qNorm.split(' ').filter(function (t) {
-          return t.length >= 2 && !AR_STOPWORDS[t];
-        });
-        const activeTokens = tokens.length > 0 ? tokens : qNorm.split(' ').filter(function (t) { return t.length >= 2; });
+        const tokens = qNorm.split(' ').filter(function (t) { return t.length >= 2; });
         const scored = [];
         getAllKB().forEach(function (doc) {
-          const titleNorm = normalizeArabic(doc.title || '');
-          const kwNorm = normalizeArabic((doc.keywords || []).join(' '));
-          const contentNorm = normalizeArabic(doc.content || '');
+          const hay = normalizeArabic(doc.title + ' ' + (doc.keywords || []).join(' ') + ' ' + doc.content);
           let score = 0;
-          if (qNorm.length >= 4 && (titleNorm.indexOf(qNorm) !== -1 || contentNorm.indexOf(qNorm) !== -1)) {
-            score += 10;
-          }
-          activeTokens.forEach(function (tk) {
+          if (hay.indexOf(qNorm) !== -1) score += 10;
+          tokens.forEach(function (tk) {
             const stem = tk.startsWith('ال') && tk.length > 3 ? tk.slice(2) : tk;
-            if (titleNorm.indexOf(stem) !== -1) score += 6;
-            if (kwNorm.indexOf(stem) !== -1) score += 4.5;
-            if (contentNorm.indexOf(stem) !== -1) {
-              score += 1.5;
-              const hits = contentNorm.split(stem).length - 1;
-              if (hits > 1) score += Math.min(3, (hits - 1) * 0.6);
-            }
+            if (normalizeArabic(doc.title).indexOf(stem) !== -1) score += 5;
+            if ((doc.keywords || []).some(function (kw) { return normalizeArabic(kw).indexOf(stem) !== -1; })) score += 4;
+            if (hay.indexOf(stem) !== -1) score += 1.5;
           });
-          if (doc.isCustom && score > 0) score *= 1.15;
           if (score > 0) scored.push({ doc: doc, score: score });
         });
         scored.sort(function (a, b) { return b.score - a.score; });
-        return scored.slice(0, limit || 5).map(function (x) { return x.doc; });
+        return scored.slice(0, 3).map(function (x) { return x.doc; });
       }
 
       // Dose Calculator Logic
@@ -4467,8 +3461,9 @@
         const wkDays = [28, 21, 14, 7];
         let pickedWeight = 0;
         for (let i = 0; i < wkDays.length; i++) {
-          if (hasVal(state.weekly[wkDays[i]]) && num(state.weekly[wkDays[i]]) > 0) {
-            pickedWeight = num(state.weekly[wkDays[i]]);
+          const avgW = getWeeklyAvgWeight(wkDays[i]);
+          if (avgW !== null && avgW > 0) {
+            pickedWeight = avgW;
             break;
           }
         }
@@ -4483,484 +3478,107 @@
         showToast('تم سحب العدد والوزن من اليومية', 'success');
       }
 
-      // Safe DOM formatter for **bold** and newlines (no innerHTML injection)
-      function appendFormattedText(container, rawText) {
-        const text = String(rawText || '');
-        const parts = text.split(/(\*\*[^*\n]+\*\*)/g);
-        parts.forEach(function (part) {
-          if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
-            const strong = document.createElement('strong');
-            strong.textContent = part.slice(2, -2);
-            container.appendChild(strong);
-          } else {
-            container.appendChild(document.createTextNode(part));
-          }
-        });
-      }
-
-      function appendChatMsg(role, text, sourceLabel, tagType) {
+      function appendChatMsg(role, text, sourceLabel) {
         const box = document.getElementById('vet-chat-box');
         const div = document.createElement('div');
         div.className = 'chat-msg ' + role;
-
-        const body = document.createElement('div');
-        body.className = 'chat-msg-body';
-        if (role === 'user') {
-          body.textContent = text;
-        } else {
-          appendFormattedText(body, text);
-        }
-        div.appendChild(body);
-
+        div.textContent = text;
         if (sourceLabel) {
           const tag = document.createElement('div');
-          tag.className = 'src-tag' + (tagType ? ' ' + tagType : '');
+          tag.className = 'src-tag';
           tag.textContent = sourceLabel;
           div.appendChild(tag);
         }
         box.appendChild(div);
         box.scrollTop = box.scrollHeight;
-        return div;
       }
 
       function getSavedGeminiKey() {
-        try { return (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim(); } catch (e) { return ''; }
+        try { return localStorage.getItem(GEMINI_KEY_STORAGE) || ''; } catch (e) { return ''; }
       }
 
-      function getSavedGeminiModel() {
-        try {
-          return (localStorage.getItem(GEMINI_MODEL_STORAGE) || '').trim() || DEFAULT_GEMINI_MODELS[0];
-        } catch (e) {
-          return DEFAULT_GEMINI_MODELS[0];
-        }
-      }
-
-      function getVetAnswerMode() {
-        try {
-          const v = localStorage.getItem(VET_MODE_STORAGE);
-          return v === 'sources_only' ? 'sources_only' : 'hybrid';
-        } catch (e) {
-          return 'hybrid';
-        }
-      }
-
-      function getVetUseFarmCtx() {
-        try {
-          const v = localStorage.getItem(VET_FARM_CTX_STORAGE);
-          return v === null ? true : v === '1';
-        } catch (e) { return true; }
-      }
-
-      function getVetUseMemory() {
-        try {
-          const v = localStorage.getItem(VET_MEMORY_STORAGE);
-          return v === null ? true : v === '1';
-        } catch (e) { return true; }
-      }
-
-      function updateChatStatusBar() {
-        const bar = document.getElementById('chat-status-bar');
-        const modeEl = document.getElementById('chat-mode-indicator');
-        const pdfEl = document.getElementById('chat-pdf-indicator');
-        if (!bar || !modeEl) return;
-
+      function updateApiKeyStatus() {
         const key = getSavedGeminiKey();
-        const model = getSavedGeminiModel();
-        const activePdfs = getActivePdfSources();
-
-        if (key && navigator.onLine) {
-          bar.classList.add('online');
-          modeEl.textContent = '🟢 متصل بـ Gemini (' + model + ')';
-        } else if (key && !navigator.onLine) {
-          bar.classList.remove('online');
-          modeEl.textContent = '🟡 بدون إنترنت الآن — وضع البحث المحلي في ملفاتك';
-        } else {
-          bar.classList.remove('online');
-          modeEl.textContent = '🟡 وضع البحث المحلي — أضف مفتاح Google AI Studio لتفعيل الذكاء الاصطناعي';
-        }
-
-        if (pdfEl) {
-          if (activePdfs.length > 0) {
-            pdfEl.style.display = 'inline';
-            pdfEl.textContent = '📎 PDF مفعّل: ' + activePdfs.length;
-          } else {
-            pdfEl.style.display = 'none';
-          }
-        }
-      }
-
-      function updateApiKeyStatus(overrideMsg) {
-        const key = getSavedGeminiKey();
-        const keyInput = document.getElementById('gemini-api-key');
-        const modelSel = document.getElementById('gemini-model-select');
-        const modeSel = document.getElementById('vet-answer-mode');
-        const farmCb = document.getElementById('vet-use-farm-context');
-        const memCb = document.getElementById('vet-use-memory');
         const el = document.getElementById('api-key-status');
-
-        if (keyInput && document.activeElement !== keyInput) keyInput.value = key;
-        if (modelSel) {
-          const savedModel = getSavedGeminiModel();
-          let found = false;
-          for (let i = 0; i < modelSel.options.length; i++) {
-            if (modelSel.options[i].value === savedModel) { found = true; break; }
-          }
-          if (!found && savedModel) {
-            const opt = document.createElement('option');
-            opt.value = savedModel;
-            opt.textContent = savedModel;
-            modelSel.appendChild(opt);
-          }
-          modelSel.value = savedModel;
-        }
-        if (modeSel) modeSel.value = getVetAnswerMode();
-        if (farmCb) farmCb.checked = getVetUseFarmCtx();
-        if (memCb) memCb.checked = getVetUseMemory();
-
-        if (el) {
-          if (overrideMsg) {
-            el.textContent = overrideMsg;
-          } else if (key) {
-            el.textContent = navigator.onLine
-              ? 'الحالة: ✅ مفتاح Gemini محفوظ وجاهز (' + getSavedGeminiModel() + ').'
-              : 'الحالة: مفتاح Gemini محفوظ، لكن لا يوجد إنترنت حاليًا (يعمل بالبحث المحلي).';
-          } else {
-            el.textContent = 'الحالة: لم يُضف مفتاح بعد — الصق مفتاح Google AI Studio واضغط «حفظ المفتاح».';
-          }
-        }
-        updateChatStatusBar();
+        if (!el) return;
+        el.textContent = key
+          ? 'الحالة: مفتاح Gemini محفوظ على الجهاز (يستخدم عند وجود إنترنت).'
+          : 'الحالة: وضع البحث المباشر من الملفات (بدون نت).';
       }
 
-      function buildFarmContextSummary() {
-        const day = state.currentDay;
-        const d = getDayObj(day);
-        const calc = computeUpToDay(day);
-        const initTotal = num(state.setup.chicks.h1) + num(state.setup.chicks.h2) + num(state.setup.chicks.h3) + num(state.setup.chicks.h4);
-        if (initTotal <= 0 && calc.closingBirds <= 0) return '';
-
-        const lines = [];
-        lines.push('• عمر الدورة الحالي: اليوم ' + day);
-        if (state.setup.farmName) lines.push('• اسم المزرعة: ' + state.setup.farmName);
-        if (initTotal > 0) lines.push('• عدد الاستقبال الكلي: ' + Math.round(initTotal) + ' طائر');
-        if (calc.closingBirds > 0) lines.push('• العدد المتبقي الحالي: ' + Math.round(calc.closingBirds) + ' طائر');
-        lines.push('• نافق اليوم: ' + Math.round(calc.dayMort) + ' | النافق+الفرزة التراكمي: ' + Math.round(calc.cumMortAndCull) + (initTotal > 0 ? (' (' + fmtDec((calc.cumMortAndCull / initTotal) * 100, 2) + '%)') : ''));
-        if (d.temp) lines.push('• الحرارة المسجلة اليوم: ' + d.temp);
-        if (d.water) lines.push('• المياه اليوم: ' + d.water);
-        if (d.light) lines.push('• الإضاءة/الإظلام اليوم: ' + d.light);
-
-        const wkWeights = [7, 14, 21, 28].filter(function (wk) {
-          return hasVal(state.weekly[wk]) && num(state.weekly[wk]) > 0;
-        }).map(function (wk) {
-          const cat = COBB_CATALOG.find(function (c) { return c.day === wk; });
-          return 'يوم ' + wk + ': ' + state.weekly[wk] + ' جم' + (cat ? (' (معيار كوب 500: ' + cat.weight + ' جم)') : '');
-        });
-        if (wkWeights.length > 0) lines.push('• الأوزان الأسبوعية الفعلية: ' + wkWeights.join(' | '));
-
-        const medNames = (d.meds || []).map(function (m) { return (m.name || '').trim(); }).filter(Boolean);
-        if (medNames.length > 0) lines.push('• الأدوية المسجلة اليوم: ' + medNames.join('، '));
-
-        return lines.join('\n');
-      }
-
-      function friendlyGeminiError(status, errMsg) {
-        const msg = String(errMsg || '');
-        if (status === 400 && /api[_ ]?key/i.test(msg)) return 'مفتاح API غير صالح — تأكد إنك نسخت المفتاح كامل من Google AI Studio بدون مسافات.';
-        if (status === 401 || status === 403) return 'تم رفض المفتاح (صلاحية أو مفتاح غير صحيح). راجع المفتاح في Google AI Studio.';
-        if (status === 404) return 'الموديل المختار غير متاح على حسابك. اضغط زر «تحديث» بجانب قائمة الموديلات واختر موديل متاح.';
-        if (status === 429) return 'وصلت للحد المسموح للحصة المجانية حاليًا (429). انتظر دقيقة وجرّب تاني أو اختر موديل أخف مثل gemini-3.5-flash-lite.';
-        if (status === 503 || status === 500) return 'ضغط مؤقت على خوادم Google. جرّب تاني بعد ثوانٍ.';
-        if (status === 413 || /size|too large|payload/i.test(msg)) return 'حجم ملف PDF المفعّل كبير جدًا على الطلب الواحد. عطّل علامة التفعيل عن بعض ملفات PDF وجرّب تاني.';
-        return 'تعذر الاتصال بـ Gemini' + (status ? (' (خطأ ' + status + ')') : '') + (msg ? (': ' + msg.slice(0, 160)) : '');
-      }
-
-      async function geminiGenerateOnce(apiKey, model, payload) {
-        const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-goog-api-key': apiKey
-          },
-          body: JSON.stringify(payload)
-        });
-        let data = null;
-        try { data = await res.json(); } catch (e) {}
-        if (!res.ok) {
-          const msg = (data && data.error && data.error.message) ? data.error.message : '';
-          const err = new Error(friendlyGeminiError(res.status, msg));
-          err.status = res.status;
-          err.rawMessage = msg;
-          throw err;
-        }
-        const cand = data && data.candidates && data.candidates[0];
-        const parts = cand && cand.content && cand.content.parts ? cand.content.parts : [];
-        const text = parts.map(function (p) { return p.text || ''; }).join('').trim();
-        if (!text) {
-          const reason = cand && cand.finishReason ? cand.finishReason : 'empty_response';
-          throw new Error('لم يُرجِع الموديل نصًا (السبب: ' + reason + ').');
-        }
-        return { text: text, usedModel: (data && data.modelVersion) ? data.modelVersion : model };
-      }
-
-      async function callGeminiWithFallback(apiKey, preferredModel, payload) {
-        const queue = [preferredModel].concat(DEFAULT_GEMINI_MODELS.filter(function (m) { return m !== preferredModel; }));
-        let lastErr = null;
-        for (let i = 0; i < queue.length; i++) {
-          try {
-            return await geminiGenerateOnce(apiKey, queue[i], payload);
-          } catch (err) {
-            lastErr = err;
-            // Only auto-fallback if the model ID was not found / unavailable
-            if (err && err.status === 404) continue;
-            throw err;
-          }
-        }
-        throw lastErr || new Error('فشل الاتصال بكل الموديلات المتاحة.');
-      }
-
-      async function refreshGeminiModels() {
-        const key = getSavedGeminiKey() || (document.getElementById('gemini-api-key').value || '').trim();
-        if (!key) {
-          showToast('أضف مفتاح Google AI Studio أولًا', 'error');
-          return;
-        }
-        updateApiKeyStatus('جاري جلب الموديلات المتاحة على حسابك...');
-        try {
-          const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=100', {
-            headers: { 'x-goog-api-key': key }
-          });
-          const data = await res.json();
-          if (!res.ok) {
-            const msg = (data && data.error && data.error.message) ? data.error.message : '';
-            throw new Error(friendlyGeminiError(res.status, msg));
-          }
-          const models = (data.models || []).filter(function (m) {
-            const name = String(m.name || '');
-            const methods = Array.isArray(m.supportedGenerationMethods) ? m.supportedGenerationMethods : [];
-            return methods.indexOf('generateContent') !== -1 && /gemini/i.test(name) && !/image|tts|audio|live|embedding|vision-only/i.test(name);
-          }).map(function (m) {
-            return {
-              id: String(m.name || '').replace(/^models\//, ''),
-              label: m.displayName || String(m.name || '').replace(/^models\//, '')
-            };
-          });
-
-          if (models.length === 0) throw new Error('لم تُعثر موديلات Gemini تدعم المحادثة على هذا المفتاح.');
-
-          const sel = document.getElementById('gemini-model-select');
-          const prev = getSavedGeminiModel();
-          sel.innerHTML = '';
-          models.forEach(function (m) {
-            const opt = document.createElement('option');
-            opt.value = m.id;
-            opt.textContent = m.id + (m.label && m.label !== m.id ? (' — ' + m.label) : '');
-            sel.appendChild(opt);
-          });
-          const keep = models.some(function (m) { return m.id === prev; }) ? prev : models[0].id;
-          sel.value = keep;
-          try { localStorage.setItem(GEMINI_MODEL_STORAGE, keep); } catch (e) {}
-          updateApiKeyStatus('الحالة: ✅ تم تحديث القائمة (' + models.length + ' موديل متاح).');
-          showToast('تم تحديث قائمة الموديلات من Google', 'success');
-        } catch (err) {
-          updateApiKeyStatus('خطأ: ' + err.message);
-          showToast(err.message, 'error');
-        }
-      }
-
-      async function testGeminiConnection() {
-        const key = (document.getElementById('gemini-api-key').value || '').trim() || getSavedGeminiKey();
-        if (!key) {
-          showToast('الصق المفتاح أولًا ثم اضغط اختبار', 'error');
-          return;
-        }
-        if (!navigator.onLine) {
-          showToast('لا يوجد إنترنت حاليًا للاختبار', 'error');
-          return;
-        }
-        const model = document.getElementById('gemini-model-select').value || getSavedGeminiModel();
-        updateApiKeyStatus('جاري اختبار الاتصال بـ ' + model + '...');
-        try {
-          const r = await callGeminiWithFallback(key, model, {
-            contents: [{ role: 'user', parts: [{ text: 'قل فقط: متصل وجاهز' }] }],
-            generationConfig: { maxOutputTokens: 32, temperature: 0 }
-          });
-          try {
-            localStorage.setItem(GEMINI_KEY_STORAGE, key);
-            localStorage.setItem(GEMINI_MODEL_STORAGE, r.usedModel);
-          } catch (e) {}
-          updateApiKeyStatus('الحالة: ✅ الاتصال ناجح! الموديل الفعلي: ' + r.usedModel);
-          showToast('المفتاح شغال تمام ✓ (' + r.usedModel + ')', 'success');
-        } catch (err) {
-          updateApiKeyStatus('❌ ' + err.message);
-          showToast('فشل الاختبار: راجع الرسالة بالأسفل', 'error');
-        }
-      }
-
-      async function handleVetQuestion(rawQuery) {
+            async function handleVetQuestion(rawQuery) {
         const q = String(rawQuery || '').trim();
-        if (!q || vetBusy) return;
+        if (!q) return;
         appendChatMsg('user', q);
-        document.getElementById('vet-chat-input').value = '';
+        const inp = document.getElementById('vet-chat-input');
+        if (inp) inp.value = '';
 
-        const matches = searchKB(q, 6);
+        const matches = searchKB(q);
         const apiKey = getSavedGeminiKey();
-        const activePdfs = getActivePdfSources();
-        const answerMode = getVetAnswerMode();
-        const useFarmCtx = getVetUseFarmCtx();
-        const useMemory = getVetUseMemory();
+        const chatBox = document.getElementById('vet-chat-box');
 
-        // Try Gemini API if key is set and online
+        function removeLoadingBubble(el) {
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+        }
+
+        // Try Gemini API only when key is saved and online, with strict 6s timeout
         if (apiKey && navigator.onLine) {
-          vetBusy = true;
-          const sendBtn = document.getElementById('btn-vet-send');
-          if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = '...'; }
-          const loadingEl = appendChatMsg('loading', 'جاري التحليل العلمي والبحث في ملفاتك...');
-
+          let loadingEl = null;
+          if (chatBox) {
+            loadingEl = document.createElement('div');
+            loadingEl.className = 'chat-msg bot';
+            loadingEl.textContent = 'جاري تجهيز الإجابة... (حد أقصى 6 ثوانٍ)';
+            chatBox.appendChild(loadingEl);
+            chatBox.scrollTop = chatBox.scrollHeight;
+          }
+          const controller = typeof AbortController === 'function' ? new AbortController() : null;
+          const timer = controller ? setTimeout(function () { controller.abort(); }, 6000) : null;
           try {
-            const farmCtx = useFarmCtx ? buildFarmContextSummary() : '';
             const contextText = matches.length > 0
-              ? matches.map(function (m, idx) {
-                  return '[' + (idx + 1) + '] المصدر: ' + (m.source || 'مرجع محلي') + '\nالعنوان: ' + m.title + '\n' + m.content;
-                }).join('\n\n---\n\n')
-              : 'لا توجد فقرة نصية مطابقة مباشرة في الملخص المحلي أو الملفات النصية المضافة.';
-
-            const modeInstruction = answerMode === 'sources_only'
-              ? 'التزم فقط بالمصادر المرفقة (النصوص وملفات PDF إن وجدت). إذا لم تجد الإجابة فيها اذكر ذلك بوضوح ولا تخترع معلومات.'
-              : 'الأولوية القصوى للمصادر المرفقة (النصوص وملفات PDF). إذا لم تكفِ المصادر أو لم تغطِّ السؤال بالكامل، أكمل الإجابة بعلمك البيطري التخصصي الموثوق في تربية دجاج التسمين (كوب 500 وروس وإربو)، ووضّح للمربي بدقة أي نقطة مأخوذة من **«ملفاتك»** وأي نقطة من **«العلم البيطري العام»**.';
-
-            const systemText = [
-              'أنت استشاري بيطري متخصص في مزارع دجاج التسمين تتحدث بالعربية الواضحة والعملية (مع المصطلحات العلمية الدقيقة عند الحاجة).',
-              modeInstruction,
-              'قواعد الإجابة العلمية القوية:',
-              '1) نظم الإجابة بنقاط واضحة وعناوين عريضة (**عنوان**).',
-              '2) في الأسئلة المرضية: اذكر الأسباب المحتملة / التشخيص التفريقي، العلامات الميدانية والتشريحية الفارقة، خطوات الوقاية والأمان الحيوي، الفئة العلاجية والداعمة المقترحة (مع عدم الجزم بالجرعة بدون معرفة التركيز ووزن الطائر ونشرة الدواء).',
-              '3) في الأسئلة الغذائية أو الرعائية أو التهوية أو التحصين: قدّم خطوات عملية وأرقام قياسية دقيقة قابلة للتطبيق فورًا في العنبر.',
-              '4) اختم دائمًا بتنبيه موجز بخصوص **فترة السحب** عند ذكر أي دواء، وبأهمية مراجعة الطبيب البيطري الميداني للحالات الحادة أو التشريح.',
-              '5) لا تستخدم جداول Markdown معقدة، استخدم نقاط قصيرة سهلة القراءة على الموبايل.'
-            ].join('\n');
-
-            const contents = [];
-            if (useMemory && vetChatHistory.length > 0) {
-              const recent = vetChatHistory.slice(-8);
-              recent.forEach(function (turn) {
-                contents.push({ role: turn.role, parts: [{ text: turn.text }] });
-              });
-            }
-
-            const userParts = [];
-            // Attach active PDF files directly for native Gemini reading
-            activePdfs.slice(0, 3).forEach(function (pdf) {
-              userParts.push({
-                inline_data: {
-                  mime_type: 'application/pdf',
-                  data: pdf.base64
-                }
-              });
-            });
-
-            const promptBlocks = [];
-            if (farmCtx) promptBlocks.push('بيانات دورتي الحالية من التطبيق:\n' + farmCtx);
-            promptBlocks.push('مقتطفات من ملفاتي ومراجعي:\n' + contextText);
-            if (activePdfs.length > 0) {
-              promptBlocks.push('ملفات PDF المرفقة مع هذا السؤال: ' + activePdfs.slice(0, 3).map(function (p) { return p.name; }).join('، '));
-            }
-            promptBlocks.push('سؤالي: ' + q);
-
-            userParts.push({ text: promptBlocks.join('\n\n====================\n\n') });
-            contents.push({ role: 'user', parts: userParts });
-
-            const payload = {
-              system_instruction: { parts: [{ text: systemText }] },
-              contents: contents,
-              generationConfig: {
-                temperature: answerMode === 'sources_only' ? 0.2 : 0.45,
-                maxOutputTokens: 2048
-              }
+              ? matches.map(function (m) { return 'المصدر: ' + m.source + '\nالعنوان: ' + m.title + '\n' + m.content; }).join('\n\n---\n\n')
+              : 'لا توجد فقرة مطابقة مباشرة في الملخص المحلي.';
+            const prompt = 'أنت مساعد بيطري متخصص في مزارع دجاج التسمين باللغة العربية البسيطة. أجب اعتمادًا على المصادر التالية من مجلد المستخدم فقط وبشكل مختصر ومنظم، مع تنبيه بمراجعة الطبيب البيطري وفترة السحب عند ذكر أي دواء:\n\n' + contextText + '\n\nسؤال المستخدم: ' + q;
+            const fetchOpts = {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
             };
-
-            const preferredModel = document.getElementById('gemini-model-select').value || getSavedGeminiModel();
-            const result = await callGeminiWithFallback(apiKey, preferredModel, payload);
-
-            if (loadingEl && loadingEl.parentNode) loadingEl.parentNode.removeChild(loadingEl);
-
-            const srcParts = [];
-            if (matches.length > 0) {
-              const titles = [];
-              matches.forEach(function (m) {
-                if (titles.indexOf(m.title) === -1) titles.push(m.title);
-              });
-              srcParts.push('مراجع: ' + titles.slice(0, 3).join(' • '));
+            if (controller) fetchOpts.signal = controller.signal;
+            const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + encodeURIComponent(apiKey), fetchOpts);
+            if (timer) clearTimeout(timer);
+            removeLoadingBubble(loadingEl);
+            if (!res.ok) throw new Error('api status ' + res.status);
+            const data = await res.json();
+            const reply = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] ? data.candidates[0].content.parts[0].text : '';
+            if (reply) {
+              const srcNames = matches.length > 0 ? matches.map(function (m) { return m.title; }).join(' • ') : 'إجابة عبر Gemini API';
+              appendChatMsg('bot', reply.trim(), 'Gemini + ملفاتك: ' + srcNames);
+              return;
             }
-            if (activePdfs.length > 0) srcParts.push('PDF: ' + activePdfs.length);
-            const tagText = 'Gemini (' + result.usedModel + ')' + (srcParts.length > 0 ? (' • ' + srcParts.join(' | ')) : ' • علم بيطري عام');
-
-            appendChatMsg('bot', result.text, tagText, 'gemini');
-            vetChatHistory.push({ role: 'user', text: q });
-            vetChatHistory.push({ role: 'model', text: result.text });
-            if (vetChatHistory.length > 16) vetChatHistory = vetChatHistory.slice(-16);
-
-            vetBusy = false;
-            if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = 'إرسال'; }
-            return;
-          } catch (err) {
-            if (loadingEl && loadingEl.parentNode) loadingEl.parentNode.removeChild(loadingEl);
-            vetBusy = false;
-            if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = 'إرسال'; }
-            appendChatMsg(
-              'error',
-              'تعذر الحصول على إجابة من Gemini: ' + err.message + '\n\nسأعرض لك أقرب نتائج محلية من ملفاتك إن وجدت:',
-              'خطأ اتصال Gemini',
-              'err'
-            );
+          } catch (e) {
+            if (timer) clearTimeout(timer);
+            removeLoadingBubble(loadingEl);
           }
         }
 
-        // Offline / Fallback direct search in KB
+        // Instant offline direct search in Drive KB (21 references)
         if (matches.length === 0) {
           appendChatMsg(
             'bot',
-            'لم أجد نتيجة مطابقة مباشرة في الملفات المحلية بدون إنترنت.\n• جرّب كلمات مفتاحية مثل: نيوكاسل، كلوستريديا، عرج، تحصين ماء الشرب، التطهير، تداخلات الأدوية، العلائق.\n• أو أضف ملفاتك من زر «+ رفع ملفات مصادر»، أو تأكد من حفظ مفتاح Google AI Studio وتشغيل الإنترنت للإجابة العلمية الكاملة.',
-            'بحث محلي بدون إنترنت',
-            'offline'
+            'لم أجد نتيجة مطابقة مباشرة في المراجع المحلية. جرّب كلمات مثل: فترات السحب، التشخيص التنفسي، مشاكل الهضم، التهوية، الإظلام، التغذية، المعادلات، جرعات المضادات، حقنة الدواجن، السموم الفطرية، نيوكاسل، كلوستريديا، عرج، تحصين ماء الشرب، التطهير.',
+            'بحث محلي فوري بدون إنترنت'
           );
           return;
         }
-        matches.slice(0, 3).forEach(function (doc) {
-          appendChatMsg('bot', '**' + doc.title + '**\n\n' + doc.content, doc.source || 'بحث محلي بدون إنترنت', 'offline');
+        matches.forEach(function (doc) {
+          appendChatMsg('bot', doc.title + '\n\n' + doc.content, doc.source);
         });
       }
 
       function renderVetTab() {
-        const customChunkCount = customSources.reduce(function (sum, s) {
-          return sum + (s.type === 'pdf' ? 1 : (Array.isArray(s.chunks) ? s.chunks.length : 1));
-        }, 0);
-        const totalRefs = BUILTIN_VET_KB.length + customChunkCount;
-        const badge = document.getElementById('kb-count-badge');
-        if (badge) badge.textContent = totalRefs + ' مرجع';
+        document.getElementById('kb-count-badge').textContent = getAllKB().length + ' مراجع';
         updateDoseCalc();
         updateApiKeyStatus();
-      }
-
-      function fileToBase64(file) {
-        return new Promise(function (resolve, reject) {
-          const reader = new FileReader();
-          reader.onload = function () {
-            const res = String(reader.result || '');
-            const idx = res.indexOf(',');
-            resolve(idx !== -1 ? res.slice(idx + 1) : res);
-          };
-          reader.onerror = function () { reject(reader.error || new Error('read_err')); };
-          reader.readAsDataURL(file);
-        });
-      }
-
-      function readFileAsText(file) {
-        return new Promise(function (resolve, reject) {
-          const reader = new FileReader();
-          reader.onload = function () { resolve(String(reader.result || '')); };
-          reader.onerror = function () { reject(reader.error || new Error('read_err')); };
-          reader.readAsText(file, 'utf-8');
-        });
       }
 
       function bindVetEvents() {
@@ -5007,123 +3625,56 @@
         });
 
         document.getElementById('btn-clear-chat').addEventListener('click', function () {
-          vetChatHistory = [];
           const box = document.getElementById('vet-chat-box');
-          box.innerHTML = '';
-          appendChatMsg('bot', 'تم مسح المحادثة وذاكرتها. اسأل سؤالًا جديدًا عن أي مرض أو تحصين أو تغذية أو تطهير.', 'محادثة جديدة');
+          box.innerHTML = '<div class="chat-msg bot">تم مسح المحادثة. اسألني عن أي مرض أو تحصين أو تطهير أو رعاية من ملفاتك.<div class="src-tag">يعمل فورًا بدون إنترنت</div></div>';
         });
 
         document.getElementById('btn-import-kb').addEventListener('click', function () {
           document.getElementById('input-kb-file').click();
         });
 
-        document.getElementById('input-kb-file').addEventListener('change', async function (e) {
-          const files = e.target.files ? Array.prototype.slice.call(e.target.files) : [];
-          if (files.length === 0) return;
-          let addedCount = 0;
-
-          for (let i = 0; i < files.length; i++) {
-            const file = files[i];
-            const lower = file.name.toLowerCase();
-            try {
-              if (lower.endsWith('.pdf')) {
-                if (file.size > 12 * 1024 * 1024) {
-                  showToast('ملف ' + file.name + ' أكبر من 12 ميجابايت — قسّمه أو قلّل حجمه', 'error');
-                  continue;
-                }
-                const base64 = await fileToBase64(file);
-                const src = {
-                  id: 'src-' + Date.now() + '-' + i,
-                  name: file.name,
-                  type: 'pdf',
-                  size: file.size,
-                  active: true,
-                  addedAt: Date.now(),
-                  base64: base64,
-                  chunks: []
-                };
-                await idbPutSource(src);
-                customSources.push(src);
-                addedCount++;
-              } else if (lower.endsWith('.json')) {
-                const rawText = (await readFileAsText(file)).trim();
-                if (!rawText) continue;
+        document.getElementById('input-kb-file').addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function () {
+            const rawText = String(reader.result || '').trim();
+            if (!rawText) {
+              showToast('الملف فارغ', 'error');
+              return;
+            }
+            if (file.name.toLowerCase().endsWith('.json')) {
+              try {
                 const parsed = JSON.parse(rawText);
                 const list = Array.isArray(parsed) ? parsed : [parsed];
-                const chunks = [];
                 list.forEach(function (item, idx) {
-                  const content = item.content || JSON.stringify(item);
-                  const parts = chunkText(content, 2200, 220);
-                  parts.forEach(function (p, pIdx) {
-                    chunks.push({
-                      id: 'j-' + Date.now() + '-' + i + '-' + idx + '-' + pIdx,
-                      title: (item.title || file.name) + (parts.length > 1 ? (' (جزء ' + (pIdx + 1) + ')') : ''),
-                      source: item.source || ('ملف مضاف: ' + file.name),
-                      keywords: Array.isArray(item.keywords) ? item.keywords : [],
-                      content: p,
-                      isCustom: true
-                    });
+                  customKB.push({
+                    id: 'custom-' + Date.now() + '-' + idx,
+                    title: item.title || file.name,
+                    source: item.source || ('ملف مضاف: ' + file.name),
+                    keywords: Array.isArray(item.keywords) ? item.keywords : [],
+                    content: item.content || JSON.stringify(item)
                   });
                 });
-                const src = {
-                  id: 'src-' + Date.now() + '-' + i,
-                  name: file.name,
-                  type: 'json',
-                  size: file.size,
-                  active: true,
-                  addedAt: Date.now(),
-                  chunks: chunks
-                };
-                await idbPutSource(src);
-                customSources.push(src);
-                addedCount++;
-              } else {
-                const rawText = (await readFileAsText(file)).trim();
-                if (!rawText) continue;
-                const baseTitle = file.name.replace(/\.(txt|md)$/i, '');
-                const parts = chunkText(rawText, 2200, 220);
-                const baseKw = baseTitle.split(/[\s_-]+/).filter(Boolean);
-                const chunks = parts.map(function (p, pIdx) {
-                  return {
-                    id: 't-' + Date.now() + '-' + i + '-' + pIdx,
-                    title: baseTitle + (parts.length > 1 ? (' (جزء ' + (pIdx + 1) + '/' + parts.length + ')') : ''),
-                    source: 'ملف مضاف: ' + file.name,
-                    keywords: baseKw,
-                    content: p,
-                    isCustom: true
-                  };
-                });
-                const src = {
-                  id: 'src-' + Date.now() + '-' + i,
-                  name: file.name,
-                  type: lower.endsWith('.md') ? 'md' : 'txt',
-                  size: file.size,
-                  active: true,
-                  addedAt: Date.now(),
-                  chunks: chunks
-                };
-                await idbPutSource(src);
-                customSources.push(src);
-                addedCount++;
+              } catch (err) {
+                showToast('ملف JSON غير صالح', 'error');
+                return;
               }
-            } catch (err) {
-              showToast('تعذرت قراءة الملف: ' + file.name, 'error');
+            } else {
+              customKB.push({
+                id: 'custom-' + Date.now(),
+                title: file.name.replace(/\.(txt|md)$/i, ''),
+                source: 'ملف مضاف من الجهاز: ' + file.name,
+                keywords: file.name.replace(/\.(txt|md)$/i, '').split(/[\s_-]+/),
+                content: rawText.slice(0, 6000)
+              });
             }
-          }
-
-          if (addedCount > 0) {
-            renderSourcesList();
+            saveCustomKB(customKB);
             renderVetTab();
-            const details = document.getElementById('sources-details');
-            if (details) details.open = true;
-            showToast('تمت إضافة ' + addedCount + ' ملف مصدر بنجاح', 'success');
-          }
+            showToast('تمت إضافة المصدر لقاعدة المعرفة بنجاح', 'success');
+          };
+          reader.readAsText(file, 'utf-8');
           e.target.value = '';
-        });
-
-        document.getElementById('btn-toggle-key').addEventListener('click', function () {
-          const inp = document.getElementById('gemini-api-key');
-          inp.type = inp.type === 'password' ? 'text' : 'password';
         });
 
         document.getElementById('btn-save-api-key').addEventListener('click', function () {
@@ -5139,35 +3690,6 @@
           } catch (e) {}
           updateApiKeyStatus();
         });
-
-        document.getElementById('btn-remove-api-key').addEventListener('click', function () {
-          try { localStorage.removeItem(GEMINI_KEY_STORAGE); } catch (e) {}
-          document.getElementById('gemini-api-key').value = '';
-          updateApiKeyStatus('الحالة: تم حذف المفتاح — يعمل الشات الآن بالبحث المحلي.');
-          showToast('تم حذف المفتاح من الجهاز', 'success');
-        });
-
-        document.getElementById('btn-test-api-key').addEventListener('click', testGeminiConnection);
-        document.getElementById('btn-refresh-models').addEventListener('click', refreshGeminiModels);
-
-        document.getElementById('gemini-model-select').addEventListener('change', function () {
-          try { localStorage.setItem(GEMINI_MODEL_STORAGE, this.value); } catch (e) {}
-          updateApiKeyStatus();
-        });
-        document.getElementById('vet-answer-mode').addEventListener('change', function () {
-          try { localStorage.setItem(VET_MODE_STORAGE, this.value); } catch (e) {}
-        });
-        document.getElementById('vet-use-farm-context').addEventListener('change', function () {
-          try { localStorage.setItem(VET_FARM_CTX_STORAGE, this.checked ? '1' : '0'); } catch (e) {}
-        });
-        document.getElementById('vet-use-memory').addEventListener('change', function () {
-          try { localStorage.setItem(VET_MEMORY_STORAGE, this.checked ? '1' : '0'); } catch (e) {}
-        });
-
-        window.addEventListener('online', updateChatStatusBar);
-        window.addEventListener('offline', updateChatStatusBar);
-
-        initCustomSources();
       }
 
       // -------------------- PWA Install Prompt & Safe SW --------------------
