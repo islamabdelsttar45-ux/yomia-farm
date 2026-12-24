@@ -1,0 +1,33 @@
+{
+  "name": "يومية يسمين - مزرعة تسمين",
+  "short_name": "يومية يسمين",
+  "description": "تطبيق عربي لإدارة مزرعة دجاج تسمين (إعداد الدورة، يومية يسمين، الوزن الأسبوعي كوب 500، المساعد البيطري الذكي) يعمل بدون إنترنت.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#f4f7f3",
+  "theme_color": "#166534",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
