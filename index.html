@@ -660,9 +660,17 @@
       height: var(--nav-h);
       background: #fff;
       border-top: 2px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      display: flex;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
+    }
+    .bottom-nav .nav-btn {
+      flex: 1 0 auto;
+      min-width: 68px;
+      padding: 4px 6px;
+      font-size: 0.7rem;
+      white-space: nowrap;
     }
 
     /* Vet Assistant & Dose Calculator */
@@ -1215,10 +1223,7 @@
             <label for="m-sold">المباع (عدد)</label>
             <input type="number" id="m-sold" inputmode="numeric" min="0" placeholder="" />
           </div>
-          <div class="field">
-            <label for="m-sold-weight">وزن المباع (كجم)</label>
-            <input type="number" id="m-sold-weight" inputmode="decimal" min="0" step="any" placeholder="" />
-          </div>
+
         </div>
 
         <div class="field" style="margin-bottom: 12px;">
@@ -1366,7 +1371,88 @@
     </section>
 
     <!-- ==================== PAGE 4: VET ASSISTANT & DOSE CALCULATOR ==================== -->
-    <section id="page-vet" class="page">
+    
+    <!-- ==================== PAGE: التراكمات (Feed, Solar, Water) ==================== -->
+    <section id="page-accum" class="page">
+      <div class="card">
+        <h2 class="card-title">تراكمات العلف والسولار والمياه <span class="badge" id="accum-day-badge">حتى اليوم 1</span></h2>
+        <div class="metrics-grid" id="accum-summary-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">تفصيل مخزن العلف (استهلاك / نقل / رصيد)</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.84rem;text-align:center;">
+            <thead>
+              <tr style="background:#eef7f2;color:#0f5c3d;">
+                <th style="padding:7px 4px;border:1px solid #d5e6dc;">نوع العلف</th>
+                <th style="padding:7px 4px;border:1px solid #d5e6dc;">وارد (كجم)</th>
+                <th style="padding:7px 4px;border:1px solid #d5e6dc;">استهلاك (كجم)</th>
+                <th style="padding:7px 4px;border:1px solid #d5e6dc;">نقل (كجم)</th>
+                <th style="padding:7px 4px;border:1px solid #d5e6dc;">رصيد حالي (كجم)</th>
+              </tr>
+            </thead>
+            <tbody id="accum-feed-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">التراكمي اليومي (علف / سولار / مياه)</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.82rem;text-align:center;">
+            <thead>
+              <tr style="background:#eef7f2;color:#0f5c3d;">
+                <th style="padding:6px 4px;border:1px solid #d5e6dc;">اليوم</th>
+                <th style="padding:6px 4px;border:1px solid #d5e6dc;">علف يومي (كجم)</th>
+                <th style="padding:6px 4px;border:1px solid #d5e6dc;">علف تراكمي</th>
+                <th style="padding:6px 4px;border:1px solid #d5e6dc;">سولار (لتر)</th>
+                <th style="padding:6px 4px;border:1px solid #d5e6dc;">مياه (لتر)</th>
+              </tr>
+            </thead>
+            <tbody id="accum-daily-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE: الأدوية (Balances, Dispensing, Doses) ==================== -->
+    <section id="page-meds" class="page">
+      <div class="card">
+        <h2 class="card-title">أرصدة الأدوية الحالية <span class="badge" id="meds-count-badge">0 صنف</span></h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.84rem;text-align:center;">
+            <thead>
+              <tr style="background:#eef7f2;color:#0f5c3d;">
+                <th style="padding:7px 4px;border:1px solid #d5e6dc;">الصنف</th>
+                <th style="padding:7px 4px;border:1px solid #d5e6dc;">الوارد (جم)</th>
+                <th style="padding:7px 4px;border:1px solid #d5e6dc;">المنصرف (جم)</th>
+                <th style="padding:7px 4px;border:1px solid #d5e6dc;">الرصيد (جم)</th>
+                <th style="padding:7px 4px;border:1px solid #d5e6dc;">الرصيد (كجم)</th>
+              </tr>
+            </thead>
+            <tbody id="meds-balance-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">سجل صرف ووارد الأدوية</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.82rem;text-align:center;">
+            <thead>
+              <tr style="background:#eef7f2;color:#0f5c3d;">
+                <th style="padding:6px 4px;border:1px solid #d5e6dc;">اليوم</th>
+                <th style="padding:6px 4px;border:1px solid #d5e6dc;">الصنف</th>
+                <th style="padding:6px 4px;border:1px solid #d5e6dc;">وارد (جم)</th>
+                <th style="padding:6px 4px;border:1px solid #d5e6dc;">منصرف (جم)</th>
+              </tr>
+            </thead>
+            <tbody id="meds-log-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- Antibiotic / Medicine Dose Calculator -->
       <div class="card">
         <h2 class="card-title amber">
@@ -1514,62 +1600,82 @@
           تنبيه مهم: راجع دائمًا تركيز العبوة ومدة السحب قبل البيع من نشرة الشركة أو الطبيب البيطري. لا تخلط مضادات متعارضة (مثل نارسين/سالينومايسين مع كلورامفينيكول أو إريثروميسين، أو مونينسين مع تيامولين).
         </div>
       </div>
+    </section>
 
-      <!-- Veterinary Smart Chat -->
+    <!-- ==================== PAGE: ملخص الدورة وتقرير نهاية الدورة ==================== -->
+    <section id="page-summary" class="page">
+      <div class="card">
+        <h2 class="card-title">ملخص الدورة <span class="badge" id="sum-day-badge">حتى اليوم 1</span></h2>
+        <div class="metrics-grid" id="sum-kpi-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">تحليل البيانات ومقارنة الأداء</h2>
+        <div id="sum-analysis-box" style="font-size:0.9rem;line-height:1.8;"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">الرسم البياني: الوزن الفعلي مقابل Cobb 500</h2>
+        <canvas id="sum-weight-chart" width="800" height="300" style="width:100%;height:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff;"></canvas>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">الرسم البياني: النافق اليومي</h2>
+        <canvas id="sum-mort-chart" width="800" height="240" style="width:100%;height:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff;"></canvas>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title amber">تقرير نهاية الدورة (كل الفئات الاستهلاكية)</h2>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="field">
+            <label for="eoc-sold-weight">وزن المباع الإجمالي (كجم)</label>
+            <input type="number" id="eoc-sold-weight" inputmode="decimal" min="0" step="any" placeholder="أدخل إجمالي الوزن المباع" />
+          </div>
+          <div class="field">
+            <label for="eoc-price-kg">سعر الكيلو (اختياري)</label>
+            <input type="number" id="eoc-price-kg" inputmode="decimal" min="0" step="any" placeholder="مثال: 75" />
+          </div>
+        </div>
+        <div id="eoc-report-content" style="overflow-x:auto;"></div>
+        <div class="btn-row" style="margin-top:12px;display:flex;gap:8px;">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-eoc-share" style="flex:1;">إرسال / مشاركة التقرير</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-eoc-dl" style="flex:1;">تحميل صورة التقرير</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-vet" class="page">
+      <!-- Veterinary Smart Chat (Google Gemini Only) -->
       <div class="card">
         <h2 class="card-title">
-          شات المساعد البيطري (من ملفاتك على Drive)
-          <span class="badge" id="kb-count-badge">10 مراجع</span>
+          شات المساعد البيطري (Google Gemini)
+          <span class="badge" id="kb-count-badge">Gemini فقط</span>
         </h2>
 
-        <div class="chip-row" id="vet-chips">
-          <button type="button" class="q-chip" data-q="النيوكاسل">النيوكاسل</button>
-          <button type="button" class="q-chip" data-q="الكلوستريديا">الكلوستريديا</button>
-          <button type="button" class="q-chip" data-q="أسباب العرج">أسباب العرج</button>
-          <button type="button" class="q-chip" data-q="تحصين ماء الشرب">تحصين ماء الشرب</button>
-          <button type="button" class="q-chip" data-q="التحصين بالرش">التحصين بالرش</button>
-          <button type="button" class="q-chip" data-q="برنامج التطهير">برنامج التطهير</button>
-          <button type="button" class="q-chip" data-q="تحصين دجاج اللحم">تحصين التسمين</button>
-          <button type="button" class="q-chip" data-q="فترة السحب">فترات السحب</button>
-          <button type="button" class="q-chip" data-q="التشخيص التنفسي">التشخيص التنفسي</button>
-          <button type="button" class="q-chip" data-q="مشاكل الهضم">مشاكل الهضم</button>
-          <button type="button" class="q-chip" data-q="الإظلام والإضاءة">الإظلام والإضاءة</button>
-          <button type="button" class="q-chip" data-q="إدارة التهوية">إدارة التهوية</button>
-          <button type="button" class="q-chip" data-q="تغذية دجاج التسمين">التغذية</button>
-          <button type="button" class="q-chip" data-q="معادلات الدواجن">المعادلات</button>
-          <button type="button" class="q-chip" data-q="جرعات المضادات الحيوية">جرعات المضادات</button>
-          <button type="button" class="q-chip" data-q="حقنة الدواجن">حقنة الدواجن</button>
-          <button type="button" class="q-chip" data-q="السموم الفطرية">السموم الفطرية</button>
-          <button type="button" class="q-chip" data-q="تداخلات الأدوية">تداخلات الأدوية</button>
-          <button type="button" class="q-chip" data-q="الأمراض الفيروسية">الأمراض الفيروسية</button>
-          <button type="button" class="q-chip" data-q="تكوين العلائق">تكوين العلائق</button>
-        </div>
-
         <div class="chat-box" id="vet-chat-box">
-          <div class="chat-msg bot">مرحبًا! تم ربط هذا المساعد بملخص ملفات مجلد «دواجن» على Drive لديك (أمراض، تحصينات، تطهير، عرج، تغذية، كولستريديا). اسألني عن أي موضوع أو اختر زرًا من الأعلى.<div class="src-tag">يعمل فورًا بدون إنترنت</div></div>
+          <div class="chat-msg bot">اسأل أي سؤال عن أمراض الدواجن أو الجرعات أو الرعاية وسيرد عليك عبر Google Gemini مباشرة باستخدام مفتاح API الخاص بك.<div class="src-tag">يتطلب مفتاح Gemini API وإنترنت</div></div>
         </div>
 
         <div class="chat-input-row">
-          <input type="text" id="vet-chat-input" placeholder="اكتب سؤالك هنا (مثال: علاج الكلوستريديا أو خطوات التحصين)..." />
+          <input type="text" id="vet-chat-input" placeholder="اكتب سؤالك هنا..." />
           <button type="button" class="btn btn-primary" id="btn-vet-send" style="flex-shrink:0;">إرسال</button>
         </div>
 
         <div class="btn-row" style="margin-top:10px;">
-          <button type="button" class="btn btn-outline btn-sm" id="btn-import-kb">+ إضافة ملف مصدر (.txt/.md/.json)</button>
-          <input type="file" id="input-kb-file" class="hidden-input" accept=".txt,.md,.json,text/plain,application/json" />
           <button type="button" class="btn btn-outline btn-sm" id="btn-clear-chat">مسح المحادثة</button>
         </div>
 
-        <details class="api-box">
-          <summary>تفعيل الذكاء الاصطناعي بالإنترنت (Gemini API — اختياري)</summary>
+        <details class="api-box" open>
+          <summary>مفتاح Google Gemini API (يُحفظ على جهازك فقط)</summary>
           <p style="font-size:0.84rem; color:var(--text-muted); margin:6px 0 8px;">
-            إذا أضفت مفتاح Gemini API (يُحفظ على جهازك فقط)، سيصيغ الشات إجابات ذكية مجمعة من ملفاتك عند وجود إنترنت. بدونه يبحث الشات مباشرة في ملفاتك بدون نت.
+            أضف مفتاح Gemini API الخاص بك لتفعيل الشات. المفتاح يُحفظ على موبايلك فقط ولا يُرسل لأي جهة أخرى غير خوادم Google Gemini.
           </p>
           <div class="chat-input-row">
-            <input type="password" id="gemini-api-key" placeholder="الصق مفتاح Gemini API هنا" autocomplete="off" />
-            <button type="button" class="btn btn-primary btn-sm" id="btn-save-api-key">حفظ</button>
+            <input type="password" id="gemini-api-key" placeholder="الصق مفتاح Gemini API (AIza...)" />
+            <button type="button" class="btn btn-primary btn-sm" id="btn-save-api-key" style="flex-shrink:0;">حفظ</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-del-api-key" style="flex-shrink:0;">حذف</button>
           </div>
-          <div class="helper-text" id="api-key-status">الحالة: وضع البحث المباشر من الملفات (بدون نت).</div>
+          <div id="api-key-status" style="font-size:0.82rem; color:var(--text-muted); margin-top:6px;"></div>
         </details>
       </div>
     </section>
@@ -1578,36 +1684,32 @@
   <!-- Bottom Navigation -->
   <nav class="bottom-nav no-print" aria-label="التنقل الرئيسي">
     <button type="button" class="nav-btn" data-tab="setup" id="nav-setup">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="3" />
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
-      </svg>
-      <span>إعداد الدورة</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>
+      <span>إعداد</span>
     </button>
     <button type="button" class="nav-btn active" data-tab="daily" id="nav-daily">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-        <polyline points="14 2 14 8 20 8" />
-        <line x1="8" y1="13" x2="16" y2="13" />
-        <line x1="8" y1="17" x2="16" y2="17" />
-      </svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
       <span>اليومية</span>
     </button>
     <button type="button" class="nav-btn" data-tab="weekly" id="nav-weekly">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="18" y1="20" x2="18" y2="10" />
-        <line x1="12" y1="20" x2="12" y2="4" />
-        <line x1="6" y1="20" x2="6" y2="14" />
-      </svg>
-      <span>الوزن الأسبوعي</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+      <span>الوزن</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="accum" id="nav-accum">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      <span>التراكمات</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="meds" id="nav-meds">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.5 20.5L3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7z"/><path d="M8.5 8.5l7 7"/></svg>
+      <span>الأدوية</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="summary" id="nav-summary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      <span>الملخص</span>
     </button>
     <button type="button" class="nav-btn" data-tab="vet" id="nav-vet">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-        <line x1="12" y1="7" x2="12" y2="13" />
-        <line x1="9" y1="10" x2="15" y2="10" />
-      </svg>
-      <span>المساعد</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>الشات</span>
     </button>
   </nav>
 
@@ -1819,6 +1921,7 @@
         const totalPlaced = initH1 + initH2 + initH3 + initH4;
 
         let hBal = { h1: initH1, h2: initH2, h3: initH3, h4: initH4 };
+        let cumMortH = { h1: 0, h2: 0, h3: 0, h4: 0 };
         let cumMortOnly = 0;
         let cumCull = 0;
         let cumSold = 0;
@@ -1853,6 +1956,10 @@
           hBal.h2 = Math.max(0, hBal.h2 - m2);
           hBal.h3 = Math.max(0, hBal.h3 - m3);
           hBal.h4 = Math.max(0, hBal.h4 - m4);
+          cumMortH.h1 += m1;
+          cumMortH.h2 += m2;
+          cumMortH.h3 += m3;
+          cumMortH.h4 += m4;
 
           cumMortOnly += dayMort;
           cumCull += dayCull;
@@ -1905,6 +2012,8 @@
               openingBirds,
               openH,
               closeH: Object.assign({}, hBal),
+              initH: { h1: initH1, h2: initH2, h3: initH3, h4: initH4 },
+              cumMortH: Object.assign({}, cumMortH),
               dayMort,
               dayCull,
               daySold,
@@ -1976,6 +2085,9 @@
         if (tab === 'setup') renderSetup();
         if (tab === 'daily') renderDaily();
         if (tab === 'weekly') renderWeekly();
+        if (tab === 'accum') renderAccumTab();
+        if (tab === 'meds') renderMedsTab();
+        if (tab === 'summary') renderSummaryTab();
         if (tab === 'vet') renderVetTab();
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
@@ -2370,7 +2482,6 @@
         document.getElementById('m-iso').value = d.mort.iso;
         document.getElementById('m-cull').value = d.cull;
         document.getElementById('m-sold').value = d.sold;
-        document.getElementById('m-sold-weight').value = d.soldWeight;
         document.getElementById('env-temp').value = d.temp;
         document.getElementById('env-water').value = d.water;
         document.getElementById('env-light').value = d.light;
@@ -2419,7 +2530,6 @@
         const simpleMap = {
           'm-cull': 'cull',
           'm-sold': 'sold',
-          'm-sold-weight': 'soldWeight',
           'env-temp': 'temp',
           'env-water': 'water',
           'env-light': 'light',
@@ -2778,6 +2888,56 @@
         return getWeeklyAvgInfo(day).avg;
       }
 
+      function buildPerHouseWeekTableHtml(m) {
+        const hw = getWeeklyHouseWeights(m.cat.day);
+        const houses = [
+          { key: 'c1', hk: 'h1', label: 'ع1' },
+          { key: 'c2', hk: 'h2', label: 'ع2' },
+          { key: 'c3', hk: 'h3', label: 'ع3' },
+          { key: 'c4', hk: 'h4', label: 'ع4' }
+        ];
+        const rows = houses.map(function (h) {
+          const wVal = hasVal(hw[h.key]) && num(hw[h.key]) > 0 ? num(hw[h.key]) : null;
+          const diffG = wVal !== null ? (wVal - m.cat.weight) : null;
+          const diffPct = diffG !== null ? ((diffG / m.cat.weight) * 100) : null;
+          const diffCls = diffG === null ? '' : (diffG >= 0 ? 'good' : 'bad');
+          const diffTxt = diffG === null ? '—' : ((diffG >= 0 ? '+' : '') + fmtInt(diffG) + ' جم (' + (diffPct >= 0 ? '+' : '') + fmtDec(diffPct, 1) + '%)');
+          const initCount = m.calc.initH ? m.calc.initH[h.hk] : 0;
+          const mortCount = m.calc.cumMortH ? m.calc.cumMortH[h.hk] : 0;
+          const mortPctH = initCount > 0 ? (mortCount / initCount) * 100 : 0;
+          const balH = m.calc.closeH ? m.calc.closeH[h.hk] : 0;
+          return `
+            <tr>
+              <td><strong>${h.label}</strong></td>
+              <td>${wVal !== null ? fmtInt(wVal) : '—'}</td>
+              <td class="${diffCls}">${diffTxt}</td>
+              <td>${fmtInt(mortCount)}${initCount > 0 ? ' (' + fmtDec(mortPctH, 2) + '%)' : ''}</td>
+              <td>${fmtInt(balH)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        return `
+          <div style="overflow-x:auto;margin-top:8px;margin-bottom:10px;">
+            <table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:center;">
+              <thead>
+                <tr style="background:#eef7f2;color:#0f5c3d;">
+                  <th style="padding:6px 4px;border:1px solid #d5e6dc;">العنبر</th>
+                  <th style="padding:6px 4px;border:1px solid #d5e6dc;">الوزن (جم)</th>
+                  <th style="padding:6px 4px;border:1px solid #d5e6dc;">فرق الكتالوج</th>
+                  <th style="padding:6px 4px;border:1px solid #d5e6dc;">النافق التراكمي</th>
+                  <th style="padding:6px 4px;border:1px solid #d5e6dc;">الرصيد الحي</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+            <div style="font-size:11.5px;color:#64748b;margin-top:4px;">
+              * العلف التراكمي والسولار وFCR تُسجل في اليومية لإجمالي المزرعة بالكامل (أدناه).
+            </div>
+          </div>
+        `;
+      }
+
       function computeWeekMetrics(cat) {
         const calc = computeUpToDay(cat.day);
         const avgInfo = getWeeklyAvgInfo(cat.day);
@@ -2815,6 +2975,203 @@
           fcrDiff,
           mortPct
         };
+      }
+
+      function buildWeeklyTextSummary(dayNum) {
+        const idx = COBB_CATALOG.findIndex(function (c) { return c.day === dayNum; });
+        const cat = COBB_CATALOG[idx];
+        if (!cat) return '';
+        const m = computeWeekMetrics(cat);
+        const hw = getWeeklyHouseWeights(dayNum);
+        const farm = (state.setup && state.setup.farmName) ? state.setup.farmName : 'مزرعة التسمين';
+        const lines = [
+          farm + ' — تقرير الأسبوع ' + (idx + 1) + ' (اليوم ' + dayNum + ')',
+          'كتالوج Cobb 500: وزن ' + cat.weight + ' جم | علف ' + cat.cumFeedG + ' جم | FCR ' + cat.fcr.toFixed(3),
+          '------------------------'
+        ];
+        [
+          { key: 'c1', hk: 'h1', label: 'ع1' },
+          { key: 'c2', hk: 'h2', label: 'ع2' },
+          { key: 'c3', hk: 'h3', label: 'ع3' },
+          { key: 'c4', hk: 'h4', label: 'ع4' }
+        ].forEach(function (h) {
+          const w = hasVal(hw[h.key]) && num(hw[h.key]) > 0 ? fmtInt(num(hw[h.key])) + ' جم' : '—';
+          const mort = m.calc.cumMortH ? fmtInt(m.calc.cumMortH[h.hk]) : '0';
+          const bal = m.calc.closeH ? fmtInt(m.calc.closeH[h.hk]) : '0';
+          lines.push(h.label + ': وزن ' + w + ' | نافق ' + mort + ' | رصيد ' + bal);
+        });
+        lines.push('------------------------');
+        lines.push('متوسط الوزن: ' + (m.actualW !== null ? fmtInt(m.actualW) + ' جم' : '—'));
+        lines.push('العلف التراكمي: ' + fmtDec(m.calc.cumFeedConsKg, 1) + ' كجم');
+        lines.push('العلف/طائر: ' + (m.feedPerBirdG > 0 ? fmtInt(m.feedPerBirdG) + ' جم' : '—'));
+        lines.push('FCR الفعلي: ' + (m.fcrActual !== null ? fmtDec(m.fcrActual, 3) : '—'));
+        lines.push('النافق الكلي: ' + fmtInt(m.calc.cumMortAndCull) + ' (' + fmtDec(m.mortPct, 2) + '%)');
+        lines.push('السولار التراكمي: ' + fmtDec(m.calc.cumSolarOut, 1) + ' لتر');
+        return lines.join('\n');
+      }
+
+      function generateWeeklyCanvas(dayNum) {
+        const idx = COBB_CATALOG.findIndex(function (c) { return c.day === dayNum; });
+        const cat = COBB_CATALOG[idx];
+        const m = computeWeekMetrics(cat);
+        const hw = getWeeklyHouseWeights(dayNum);
+        const farm = (state.setup && state.setup.farmName) ? state.setup.farmName : 'مزرعة التسمين';
+
+        const W = 900;
+        const H = 640;
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // Background
+        ctx.fillStyle = '#f8faf9';
+        ctx.fillRect(0, 0, W, H);
+
+        // Header bar
+        ctx.fillStyle = '#0f6b47';
+        ctx.fillRect(0, 0, W, 110);
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 34px sans-serif';
+        ctx.fillText(farm + ' — الأسبوع ' + (idx + 1) + ' (اليوم ' + dayNum + ')', W - 36, 52);
+        ctx.font = '22px sans-serif';
+        ctx.fillStyle = '#d1fae5';
+        ctx.fillText('كتالوج Cobb 500:  وزن ' + cat.weight + ' جم  |  علف ' + cat.cumFeedG + ' جم  |  FCR ' + cat.fcr.toFixed(3), W - 36, 88);
+
+        // Table Header
+        const tblX = 36;
+        const tblW = W - 72;
+        const tblY = 140;
+        const colW = [110, 150, 230, 190, 148]; // right to left: العنبر، الوزن، فرق الكتالوج، النافق، الرصيد
+        ctx.fillStyle = '#e6f4ed';
+        ctx.fillRect(tblX, tblY, tblW, 50);
+        ctx.strokeStyle = '#b6dec9';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(tblX, tblY, tblW, 50);
+
+        const headers = ['العنبر', 'الوزن (جم)', 'فرق الكتالوج', 'النافق التراكمي', 'الرصيد الحي'];
+        ctx.fillStyle = '#0f5c3d';
+        ctx.font = 'bold 21px sans-serif';
+        ctx.textAlign = 'center';
+        let curX = W - 36;
+        headers.forEach(function (hTxt, ci) {
+          ctx.fillText(hTxt, curX - colW[ci] / 2, tblY + 32);
+          curX -= colW[ci];
+        });
+
+        // 4 House rows
+        const houses = [
+          { key: 'c1', hk: 'h1', label: 'ع1' },
+          { key: 'c2', hk: 'h2', label: 'ع2' },
+          { key: 'c3', hk: 'h3', label: 'ع3' },
+          { key: 'c4', hk: 'h4', label: 'ع4' }
+        ];
+        houses.forEach(function (h, ri) {
+          const ry = tblY + 50 + ri * 54;
+          ctx.fillStyle = ri % 2 === 0 ? '#ffffff' : '#f4faf7';
+          ctx.fillRect(tblX, ry, tblW, 54);
+          ctx.strokeStyle = '#d5e6dc';
+          ctx.strokeRect(tblX, ry, tblW, 54);
+
+          const wVal = hasVal(hw[h.key]) && num(hw[h.key]) > 0 ? num(hw[h.key]) : null;
+          const diffG = wVal !== null ? (wVal - cat.weight) : null;
+          const diffPct = diffG !== null ? ((diffG / cat.weight) * 100) : null;
+          const diffTxt = diffG === null ? '—' : ((diffG >= 0 ? '+' : '') + fmtInt(diffG) + ' جم (' + (diffPct >= 0 ? '+' : '') + fmtDec(diffPct, 1) + '%)');
+          const initCount = m.calc.initH ? m.calc.initH[h.hk] : 0;
+          const mortCount = m.calc.cumMortH ? m.calc.cumMortH[h.hk] : 0;
+          const mortPctH = initCount > 0 ? (mortCount / initCount) * 100 : 0;
+          const balH = m.calc.closeH ? m.calc.closeH[h.hk] : 0;
+
+          const cells = [
+            { t: h.label, c: '#0f5c3d', b: true },
+            { t: wVal !== null ? fmtInt(wVal) : '—', c: '#111827', b: true },
+            { t: diffTxt, c: diffG === null ? '#64748b' : (diffG >= 0 ? '#0f7a4d' : '#b91c1c'), b: true },
+            { t: fmtInt(mortCount) + (initCount > 0 ? ' (' + fmtDec(mortPctH, 2) + '%)' : ''), c: '#1e293b', b: false },
+            { t: fmtInt(balH), c: '#1e293b', b: false }
+          ];
+          let rx = W - 36;
+          cells.forEach(function (cell, ci) {
+            ctx.fillStyle = cell.c;
+            ctx.font = (cell.b ? 'bold ' : '') + '20px sans-serif';
+            ctx.fillText(cell.t, rx - colW[ci] / 2, ry + 34);
+            rx -= colW[ci];
+          });
+        });
+
+        // Farm-wide summary boxes (2 rows x 3 cols)
+        const boxY = tblY + 50 + 4 * 54 + 28;
+        const bw = (tblW - 24) / 3;
+        const bh = 82;
+        const summary = [
+          { lbl: 'متوسط الوزن', val: m.actualW !== null ? fmtInt(m.actualW) + ' جم' : '—', sub: m.wDiffG !== null ? ((m.wDiffG >= 0 ? '+' : '') + fmtInt(m.wDiffG) + ' جم عن الكتالوج') : 'كتالوج: ' + cat.weight + ' جم', cls: m.wDiffG === null ? '' : (m.wDiffG >= 0 ? 'good' : 'bad') },
+          { lbl: 'العلف الفعلي / طائر', val: m.feedPerBirdG > 0 ? fmtInt(m.feedPerBirdG) + ' جم' : '—', sub: 'كتالوج: ' + cat.cumFeedG + ' جم', cls: m.feedPerBirdG > 0 ? (m.feedPerBirdG <= cat.cumFeedG ? 'good' : 'bad') : '' },
+          { lbl: 'FCR الفعلي', val: m.fcrActual !== null ? fmtDec(m.fcrActual, 3) : '—', sub: m.fcrDiff !== null ? ('الفرق: ' + (m.fcrDiff >= 0 ? '+' : '') + fmtDec(m.fcrDiff, 3)) : 'كتالوج: ' + cat.fcr.toFixed(3), cls: m.fcrDiff === null ? '' : (m.fcrDiff <= 0 ? 'good' : 'bad') },
+          { lbl: 'النافق التراكمي الكلي', val: fmtInt(m.calc.cumMortAndCull), sub: fmtDec(m.mortPct, 2) + '%', cls: '' },
+          { lbl: 'العلف التراكمي', val: fmtDec(m.calc.cumFeedConsKg, 1) + ' كجم', sub: 'إجمالي المزرعة (استهلاك)', cls: '' },
+          { lbl: 'السولار التراكمي', val: fmtDec(m.calc.cumSolarOut, 1) + ' لتر', sub: 'إجمالي الاستهلاك', cls: '' }
+        ];
+
+        summary.forEach(function (s, si) {
+          const row = Math.floor(si / 3);
+          const col = si % 3;
+          const bx = W - 36 - (col + 1) * bw - col * 12;
+          const by = boxY + row * (bh + 14);
+          ctx.fillStyle = s.cls === 'good' ? '#ecfdf5' : (s.cls === 'bad' ? '#fef2f2' : '#ffffff');
+          ctx.fillRect(bx, by, bw, bh);
+          ctx.strokeStyle = s.cls === 'good' ? '#86efac' : (s.cls === 'bad' ? '#fca5a5' : '#cbd5e1');
+          ctx.strokeRect(bx, by, bw, bh);
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#64748b';
+          ctx.font = '16px sans-serif';
+          ctx.fillText(s.lbl, bx + bw / 2, by + 24);
+          ctx.fillStyle = s.cls === 'good' ? '#047857' : (s.cls === 'bad' ? '#b91c1c' : '#0f172a');
+          ctx.font = 'bold 24px sans-serif';
+          ctx.fillText(s.val, bx + bw / 2, by + 54);
+          ctx.fillStyle = '#64748b';
+          ctx.font = '14px sans-serif';
+          ctx.fillText(s.sub, bx + bw / 2, by + 74);
+        });
+
+        // Footer
+        ctx.fillStyle = '#64748b';
+        ctx.font = '15px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('يومية تسمين — تقرير الوزن الأسبوعي', W / 2, H - 18);
+
+        return canvas;
+      }
+
+      function downloadWeeklyImage(dayNum) {
+        const canvas = generateWeeklyCanvas(dayNum);
+        const link = document.createElement('a');
+        link.download = 'yomia-week-day-' + dayNum + '.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('تم تحميل صورة الأسبوع (اليوم ' + dayNum + ')', 'success');
+      }
+
+      async function shareWeeklySheet(dayNum) {
+        const text = buildWeeklyTextSummary(dayNum);
+        try {
+          if (navigator.share) {
+            const canvas = generateWeeklyCanvas(dayNum);
+            const blob = await new Promise(function (resolve) { canvas.toBlob(resolve, 'image/png'); });
+            if (blob && typeof File === 'function') {
+              const file = new File([blob], 'yomia-week-day-' + dayNum + '.png', { type: 'image/png' });
+              if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                await navigator.share({ title: 'الوزن الأسبوعي - اليوم ' + dayNum, text: text, files: [file] });
+                return;
+              }
+            }
+            await navigator.share({ title: 'الوزن الأسبوعي - اليوم ' + dayNum, text: text });
+            return;
+          }
+        } catch (e) {
+          if (e && e.name === 'AbortError') return;
+        }
+        fallbackCopyText(text);
       }
 
       function renderWeekly() {
@@ -2869,6 +3226,7 @@
                   ${m.actualW !== null ? ('متوسط الـ ' + m.avgCount + ' عنابر: ' + fmtInt(m.actualW) + ' جم') : 'متوسط الـ 4 عنابر: —'}
                 </div>
               </div>
+              <div id="wk-house-tbl-${cat.day}">${buildPerHouseWeekTableHtml(m)}</div>
               <div class="metrics-grid" id="wk-metrics-${cat.day}">
                 <div class="metric-box ${wCls}">
                   <div class="m-lbl">فرق الوزن</div>
@@ -2901,6 +3259,10 @@
                   <div class="m-sub">إجمالي الاستهلاك</div>
                 </div>
               </div>
+              <div class="btn-row" style="margin-top:10px;display:flex;gap:8px;">
+                <button type="button" class="btn btn-primary btn-sm wk-share-btn" data-day="${cat.day}" style="flex:1;">إرسال / مشاركة</button>
+                <button type="button" class="btn btn-outline btn-sm wk-dl-btn" data-day="${cat.day}" style="flex:1;">تحميل صورة</button>
+              </div>
             </div>
           `;
 
@@ -2923,7 +3285,21 @@
         cardsEl.innerHTML = cardsHtml;
         tbodyEl.innerHTML = tableHtml;
 
-        cardsEl.querySelectorAll('.wk-house-input').forEach(function (inp) {
+        cardsEl.querySelectorAll('.wk-dl-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const dNum = parseInt(btn.dataset.day, 10);
+            downloadWeeklyImage(dNum);
+          });
+        });
+
+        cardsEl.querySelectorAll('.wk-share-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const dNum = parseInt(btn.dataset.day, 10);
+            shareWeeklySheet(dNum);
+          });
+        });
+
+                cardsEl.querySelectorAll('.wk-house-input').forEach(function (inp) {
           inp.addEventListener('input', function () {
             const dNum = parseInt(inp.dataset.day, 10);
             const houseKey = inp.dataset.house;
@@ -2949,6 +3325,8 @@
         const fcrText = m.fcrActual === null ? '—' : fmtDec(m.fcrActual, 3);
         const fcrDiffText = m.fcrDiff === null ? '' : ((m.fcrDiff >= 0 ? '+' : '') + fmtDec(m.fcrDiff, 3));
 
+        const houseTblEl = document.getElementById('wk-house-tbl-' + dayNum);
+        if (houseTblEl) houseTblEl.innerHTML = buildPerHouseWeekTableHtml(m);
         const avgBarEl = document.getElementById('wk-avg-bar-' + dayNum);
         if (avgBarEl) {
           avgBarEl.textContent = m.actualW !== null
@@ -3478,11 +3856,38 @@
         showToast('تم سحب العدد والوزن من اليومية', 'success');
       }
 
-      function appendChatMsg(role, text, sourceLabel) {
+      function appendChatMsg(role, text, sourceLabel, fullDetailsText) {
         const box = document.getElementById('vet-chat-box');
+        if (!box) return;
         const div = document.createElement('div');
         div.className = 'chat-msg ' + role;
-        div.textContent = text;
+        const body = document.createElement('div');
+        body.style.whiteSpace = 'pre-wrap';
+        body.textContent = text;
+        div.appendChild(body);
+        if (fullDetailsText && fullDetailsText !== text) {
+          const det = document.createElement('details');
+          det.style.marginTop = '6px';
+          const sum = document.createElement('summary');
+          sum.style.cursor = 'pointer';
+          sum.style.color = '#0f6b47';
+          sum.style.fontWeight = '700';
+          sum.style.fontSize = '12.5px';
+          sum.textContent = 'عرض التفاصيل الكاملة من المرجع';
+          const fullDiv = document.createElement('div');
+          fullDiv.style.whiteSpace = 'pre-wrap';
+          fullDiv.style.marginTop = '6px';
+          fullDiv.style.fontSize = '12.5px';
+          fullDiv.style.lineHeight = '1.6';
+          fullDiv.style.padding = '8px';
+          fullDiv.style.background = '#f8fafc';
+          fullDiv.style.borderRadius = '8px';
+          fullDiv.style.border = '1px solid #e2e8f0';
+          fullDiv.textContent = fullDetailsText;
+          det.appendChild(sum);
+          det.appendChild(fullDiv);
+          div.appendChild(det);
+        }
         if (sourceLabel) {
           const tag = document.createElement('div');
           tag.className = 'src-tag';
@@ -3493,90 +3898,103 @@
         box.scrollTop = box.scrollHeight;
       }
 
-      function getSavedGeminiKey() {
-        try { return localStorage.getItem(GEMINI_KEY_STORAGE) || ''; } catch (e) { return ''; }
-      }
-
       function updateApiKeyStatus() {
         const key = getSavedGeminiKey();
         const el = document.getElementById('api-key-status');
         if (!el) return;
         el.textContent = key
-          ? 'الحالة: مفتاح Gemini محفوظ على الجهاز (يستخدم عند وجود إنترنت).'
-          : 'الحالة: وضع البحث المباشر من الملفات (بدون نت).';
+          ? 'الحالة: مفتاح Gemini محفوظ وجاهز للرد عبر الإنترنت.'
+          : 'الحالة: لا يوجد مفتاح محفوظ — الصق المفتاح واضغط حفظ لتفعيل الشات.';
       }
 
-            async function handleVetQuestion(rawQuery) {
+      async function handleVetQuestion(rawQuery) {
         const q = String(rawQuery || '').trim();
         if (!q) return;
         appendChatMsg('user', q);
         const inp = document.getElementById('vet-chat-input');
         if (inp) inp.value = '';
 
-        const matches = searchKB(q);
         const apiKey = getSavedGeminiKey();
-        const chatBox = document.getElementById('vet-chat-box');
-
-        function removeLoadingBubble(el) {
-          if (el && el.parentNode) el.parentNode.removeChild(el);
+        if (!apiKey) {
+          appendChatMsg('bot', 'أدخل مفتاح Google Gemini API في الخانة بالأسفل واضغط «حفظ» أولاً لتفعيل الشات.', 'مطلوب مفتاح API');
+          return;
+        }
+        if (!navigator.onLine) {
+          appendChatMsg('bot', 'لا يوجد اتصال بالإنترنت حالياً. يرجى الاتصال بالإنترنت ثم إعادة المحاولة.', 'غير متصل');
+          return;
         }
 
-        // Try Gemini API only when key is saved and online, with strict 6s timeout
-        if (apiKey && navigator.onLine) {
-          let loadingEl = null;
-          if (chatBox) {
-            loadingEl = document.createElement('div');
-            loadingEl.className = 'chat-msg bot';
-            loadingEl.textContent = 'جاري تجهيز الإجابة... (حد أقصى 6 ثوانٍ)';
-            chatBox.appendChild(loadingEl);
-            chatBox.scrollTop = chatBox.scrollHeight;
-          }
+        const chatBox = document.getElementById('vet-chat-box');
+        let loadingEl = null;
+        if (chatBox) {
+          loadingEl = document.createElement('div');
+          loadingEl.className = 'chat-msg bot';
+          loadingEl.textContent = 'جاري سؤال Google Gemini...';
+          chatBox.appendChild(loadingEl);
+          chatBox.scrollTop = chatBox.scrollHeight;
+        }
+        function removeLoading() {
+          if (loadingEl && loadingEl.parentNode) loadingEl.parentNode.removeChild(loadingEl);
+        }
+
+        const prompt = 'أنت مساعد بيطري متخصص في مزارع دجاج التسمين باللغة العربية البسيطة. أجب بشكل واضح ومختصر ومنظم، مع التنبيه بمراجعة الطبيب البيطري وفترة السحب عند ذكر أي دواء.\n\nالسؤال: ' + q;
+        const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+        let lastErrStatus = 0;
+
+        for (let i = 0; i < models.length; i++) {
           const controller = typeof AbortController === 'function' ? new AbortController() : null;
-          const timer = controller ? setTimeout(function () { controller.abort(); }, 6000) : null;
+          const timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
           try {
-            const contextText = matches.length > 0
-              ? matches.map(function (m) { return 'المصدر: ' + m.source + '\nالعنوان: ' + m.title + '\n' + m.content; }).join('\n\n---\n\n')
-              : 'لا توجد فقرة مطابقة مباشرة في الملخص المحلي.';
-            const prompt = 'أنت مساعد بيطري متخصص في مزارع دجاج التسمين باللغة العربية البسيطة. أجب اعتمادًا على المصادر التالية من مجلد المستخدم فقط وبشكل مختصر ومنظم، مع تنبيه بمراجعة الطبيب البيطري وفترة السحب عند ذكر أي دواء:\n\n' + contextText + '\n\nسؤال المستخدم: ' + q;
             const fetchOpts = {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
             };
             if (controller) fetchOpts.signal = controller.signal;
-            const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + encodeURIComponent(apiKey), fetchOpts);
+            const res = await fetch(
+              'https://generativelanguage.googleapis.com/v1beta/models/' + models[i] + ':generateContent?key=' + encodeURIComponent(apiKey),
+              fetchOpts
+            );
             if (timer) clearTimeout(timer);
-            removeLoadingBubble(loadingEl);
-            if (!res.ok) throw new Error('api status ' + res.status);
+            if (!res.ok) {
+              lastErrStatus = res.status;
+              // Retry next model only if model not found (404)
+              if (res.status === 404 && i < models.length - 1) continue;
+              break;
+            }
             const data = await res.json();
             const reply = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] ? data.candidates[0].content.parts[0].text : '';
+            removeLoading();
             if (reply) {
-              const srcNames = matches.length > 0 ? matches.map(function (m) { return m.title; }).join(' • ') : 'إجابة عبر Gemini API';
-              appendChatMsg('bot', reply.trim(), 'Gemini + ملفاتك: ' + srcNames);
+              appendChatMsg('bot', reply.trim(), 'Google Gemini (' + models[i] + ')');
               return;
             }
+            break;
           } catch (e) {
             if (timer) clearTimeout(timer);
-            removeLoadingBubble(loadingEl);
+            if (e && e.name === 'AbortError') {
+              removeLoading();
+              appendChatMsg('bot', 'انتهت مهلة الاتصال بـ Google Gemini (15 ثانية). تأكد من سرعة الإنترنت وحاول مرة أخرى.', 'مهلة الاتصال');
+              return;
+            }
+            lastErrStatus = -1;
           }
         }
 
-        // Instant offline direct search in Drive KB (21 references)
-        if (matches.length === 0) {
-          appendChatMsg(
-            'bot',
-            'لم أجد نتيجة مطابقة مباشرة في المراجع المحلية. جرّب كلمات مثل: فترات السحب، التشخيص التنفسي، مشاكل الهضم، التهوية، الإظلام، التغذية، المعادلات، جرعات المضادات، حقنة الدواجن، السموم الفطرية، نيوكاسل، كلوستريديا، عرج، تحصين ماء الشرب، التطهير.',
-            'بحث محلي فوري بدون إنترنت'
-          );
-          return;
+        removeLoading();
+        if (lastErrStatus === 400 || lastErrStatus === 403) {
+          appendChatMsg('bot', 'مفتاح Gemini API غير صالح أو مرفوض (خطأ ' + lastErrStatus + '). تأكد من نسخ المفتاح الصحيح الذي يبدأ بـ AIza وحفظه مجدداً.', 'خطأ في المفتاح');
+        } else if (lastErrStatus === 429) {
+          appendChatMsg('bot', 'تم تجاوز حد الاستخدام المؤقت لمفتاح Gemini API (خطأ 429). حاول بعد دقيقة.', 'حد الاستخدام');
+        } else if (lastErrStatus > 0) {
+          appendChatMsg('bot', 'حدث خطأ من خادم Google Gemini (رمز ' + lastErrStatus + '). حاول مرة أخرى.', 'خطأ بالخادم');
+        } else {
+          appendChatMsg('bot', 'تعذر الاتصال بـ Google Gemini. تحقق من الإنترنت وحاول مرة أخرى.', 'خطأ في الاتصال');
         }
-        matches.forEach(function (doc) {
-          appendChatMsg('bot', doc.title + '\n\n' + doc.content, doc.source);
-        });
       }
 
       function renderVetTab() {
-        document.getElementById('kb-count-badge').textContent = getAllKB().length + ' مراجع';
+        const b = document.getElementById('kb-count-badge'); if (b) b.textContent = 'Gemini فقط';
         updateDoseCalc();
         updateApiKeyStatus();
       }
@@ -3626,55 +4044,7 @@
 
         document.getElementById('btn-clear-chat').addEventListener('click', function () {
           const box = document.getElementById('vet-chat-box');
-          box.innerHTML = '<div class="chat-msg bot">تم مسح المحادثة. اسألني عن أي مرض أو تحصين أو تطهير أو رعاية من ملفاتك.<div class="src-tag">يعمل فورًا بدون إنترنت</div></div>';
-        });
-
-        document.getElementById('btn-import-kb').addEventListener('click', function () {
-          document.getElementById('input-kb-file').click();
-        });
-
-        document.getElementById('input-kb-file').addEventListener('change', function (e) {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = function () {
-            const rawText = String(reader.result || '').trim();
-            if (!rawText) {
-              showToast('الملف فارغ', 'error');
-              return;
-            }
-            if (file.name.toLowerCase().endsWith('.json')) {
-              try {
-                const parsed = JSON.parse(rawText);
-                const list = Array.isArray(parsed) ? parsed : [parsed];
-                list.forEach(function (item, idx) {
-                  customKB.push({
-                    id: 'custom-' + Date.now() + '-' + idx,
-                    title: item.title || file.name,
-                    source: item.source || ('ملف مضاف: ' + file.name),
-                    keywords: Array.isArray(item.keywords) ? item.keywords : [],
-                    content: item.content || JSON.stringify(item)
-                  });
-                });
-              } catch (err) {
-                showToast('ملف JSON غير صالح', 'error');
-                return;
-              }
-            } else {
-              customKB.push({
-                id: 'custom-' + Date.now(),
-                title: file.name.replace(/\.(txt|md)$/i, ''),
-                source: 'ملف مضاف من الجهاز: ' + file.name,
-                keywords: file.name.replace(/\.(txt|md)$/i, '').split(/[\s_-]+/),
-                content: rawText.slice(0, 6000)
-              });
-            }
-            saveCustomKB(customKB);
-            renderVetTab();
-            showToast('تمت إضافة المصدر لقاعدة المعرفة بنجاح', 'success');
-          };
-          reader.readAsText(file, 'utf-8');
-          e.target.value = '';
+          box.innerHTML = '<div class="chat-msg bot">تم مسح المحادثة. اكتب سؤالك وسيرد عليك Google Gemini مباشرة.<div class="src-tag">يتطلب مفتاح Gemini API وإنترنت</div></div>';
         });
 
         document.getElementById('btn-save-api-key').addEventListener('click', function () {
@@ -3765,6 +4135,581 @@
           }
         });
       })();
-    </script>
+    
+      // ==================== Cycle Aggregation Helpers (v8) ====================
+      function getRecordedDayNumbers() {
+        const nums = Object.keys(state.days || {})
+          .map(function (k) { return parseInt(k, 10); })
+          .filter(function (n) { return n >= 1; })
+          .sort(function (a, b) { return a - b; });
+        const maxDay = Math.max(state.currentDay || 1, nums.length ? nums[nums.length - 1] : 1);
+        return { nums: nums, maxDay: maxDay };
+      }
+
+      function computeCycleAggregates() {
+        const info = getRecordedDayNumbers();
+        const maxDay = info.maxDay;
+        const initH1 = num(state.setup.chicks.h1);
+        const initH2 = num(state.setup.chicks.h2);
+        const initH3 = num(state.setup.chicks.h3);
+        const initH4 = num(state.setup.chicks.h4);
+        const totalPlaced = initH1 + initH2 + initH3 + initH4;
+
+        let totalMort = 0, totalCull = 0, totalSold = 0, legacySoldWeightKg = 0;
+        let totalFeedConsKg = 0, totalFeedTransKg = 0, totalFeedInKg = 0;
+        let totalSolarIn = 0, totalSolarOut = 0, totalWaterL = 0;
+        let cumFeedRun = 0, cumWaterRun = 0, cumSolarRun = 0;
+        let activeWaterDays = 0;
+
+        const feedStats = {}; // name -> { inKg, consKg, transKg, balKg }
+        const medStats = {};  // name -> { inG, outG, balG }
+        const medLog = [];
+        const dailySeries = [];
+
+        for (let day = 1; day <= maxDay; day++) {
+          const d = state.days[day];
+          if (!d) continue;
+          const m1 = num(d.mort && d.mort.h1);
+          const m2 = num(d.mort && d.mort.h2);
+          const m3 = num(d.mort && d.mort.h3);
+          const m4 = num(d.mort && d.mort.h4);
+          const mIso = num(d.mort && d.mort.iso);
+          const dMort = m1 + m2 + m3 + m4 + mIso;
+          const dCull = num(d.cull);
+          const dSold = num(d.sold);
+          const dSoldW = num(d.soldWeight);
+          const sIn = num(d.solarIn);
+          const sOut = num(d.solarOut);
+          const dWater = num(d.water);
+
+          totalMort += dMort;
+          totalCull += dCull;
+          totalSold += dSold;
+          legacySoldWeightKg += dSoldW;
+          totalSolarIn += sIn;
+          totalSolarOut += sOut;
+          totalWaterL += dWater;
+          if (dWater > 0) activeWaterDays++;
+
+          let dayFeedCons = 0;
+          let dayFeedTrans = 0;
+          (Array.isArray(d.feeds) ? d.feeds : []).forEach(function (f) {
+            const name = (f.name || '').trim();
+            const inKg = feedPairToKg(f.inTon, f.inKg);
+            const outKg = feedPairToKg(f.outTon, f.outKg);
+            const isTrans = f.outType === 'transfer';
+            if (name) {
+              if (!feedStats[name]) feedStats[name] = { inKg: 0, consKg: 0, transKg: 0, balKg: 0 };
+              feedStats[name].inKg += inKg;
+              if (isTrans) feedStats[name].transKg += outKg;
+              else feedStats[name].consKg += outKg;
+              feedStats[name].balKg = feedStats[name].inKg - feedStats[name].consKg - feedStats[name].transKg;
+            }
+            totalFeedInKg += inKg;
+            if (isTrans) { totalFeedTransKg += outKg; dayFeedTrans += outKg; }
+            else { totalFeedConsKg += outKg; dayFeedCons += outKg; }
+          });
+
+          (Array.isArray(d.meds) ? d.meds : []).forEach(function (m) {
+            const name = (m.name || '').trim();
+            const inG = medPairToG(m.inKg, m.inG);
+            const outG = medPairToG(m.outKg, m.outG);
+            if (name) {
+              if (!medStats[name]) medStats[name] = { inG: 0, outG: 0, balG: 0 };
+              medStats[name].inG += inG;
+              medStats[name].outG += outG;
+              medStats[name].balG = medStats[name].inG - medStats[name].outG;
+            }
+            if (name && (inG > 0 || outG > 0)) {
+              medLog.push({ day: day, name: name, inG: inG, outG: outG });
+            }
+          });
+
+          cumFeedRun += dayFeedCons;
+          cumSolarRun += sOut;
+          cumWaterRun += dWater;
+
+          const hasAny = dMort > 0 || dCull > 0 || dSold > 0 || dayFeedCons > 0 || dayFeedTrans > 0 || sIn > 0 || sOut > 0 || dWater > 0;
+          if (hasAny || day <= (state.currentDay || 1)) {
+            dailySeries.push({
+              day: day,
+              mort: dMort,
+              feedConsKg: dayFeedCons,
+              cumFeedKg: cumFeedRun,
+              solarOut: sOut,
+              waterL: dWater
+            });
+          }
+        }
+
+        const closingBirds = Math.max(0, totalPlaced - totalMort - totalCull - totalSold);
+        const cumMortAndCull = totalMort + totalCull;
+        const mortPct = totalPlaced > 0 ? (cumMortAndCull / totalPlaced) * 100 : 0;
+        const livabilityPct = Math.max(0, 100 - mortPct);
+        const solarOpen = num(state.setup.solarOpen);
+        const solarCurr = solarOpen + totalSolarIn - totalSolarOut;
+
+        // Latest recorded average weight from weekly cards
+        let latestWDay = null;
+        let latestAvgW = null;
+        [28, 21, 14, 7].forEach(function (wd) {
+          if (latestAvgW === null) {
+            const aw = getWeeklyAvgWeight(wd);
+            if (aw !== null && aw > 0) { latestAvgW = aw; latestWDay = wd; }
+          }
+        });
+
+        const eocSoldW = num(state.setup.finalSoldWeightKg);
+        const totalSoldWeightKg = eocSoldW > 0 ? eocSoldW : legacySoldWeightKg;
+        const totalMeatKg = totalSoldWeightKg > 0 && totalSold > 0 && closingBirds === 0
+          ? totalSoldWeightKg
+          : (closingBirds * ((latestAvgW || 0) / 1000) + totalSoldWeightKg);
+        const fcr = (totalMeatKg > 0 && totalFeedConsKg > 0) ? (totalFeedConsKg / totalMeatKg) : null;
+        const avgFinalBirdKg = totalSold > 0 && totalSoldWeightKg > 0
+          ? (totalSoldWeightKg / totalSold)
+          : (latestAvgW ? latestAvgW / 1000 : null);
+        const epef = (fcr && fcr > 0 && avgFinalBirdKg && maxDay > 0)
+          ? ((livabilityPct * avgFinalBirdKg * 100) / (maxDay * fcr))
+          : null;
+
+        return {
+          maxDay: maxDay,
+          totalPlaced: totalPlaced,
+          totalMort: totalMort,
+          totalCull: totalCull,
+          totalSold: totalSold,
+          closingBirds: closingBirds,
+          cumMortAndCull: cumMortAndCull,
+          mortPct: mortPct,
+          livabilityPct: livabilityPct,
+          totalFeedInKg: totalFeedInKg,
+          totalFeedConsKg: totalFeedConsKg,
+          totalFeedTransKg: totalFeedTransKg,
+          feedStats: feedStats,
+          solarOpen: solarOpen,
+          totalSolarIn: totalSolarIn,
+          totalSolarOut: totalSolarOut,
+          solarCurr: solarCurr,
+          totalWaterL: totalWaterL,
+          activeWaterDays: activeWaterDays,
+          waterFeedRatio: totalFeedConsKg > 0 ? (totalWaterL / totalFeedConsKg) : 0,
+          medStats: medStats,
+          medLog: medLog,
+          dailySeries: dailySeries,
+          latestWDay: latestWDay,
+          latestAvgW: latestAvgW,
+          totalSoldWeightKg: totalSoldWeightKg,
+          fcr: fcr,
+          epef: epef
+        };
+      }
+
+      // -------------------- Page: التراكمات --------------------
+      function renderAccumTab() {
+        const agg = computeCycleAggregates();
+        const badge = document.getElementById('accum-day-badge');
+        if (badge) badge.textContent = 'حتى اليوم ' + agg.maxDay;
+
+        const grid = document.getElementById('accum-summary-grid');
+        if (grid) {
+          const avgW = agg.activeWaterDays > 0 ? agg.totalWaterL / agg.activeWaterDays : 0;
+          grid.innerHTML = `
+            <div class="metric-box"><div class="m-lbl">العلف المستهلك</div><div class="m-val">${fmtDec(agg.totalFeedConsKg, 1)} كجم</div><div class="m-sub">${fmtDec(agg.totalFeedConsKg / 1000, 2)} طن</div></div>
+            <div class="metric-box"><div class="m-lbl">العلف المنقول</div><div class="m-val">${fmtDec(agg.totalFeedTransKg, 1)} كجم</div><div class="m-sub">${fmtDec(agg.totalFeedTransKg / 1000, 2)} طن</div></div>
+            <div class="metric-box"><div class="m-lbl">السولار المستهلك</div><div class="m-val">${fmtDec(agg.totalSolarOut, 1)} لتر</div><div class="m-sub">رصيد: ${fmtDec(agg.solarCurr, 1)} لتر</div></div>
+            <div class="metric-box"><div class="m-lbl">إجمالي وارد السولار</div><div class="m-val">${fmtDec(agg.solarOpen + agg.totalSolarIn, 1)} لتر</div><div class="m-sub">أول المدة + الوارد</div></div>
+            <div class="metric-box"><div class="m-lbl">المياه التراكمية</div><div class="m-val">${fmtDec(agg.totalWaterL, 0)} لتر</div><div class="m-sub">متوسط: ${fmtDec(avgW, 0)} لتر/يوم</div></div>
+            <div class="metric-box"><div class="m-lbl">نسبة الماء : العلف</div><div class="m-val">${agg.waterFeedRatio > 0 ? fmtDec(agg.waterFeedRatio, 2) + ' : 1' : '—'}</div><div class="m-sub">الطبيعي 1.6 – 2.0 : 1</div></div>
+          `;
+        }
+
+        const fBody = document.getElementById('accum-feed-tbody');
+        if (fBody) {
+          const names = Object.keys(agg.feedStats);
+          if (names.length === 0) {
+            fBody.innerHTML = '<tr><td colspan="5" style="padding:12px;color:#64748b;">لا توجد حركات علف مسجلة بعد.</td></tr>';
+          } else {
+            fBody.innerHTML = names.map(function (n) {
+              const s = agg.feedStats[n];
+              return `<tr>
+                <td style="padding:6px 4px;border:1px solid #e2e8f0;font-weight:700;">${escAttr(n)}</td>
+                <td style="padding:6px 4px;border:1px solid #e2e8f0;">${fmtDec(s.inKg, 1)}</td>
+                <td style="padding:6px 4px;border:1px solid #e2e8f0;">${fmtDec(s.consKg, 1)}</td>
+                <td style="padding:6px 4px;border:1px solid #e2e8f0;">${fmtDec(s.transKg, 1)}</td>
+                <td style="padding:6px 4px;border:1px solid #e2e8f0;font-weight:700;color:#0f5c3d;">${fmtDec(s.balKg, 1)}</td>
+              </tr>`;
+            }).join('');
+          }
+        }
+
+        const dBody = document.getElementById('accum-daily-tbody');
+        if (dBody) {
+          if (agg.dailySeries.length === 0) {
+            dBody.innerHTML = '<tr><td colspan="5" style="padding:12px;color:#64748b;">لا توجد بيانات يومية مسجلة بعد.</td></tr>';
+          } else {
+            dBody.innerHTML = agg.dailySeries.map(function (r) {
+              return `<tr>
+                <td style="padding:5px 4px;border:1px solid #e2e8f0;font-weight:700;">يوم ${r.day}</td>
+                <td style="padding:5px 4px;border:1px solid #e2e8f0;">${fmtDec(r.feedConsKg, 1)}</td>
+                <td style="padding:5px 4px;border:1px solid #e2e8f0;">${fmtDec(r.cumFeedKg, 1)}</td>
+                <td style="padding:5px 4px;border:1px solid #e2e8f0;">${fmtDec(r.solarOut, 1)}</td>
+                <td style="padding:5px 4px;border:1px solid #e2e8f0;">${fmtDec(r.waterL, 0)}</td>
+              </tr>`;
+            }).join('');
+          }
+        }
+      }
+
+      // -------------------- Page: الأدوية --------------------
+      function renderMedsTab() {
+        const agg = computeCycleAggregates();
+        const names = Object.keys(agg.medStats);
+        const badge = document.getElementById('meds-count-badge');
+        if (badge) badge.textContent = names.length + ' صنف';
+
+        const bBody = document.getElementById('meds-balance-tbody');
+        if (bBody) {
+          if (names.length === 0) {
+            bBody.innerHTML = '<tr><td colspan="5" style="padding:12px;color:#64748b;">لا توجد أصناف أدوية مسجلة في اليومية بعد.</td></tr>';
+          } else {
+            bBody.innerHTML = names.map(function (n) {
+              const s = agg.medStats[n];
+              return `<tr>
+                <td style="padding:6px 4px;border:1px solid #e2e8f0;font-weight:700;">${escAttr(n)}</td>
+                <td style="padding:6px 4px;border:1px solid #e2e8f0;">${fmtDec(s.inG, 0)}</td>
+                <td style="padding:6px 4px;border:1px solid #e2e8f0;">${fmtDec(s.outG, 0)}</td>
+                <td style="padding:6px 4px;border:1px solid #e2e8f0;font-weight:700;color:#0f5c3d;">${fmtDec(s.balG, 0)}</td>
+                <td style="padding:6px 4px;border:1px solid #e2e8f0;">${fmtDec(s.balG / 1000, 2)}</td>
+              </tr>`;
+            }).join('');
+          }
+        }
+
+        const lBody = document.getElementById('meds-log-tbody');
+        if (lBody) {
+          if (agg.medLog.length === 0) {
+            lBody.innerHTML = '<tr><td colspan="4" style="padding:12px;color:#64748b;">لا توجد حركات صرف أو وارد مسجلة بعد.</td></tr>';
+          } else {
+            lBody.innerHTML = agg.medLog.map(function (r) {
+              return `<tr>
+                <td style="padding:5px 4px;border:1px solid #e2e8f0;">يوم ${r.day}</td>
+                <td style="padding:5px 4px;border:1px solid #e2e8f0;font-weight:700;">${escAttr(r.name)}</td>
+                <td style="padding:5px 4px;border:1px solid #e2e8f0;">${r.inG > 0 ? fmtDec(r.inG, 0) : '—'}</td>
+                <td style="padding:5px 4px;border:1px solid #e2e8f0;">${r.outG > 0 ? fmtDec(r.outG, 0) : '—'}</td>
+              </tr>`;
+            }).join('');
+          }
+        }
+        updateDoseCalc();
+      }
+
+      // -------------------- Page: ملخص الدورة وتقرير نهاية الدورة --------------------
+      function drawSummaryCharts(agg) {
+        // Chart 1: Weight vs Cobb 500
+        const wCanvas = document.getElementById('sum-weight-chart');
+        if (wCanvas && wCanvas.getContext) {
+          const ctx = wCanvas.getContext('2d');
+          const W = wCanvas.width, H = wCanvas.height;
+          ctx.clearRect(0, 0, W, H);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, W, H);
+
+          const padL = 70, padR = 40, padT = 36, padB = 46;
+          const maxVal = Math.max(2000, ...COBB_CATALOG.map(function (c) {
+            const a = getWeeklyAvgWeight(c.day) || 0;
+            return Math.max(c.weight, a);
+          })) * 1.1;
+
+          // Grid lines
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.lineWidth = 1;
+          ctx.font = '13px sans-serif';
+          ctx.fillStyle = '#64748b';
+          ctx.textAlign = 'right';
+          for (let g = 0; g <= 4; g++) {
+            const val = (maxVal / 4) * g;
+            const y = H - padB - (val / maxVal) * (H - padT - padB);
+            ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+            ctx.fillText(Math.round(val) + ' جم', padL - 8, y + 4);
+          }
+
+          const stepX = (W - padL - padR) / COBB_CATALOG.length;
+          COBB_CATALOG.forEach(function (cat, idx) {
+            const cx = padL + idx * stepX + stepX / 2;
+            const bw = 38;
+            const catH = (cat.weight / maxVal) * (H - padT - padB);
+            const actW = getWeeklyAvgWeight(cat.day);
+            const actH = actW ? (actW / maxVal) * (H - padT - padB) : 0;
+
+            // Catalog bar (gray-blue)
+            ctx.fillStyle = '#94a3b8';
+            ctx.fillRect(cx - bw - 3, H - padB - catH, bw, catH);
+            // Actual bar (green or red)
+            if (actW) {
+              ctx.fillStyle = actW >= cat.weight ? '#0f7a4d' : '#dc2626';
+              ctx.fillRect(cx + 3, H - padB - actH, bw, actH);
+              ctx.fillStyle = '#0f172a';
+              ctx.textAlign = 'center';
+              ctx.font = 'bold 12px sans-serif';
+              ctx.fillText(Math.round(actW), cx + 3 + bw / 2, H - padB - actH - 6);
+            }
+            ctx.fillStyle = '#334155';
+            ctx.textAlign = 'center';
+            ctx.font = 'bold 14px sans-serif';
+            ctx.fillText('اليوم ' + cat.day, cx, H - padB + 22);
+          });
+
+          // Legend
+          ctx.textAlign = 'right';
+          ctx.font = 'bold 13px sans-serif';
+          ctx.fillStyle = '#94a3b8'; ctx.fillText('■ كتالوج Cobb 500', W - 24, 22);
+          ctx.fillStyle = '#0f7a4d'; ctx.fillText('■ فعلي (أفضل/مساوي)', W - 180, 22);
+          ctx.fillStyle = '#dc2626'; ctx.fillText('■ فعلي (أقل)', W - 360, 22);
+        }
+
+        // Chart 2: Daily Mortality
+        const mCanvas = document.getElementById('sum-mort-chart');
+        if (mCanvas && mCanvas.getContext) {
+          const ctx = mCanvas.getContext('2d');
+          const W = mCanvas.width, H = mCanvas.height;
+          ctx.clearRect(0, 0, W, H);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, W, H);
+
+          const series = agg.dailySeries.slice(-35);
+          if (series.length === 0) {
+            ctx.fillStyle = '#64748b'; ctx.textAlign = 'center'; ctx.font = '16px sans-serif';
+            ctx.fillText('لا توجد بيانات نافق مسجلة بعد', W / 2, H / 2);
+            return;
+          }
+          const maxM = Math.max(5, ...series.map(function (r) { return r.mort; })) * 1.2;
+          const padL = 56, padR = 20, padT = 24, padB = 36;
+          const slotW = (W - padL - padR) / series.length;
+          const bw = Math.max(6, slotW * 0.65);
+
+          ctx.strokeStyle = '#e2e8f0';
+          ctx.beginPath(); ctx.moveTo(padL, H - padB); ctx.lineTo(W - padR, H - padB); ctx.stroke();
+
+          series.forEach(function (r, idx) {
+            const x = padL + idx * slotW + (slotW - bw) / 2;
+            const bh = (r.mort / maxM) * (H - padT - padB);
+            ctx.fillStyle = '#ef4444';
+            ctx.fillRect(x, H - padB - bh, bw, bh);
+            if (series.length <= 18 || idx % 2 === 0) {
+              ctx.fillStyle = '#475569'; ctx.textAlign = 'center'; ctx.font = '11px sans-serif';
+              ctx.fillText(r.day, x + bw / 2, H - padB + 16);
+            }
+          });
+          ctx.fillStyle = '#64748b'; ctx.textAlign = 'right'; ctx.font = '12px sans-serif';
+          ctx.fillText(Math.round(maxM), padL - 6, padT + 6);
+          ctx.fillText('0', padL - 6, H - padB + 4);
+        }
+      }
+
+      function buildEocReportHtml(agg) {
+        const priceKg = num(state.setup.finalPricePerKg);
+        const totalRevenue = agg.totalSoldWeightKg > 0 && priceKg > 0 ? agg.totalSoldWeightKg * priceKg : null;
+        const medRows = Object.keys(agg.medStats).map(function (n) {
+          const s = agg.medStats[n];
+          return `<tr><td style="padding:6px;border:1px solid #d5e6dc;">دواء: ${escAttr(n)}</td><td style="padding:6px;border:1px solid #d5e6dc;font-weight:700;">${fmtDec(s.outG, 0)} جم (${fmtDec(s.outG / 1000, 2)} كجم)</td></tr>`;
+        }).join('');
+
+        return `
+          <table style="width:100%;border-collapse:collapse;font-size:0.88rem;text-align:right;">
+            <thead>
+              <tr style="background:#eef7f2;color:#0f5c3d;">
+                <th style="padding:7px;border:1px solid #d5e6dc;">البند الاستهلاكي / الإنتاجي</th>
+                <th style="padding:7px;border:1px solid #d5e6dc;">الإجمالي التراكمي للدورة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:6px;border:1px solid #d5e6dc;">إجمالي التسكين</td><td style="padding:6px;border:1px solid #d5e6dc;font-weight:700;">${fmtInt(agg.totalPlaced)} طائر</td></tr>
+              <tr><td style="padding:6px;border:1px solid #d5e6dc;">النافق التراكمي</td><td style="padding:6px;border:1px solid #d5e6dc;font-weight:700;">${fmtInt(agg.totalMort)} (${fmtDec(agg.totalPlaced ? agg.totalMort / agg.totalPlaced * 100 : 0, 2)}%)</td></tr>
+              <tr><td style="padding:6px;border:1px solid #d5e6dc;">الفرز التراكمي</td><td style="padding:6px;border:1px solid #d5e6dc;font-weight:700;">${fmtInt(agg.totalCull)}</td></tr>
+              <tr><td style="padding:6px;border:1px solid #d5e6dc;">عدد المباع</td><td style="padding:6px;border:1px solid #d5e6dc;font-weight:700;">${fmtInt(agg.totalSold)} طائر</td></tr>
+              <tr><td style="padding:6px;border:1px solid #d5e6dc;">وزن المباع الإجمالي</td><td style="padding:6px;border:1px solid #d5e6dc;font-weight:700;color:#0f5c3d;">${agg.totalSoldWeightKg > 0 ? fmtDec(agg.totalSoldWeightKg, 1) + ' كجم' : '—'}</td></tr>
+              <tr><td style="padding:6px;border:1px solid #d5e6dc;">العلف التراكمي (استهلاك فقط)</td><td style="padding:6px;border:1px solid #d5e6dc;font-weight:700;">${fmtDec(agg.totalFeedConsKg, 1)} كجم (${fmtDec(agg.totalFeedConsKg / 1000, 2)} طن)</td></tr>
+              <tr><td style="padding:6px;border:1px solid #d5e6dc;">العلف المنقول</td><td style="padding:6px;border:1px solid #d5e6dc;font-weight:700;">${fmtDec(agg.totalFeedTransKg, 1)} كجم</td></tr>
+              <tr><td style="padding:6px;border:1px solid #d5e6dc;">إجمالي السولار المستهلك</td><td style="padding:6px;border:1px solid #d5e6dc;font-weight:700;">${fmtDec(agg.totalSolarOut, 1)} لتر</td></tr>
+              <tr><td style="padding:6px;border:1px solid #d5e6dc;">إجمالي المياه المستهلكة</td><td style="padding:6px;border:1px solid #d5e6dc;font-weight:700;">${fmtDec(agg.totalWaterL, 0)} لتر</td></tr>
+              ${medRows}
+              <tr><td style="padding:6px;border:1px solid #d5e6dc;">معامل التحويل (FCR)</td><td style="padding:6px;border:1px solid #d5e6dc;font-weight:700;">${agg.fcr ? fmtDec(agg.fcr, 3) : '—'}</td></tr>
+              <tr><td style="padding:6px;border:1px solid #d5e6dc;">معامل الكفاءة الأوروبي (EPEF)</td><td style="padding:6px;border:1px solid #d5e6dc;font-weight:700;">${agg.epef ? Math.round(agg.epef) : '—'}</td></tr>
+              ${totalRevenue !== null ? `<tr style="background:#ecfdf5;"><td style="padding:6px;border:1px solid #86efac;font-weight:700;">إجمالي المبيعات (تقديري)</td><td style="padding:6px;border:1px solid #86efac;font-weight:700;color:#047857;">${fmtDec(totalRevenue, 0)}</td></tr>` : ''}
+            </tbody>
+          </table>
+        `;
+      }
+
+      function buildEocTextSummary(agg) {
+        const farm = (state.setup && state.setup.farmName) ? state.setup.farmName : 'مزرعة التسمين';
+        const lines = [
+          farm + ' — تقرير نهاية الدورة (حتى اليوم ' + agg.maxDay + ')',
+          'التسكين: ' + fmtInt(agg.totalPlaced) + ' | الرصيد المتبقي: ' + fmtInt(agg.closingBirds),
+          'النافق: ' + fmtInt(agg.totalMort) + ' | الفرز: ' + fmtInt(agg.totalCull) + ' | النسبة: ' + fmtDec(agg.mortPct, 2) + '%',
+          'عدد المباع: ' + fmtInt(agg.totalSold) + ' | وزن المباع: ' + (agg.totalSoldWeightKg > 0 ? fmtDec(agg.totalSoldWeightKg, 1) + ' كجم' : '—'),
+          'العلف استهلاك: ' + fmtDec(agg.totalFeedConsKg, 1) + ' كجم | نقل: ' + fmtDec(agg.totalFeedTransKg, 1) + ' كجم',
+          'السولار: ' + fmtDec(agg.totalSolarOut, 1) + ' لتر | المياه: ' + fmtDec(agg.totalWaterL, 0) + ' لتر',
+          'FCR: ' + (agg.fcr ? fmtDec(agg.fcr, 3) : '—') + ' | EPEF: ' + (agg.epef ? Math.round(agg.epef) : '—')
+        ];
+        Object.keys(agg.medStats).forEach(function (n) {
+          lines.push('دواء ' + n + ': ' + fmtDec(agg.medStats[n].outG, 0) + ' جم');
+        });
+        return lines.join('\n');
+      }
+
+      function generateEocCanvas(agg) {
+        const farm = (state.setup && state.setup.farmName) ? state.setup.farmName : 'مزرعة التسمين';
+        const medNames = Object.keys(agg.medStats);
+        const rows = [
+          ['إجمالي التسكين', fmtInt(agg.totalPlaced) + ' طائر'],
+          ['النافق والفرز التراكمي', fmtInt(agg.cumMortAndCull) + ' (' + fmtDec(agg.mortPct, 2) + '%)'],
+          ['عدد المباع / الرصيد الحي', fmtInt(agg.totalSold) + ' / ' + fmtInt(agg.closingBirds)],
+          ['وزن المباع الإجمالي', agg.totalSoldWeightKg > 0 ? fmtDec(agg.totalSoldWeightKg, 1) + ' كجم' : '—'],
+          ['العلف التراكمي (استهلاك)', fmtDec(agg.totalFeedConsKg, 1) + ' كجم'],
+          ['العلف المنقول', fmtDec(agg.totalFeedTransKg, 1) + ' كجم'],
+          ['السولار المستهلك', fmtDec(agg.totalSolarOut, 1) + ' لتر'],
+          ['المياه التراكمية', fmtDec(agg.totalWaterL, 0) + ' لتر'],
+          ['معامل التحويل (FCR)', agg.fcr ? fmtDec(agg.fcr, 3) : '—'],
+          ['الكفاءة الأوروبية (EPEF)', agg.epef ? String(Math.round(agg.epef)) : '—']
+        ];
+        medNames.forEach(function (n) {
+          rows.push(['دواء: ' + n, fmtDec(agg.medStats[n].outG, 0) + ' جم']);
+        });
+
+        const W = 860, H = 170 + rows.length * 46;
+        const canvas = document.createElement('canvas');
+        canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#f8faf9'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#0f6b47'; ctx.fillRect(0, 0, W, 96);
+        ctx.direction = 'rtl'; ctx.textAlign = 'right';
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 30px sans-serif';
+        ctx.fillText(farm + ' — تقرير نهاية الدورة', W - 30, 48);
+        ctx.fillStyle = '#d1fae5'; ctx.font = '20px sans-serif';
+        ctx.fillText('حتى اليوم ' + agg.maxDay + ' | نسبة الحيوية: ' + fmtDec(agg.livabilityPct, 2) + '%', W - 30, 80);
+
+        rows.forEach(function (r, idx) {
+          const y = 116 + idx * 46;
+          ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#f1f7f4';
+          ctx.fillRect(30, y, W - 60, 44);
+          ctx.strokeStyle = '#d5e6dc'; ctx.strokeRect(30, y, W - 60, 44);
+          ctx.fillStyle = '#334155'; ctx.textAlign = 'right'; ctx.font = 'bold 19px sans-serif';
+          ctx.fillText(r[0], W - 46, y + 29);
+          ctx.fillStyle = '#0f5c3d'; ctx.textAlign = 'left'; ctx.font = 'bold 20px sans-serif';
+          ctx.fillText(r[1], 46, y + 29);
+        });
+        ctx.fillStyle = '#64748b'; ctx.textAlign = 'center'; ctx.font = '14px sans-serif';
+        ctx.fillText('يومية تسمين — تقرير نهاية الدورة', W / 2, H - 18);
+        return canvas;
+      }
+
+      function renderSummaryTab() {
+        const agg = computeCycleAggregates();
+        const badge = document.getElementById('sum-day-badge');
+        if (badge) badge.textContent = 'حتى اليوم ' + agg.maxDay;
+
+        const grid = document.getElementById('sum-kpi-grid');
+        if (grid) {
+          grid.innerHTML = `
+            <div class="metric-box"><div class="m-lbl">التسكين / الحي</div><div class="m-val">${fmtInt(agg.closingBirds)}</div><div class="m-sub">من أصل ${fmtInt(agg.totalPlaced)}</div></div>
+            <div class="metric-box"><div class="m-lbl">نسبة الحيوية</div><div class="m-val">${fmtDec(agg.livabilityPct, 2)}%</div><div class="m-sub">نافق+فرز: ${fmtDec(agg.mortPct, 2)}%</div></div>
+            <div class="metric-box"><div class="m-lbl">آخر متوسط وزن</div><div class="m-val">${agg.latestAvgW ? fmtInt(agg.latestAvgW) + ' جم' : '—'}</div><div class="m-sub">${agg.latestWDay ? 'اليوم ' + agg.latestWDay : 'لا توجد وزنة'}</div></div>
+            <div class="metric-box"><div class="m-lbl">FCR التراكمي</div><div class="m-val">${agg.fcr ? fmtDec(agg.fcr, 3) : '—'}</div><div class="m-sub">علف: ${fmtDec(agg.totalFeedConsKg, 0)} كجم</div></div>
+            <div class="metric-box ${agg.epef ? (agg.epef >= 400 ? 'good' : 'bad') : ''}"><div class="m-lbl">الكفاءة الأوروبية</div><div class="m-val">${agg.epef ? Math.round(agg.epef) : '—'}</div><div class="m-sub">الممتاز فوق 400</div></div>
+            <div class="metric-box"><div class="m-lbl">وزن المباع</div><div class="m-val">${agg.totalSoldWeightKg > 0 ? fmtDec(agg.totalSoldWeightKg, 1) + ' كجم' : '—'}</div><div class="m-sub">عدد المباع: ${fmtInt(agg.totalSold)}</div></div>
+          `;
+        }
+
+        const analysis = document.getElementById('sum-analysis-box');
+        if (analysis) {
+          const pts = [];
+          if (agg.latestWDay && agg.latestAvgW) {
+            const cat = COBB_CATALOG.find(function (c) { return c.day === agg.latestWDay; });
+            if (cat) {
+              const d = agg.latestAvgW - cat.weight;
+              const pct = (d / cat.weight) * 100;
+              pts.push(d >= 0
+                ? '• الوزن في اليوم ' + cat.day + ' أعلى من كتالوج Cobb 500 بمقدار +' + fmtInt(d) + ' جم (+' + fmtDec(pct, 1) + '%) — أداء نمو ممتاز.'
+                : '• الوزن في اليوم ' + cat.day + ' أقل من كتالوج Cobb 500 بمقدار ' + fmtInt(d) + ' جم (' + fmtDec(pct, 1) + '%) — راجع التهوية وجودة العلف والكثافة.');
+            }
+          } else {
+            pts.push('• أدخل أوزان العنابر في صفحة «الوزن» ليظهر تحليل الانحراف عن كتالوج Cobb 500.');
+          }
+          pts.push(agg.mortPct <= 4
+            ? '• نسبة النافق والفرز التراكمي (' + fmtDec(agg.mortPct, 2) + '%) ضمن النطاق المقبول.'
+            : '• نسبة النافق والفرز مرتفعة (' + fmtDec(agg.mortPct, 2) + '%) — يُنصح بمراجعة الأمن الحيوي والتشخيص البيطري.');
+          if (agg.waterFeedRatio > 0) {
+            pts.push(agg.waterFeedRatio > 2.2
+              ? '• نسبة شرب الماء إلى العلف مرتفعة (' + fmtDec(agg.waterFeedRatio, 2) + ':1) — قد تشير لإجهاد حراري أو أملاح/التهاب معوي.'
+              : '• نسبة شرب الماء إلى العلف (' + fmtDec(agg.waterFeedRatio, 2) + ':1) طبيعية ومستقرة.');
+          }
+          if (agg.epef) {
+            pts.push(agg.epef >= 400
+              ? '• معامل الكفاءة الأوروبي (EPEF = ' + Math.round(agg.epef) + ') ممتاز وفق معايير التسمين.'
+              : '• معامل الكفاءة الأوروبي (EPEF = ' + Math.round(agg.epef) + ') — يمكن تحسينه برفع متوسط الوزن أو تقليل الفاقد والعلف.');
+          }
+          analysis.innerHTML = pts.map(function (p) { return '<div style="margin-bottom:4px;">' + p + '</div>'; }).join('');
+        }
+
+        const swInp = document.getElementById('eoc-sold-weight');
+        const prInp = document.getElementById('eoc-price-kg');
+        if (swInp && document.activeElement !== swInp) swInp.value = state.setup.finalSoldWeightKg || '';
+        if (prInp && document.activeElement !== prInp) prInp.value = state.setup.finalPricePerKg || '';
+
+        const eocBox = document.getElementById('eoc-report-content');
+        if (eocBox) eocBox.innerHTML = buildEocReportHtml(agg);
+
+        drawSummaryCharts(agg);
+      }
+
+      (function bindNewPagesEvents() {
+        const swInp = document.getElementById('eoc-sold-weight');
+        const prInp = document.getElementById('eoc-price-kg');
+        if (swInp) swInp.addEventListener('input', function () {
+          state.setup.finalSoldWeightKg = swInp.value;
+          scheduleSave();
+          renderSummaryTab();
+        });
+        if (prInp) prInp.addEventListener('input', function () {
+          state.setup.finalPricePerKg = prInp.value;
+          scheduleSave();
+          renderSummaryTab();
+        });
+        const dlBtn = document.getElementById('btn-eoc-dl');
+        if (dlBtn) dlBtn.addEventListener('click', function () {
+          const agg = computeCycleAggregates();
+          const canvas = generateEocCanvas(agg);
+          const link = document.createElement('a');
+          link.download = 'yomia-end-of-cycle-report.png';
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          showToast('تم تحميل صورة تقرير نهاية الدورة', 'success');
+        });
+        const shBtn = document.getElementById('btn-eoc-share');
+        if (shBtn) shBtn.addEventListener('click', async function () {
+          const agg = computeCycleAggregates();
+          const text = buildEocTextSummary(agg);
+          try {
+            if (navigator.share) {
+              const canvas = generateEocCanvas(agg);
+              const blob = await new Promise(function (resolve) { canvas.toBlob(resolve, 'image/png'); });
+              if (blob && typeof File === 'function') {
+                const file = new File([blob], 'yomia-end-of-cycle-report.png', { type: 'image/png' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                  await navigator.share({ title: 'تقرير نهاية الدورة', text: text, files: [file] });
+                  return;
+                }
+              }
+              await navigator.share({ title: 'تقرير نهاية الدورة', text: text });
+              return;
+            }
+          } catch (e) {
+            if (e && e.name === 'AbortError') return;
+          }
+          fallbackCopyText(text);
+        });
+      })();
+</script>
 </body>
 </html>
