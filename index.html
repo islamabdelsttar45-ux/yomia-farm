@@ -2050,6 +2050,59 @@
     }
     @media (max-width: 480px) { .arc-grid { grid-template-columns: 1fr; } }
 
+  
+    /* === v26 Auto-Sync from Daily + Download/Share Bar === */
+    .sync-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      background: #ecfdf5;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+    .sync-bar-info {
+      flex: 1;
+      min-width: 160px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #065f46;
+      line-height: 1.5;
+    }
+    .sync-bar-btns {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .sync-auto-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      overflow-x: auto;
+    }
+    .sync-auto-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #0f5c3d;
+      margin-bottom: 6px;
+    }
+    .sync-auto-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.74rem;
+    }
+    .sync-auto-table th, .sync-auto-table td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 6px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .sync-auto-table th { background: #e2e8f0; color: #0f172a; font-weight: 700; }
+
   </style>
 </head>
 <body>
@@ -2496,11 +2549,12 @@
         </div>
 
         <div class="field" style="margin-bottom: 10px;">
-          <label>رصيد الدجاج الإجمالي (أول اليوم)</label>
+          <label>الرصيد الحالي للدجاج (يبدأ برصيد اليوم السابق ويتعدل تلقائياً)</label>
           <div class="readonly-box highlight" id="daily-opening-birds">0</div>
+          <div id="cur-bal-note" style="font-size:0.75rem;color:#065f46;margin-top:4px;font-weight:700;"></div>
         </div>
 
-        <label style="display:block; font-size:0.88rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">عدد الدجاج في كل عنبر</label>
+        <label style="display:block; font-size:0.88rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">العدد الحالي في كل عنبر (يبدأ برصيد اليوم السابق ويتعدل تلقائياً)</label>
         <div class="grid-4">
           <div class="bal-chip">
             <div class="bal-lbl">ع1</div>
@@ -2552,24 +2606,47 @@
           </div>
         </div>
 
+        <label style="display:block; font-size:0.9rem; font-weight:800; color:#b45309; margin-bottom:6px;">الإعدام لكل عنبر (يُخصم من العنبر والإجمالي)</label>
+        <div class="grid-4" style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:10px;">
+          <div class="field"><label for="cull-h1">ع1</label><input type="number" id="cull-h1" inputmode="numeric" min="0" placeholder="0" /></div>
+          <div class="field"><label for="cull-h2">ع2</label><input type="number" id="cull-h2" inputmode="numeric" min="0" placeholder="0" /></div>
+          <div class="field"><label for="cull-h3">ع3</label><input type="number" id="cull-h3" inputmode="numeric" min="0" placeholder="0" /></div>
+          <div class="field"><label for="cull-h4">ع4</label><input type="number" id="cull-h4" inputmode="numeric" min="0" placeholder="0" /></div>
+        </div>
+
+        <label style="display:block; font-size:0.9rem; font-weight:800; color:#0f766e; margin-bottom:6px;">البيع / المباع عدد لكل عنبر (يُخصم من العنبر والإجمالي)</label>
+        <div class="grid-4" style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:12px;">
+          <div class="field"><label for="sold-h1">ع1</label><input type="number" id="sold-h1" inputmode="numeric" min="0" placeholder="0" /></div>
+          <div class="field"><label for="sold-h2">ع2</label><input type="number" id="sold-h2" inputmode="numeric" min="0" placeholder="0" /></div>
+          <div class="field"><label for="sold-h3">ع3</label><input type="number" id="sold-h3" inputmode="numeric" min="0" placeholder="0" /></div>
+          <div class="field"><label for="sold-h4">ع4</label><input type="number" id="sold-h4" inputmode="numeric" min="0" placeholder="0" /></div>
+        </div>
+
         <div class="grid-2" style="margin-bottom: 12px;">
           <div class="field">
             <label>إجمالي النافق (تلقائي)</label>
             <div class="readonly-box" id="calc-total-mort" style="color:var(--danger);">0</div>
+            <div style="font-size:0.7rem;color:#64748b;margin-top:2px;">يمكن ترك الخانات فارغة/0 للاحتفاظ بنفس رصيد أمس.</div>
           </div>
           <div class="field">
-            <label for="m-cull">الإعدام</label>
-            <input type="number" id="m-cull" inputmode="numeric" min="0" placeholder="" />
+            <label for="m-cull">إجمالي الإعدام (تلقائي)</label>
+            <input type="number" id="m-cull" inputmode="numeric" min="0" readonly style="background:#f8fafc; font-weight:800;" placeholder="0" />
           </div>
           <div class="field">
-            <label for="m-sold">المباع (عدد)</label>
-            <input type="number" id="m-sold" inputmode="numeric" min="0" placeholder="" />
+            <label for="m-sold">إجمالي المباع عدد (تلقائي)</label>
+            <input type="number" id="m-sold" inputmode="numeric" min="0" readonly style="background:#f8fafc; font-weight:800;" placeholder="0" />
           </div>
+        </div>
 
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:12px; font-size:0.78rem; text-align:center;">
+          <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:8px; padding:6px;">ع1 المتبقي<br><strong id="calc-close-h1">0</strong></div>
+          <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:8px; padding:6px;">ع2 المتبقي<br><strong id="calc-close-h2">0</strong></div>
+          <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:8px; padding:6px;">ع3 المتبقي<br><strong id="calc-close-h3">0</strong></div>
+          <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:8px; padding:6px;">ع4 المتبقي<br><strong id="calc-close-h4">0</strong></div>
         </div>
 
         <div class="field" style="margin-bottom: 12px;">
-          <label>الرصيد (آخر اليوم)</label>
+          <label>الرصيد الحالي (بعد الخصم — أو نفس رصيد اليوم السابق)</label>
           <div class="readonly-box highlight" id="calc-closing-birds" style="font-size:1.3rem;">0</div>
         </div>
 
@@ -2778,6 +2855,14 @@
     
     <!-- ==================== PAGE: التراكمات (Feed, Solar, Water) ==================== -->
     <section id="page-accum" class="page">
+      <div class="sync-bar no-print" id="sync-bar-accum">
+        <div class="sync-bar-info" id="sync-info-accum">التراكمات — محدّث تلقائياً من صفحة اليومية</div>
+        <div class="sync-bar-btns">
+          <button type="button" class="btn btn-outline btn-sm" data-sync-dl="accum">تحميل صورة</button>
+          <button type="button" class="btn btn-primary btn-sm" data-sync-share="accum">إرسال</button>
+        </div>
+      </div>
+      <div class="sync-auto-card" id="sync-auto-accum" style="display:none;"></div>
       <!-- Integrated Feed Management System -->
       <div class="card" id="fm-card">
         <h2 class="card-title">نظام إدارة الأعلاف المتكامل <span class="badge" id="fm-age-badge">بادي / نامي / ناهي</span></h2>
@@ -2918,6 +3003,14 @@
 
     <!-- ==================== PAGE: الأدوية (Balances, Dispensing, Doses) ==================== -->
     <section id="page-meds" class="page">
+      <div class="sync-bar no-print" id="sync-bar-meds">
+        <div class="sync-bar-info" id="sync-info-meds">الأدوية — محدّث تلقائياً من صفحة اليومية</div>
+        <div class="sync-bar-btns">
+          <button type="button" class="btn btn-outline btn-sm" data-sync-dl="meds">تحميل صورة</button>
+          <button type="button" class="btn btn-primary btn-sm" data-sync-share="meds">إرسال</button>
+        </div>
+      </div>
+      <div class="sync-auto-card" id="sync-auto-meds" style="display:none;"></div>
       <div class="card">
         <h2 class="card-title">أرصدة الأدوية الحالية <span class="badge" id="meds-count-badge">0 صنف</span></h2>
         <div style="overflow-x:auto;">
@@ -3212,6 +3305,14 @@
 
     <!-- ==================== PAGE: HEALTH RECORD ==================== -->
     <section id="page-health" class="page">
+      <div class="sync-bar no-print" id="sync-bar-health">
+        <div class="sync-bar-info" id="sync-info-health">الصحي — محدّث تلقائياً من صفحة اليومية</div>
+        <div class="sync-bar-btns">
+          <button type="button" class="btn btn-outline btn-sm" data-sync-dl="health">تحميل صورة</button>
+          <button type="button" class="btn btn-primary btn-sm" data-sync-share="health">إرسال</button>
+        </div>
+      </div>
+      <div class="sync-auto-card" id="sync-auto-health" style="display:none;"></div>
       <div class="card">
         <h2 class="card-title">إضافة / تعديل حالة مرضية <span class="badge" id="hr-form-badge">حالة جديدة</span></h2>
         <input type="hidden" id="hr-edit-id" value="" />
@@ -3246,6 +3347,12 @@
           <label for="hr-signs">الأعراض الإكلينيكية</label>
           <textarea id="hr-signs" rows="2" placeholder="مثال: خمول، عطس، انتفاش ريش، إسهال..."></textarea>
         </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-hr-analyze" style="flex:2;">تحليل الأعراض والصورة واقتراح التشخيص والأدوية</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-hr-dl-case" style="flex:1;">تحميل الحالة</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-hr-share-case" style="flex:1;background:#ecfdf5;border-color:#16a34a;color:#065f46;">إرسال</button>
+        </div>
+        <div id="hr-ai-result-box" style="display:none;background:#eff6ff;border:1px solid #93c5fd;border-radius:10px;padding:10px;font-size:0.78rem;line-height:1.65;color:#1e3a8a;margin-bottom:10px;"></div>
         <div class="field" style="margin-bottom:8px;">
           <label for="hr-necropsy">نتائج التشريح</label>
           <textarea id="hr-necropsy" rows="2" placeholder="مثال: احتقان رئة، عتامة أكياس هوائية، تضخم أمعاء..."></textarea>
@@ -3305,7 +3412,16 @@
               <option value="أعضاء">صورة أعضاء</option>
               <option value="أخرى">صورة أخرى</option>
             </select>
-            <input type="file" id="hr-photo-input" accept="image/*" multiple style="font-size:0.78rem;" />
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <label class="btn btn-primary btn-sm" style="flex:1;text-align:center;cursor:pointer;">
+                تصوير بالكاميرا
+                <input type="file" id="hr-photo-camera" accept="image/*" capture="environment" style="display:none;" />
+              </label>
+              <label class="btn btn-outline btn-sm" style="flex:1;text-align:center;cursor:pointer;">
+                تحميل صور من الجهاز
+                <input type="file" id="hr-photo-input" accept="image/*" multiple style="display:none;" />
+              </label>
+            </div>
           </div>
           <div style="font-size:0.71rem;color:#64748b;">تُضغط الصور تلقائياً وترتبط بتاريخ الحالة والعنبر والعمر لحفظها محلياً على جهازك.</div>
           <div class="hr-thumbs" id="hr-draft-thumbs"></div>
@@ -3393,6 +3509,13 @@
 
     <!-- ==================== PAGE: ENVIRONMENT (3 FIELDS ONLY) ==================== -->
     <section id="page-env" class="page">
+      <div class="sync-bar no-print" id="sync-bar-env">
+        <div class="sync-bar-info" id="sync-info-env">البيئة — محدّث تلقائياً من صفحة اليومية</div>
+        <div class="sync-bar-btns">
+          <button type="button" class="btn btn-outline btn-sm" data-sync-dl="env">تحميل صورة</button>
+          <button type="button" class="btn btn-primary btn-sm" data-sync-share="env">إرسال</button>
+        </div>
+      </div>
       <div class="card">
         <h2 class="card-title">متابعة الظروف البيئية داخل العنابر <span class="badge" id="env-age-badge">Cobb 500</span></h2>
         <div style="font-size:0.75rem;color:#475569;margin-bottom:8px;">
@@ -3503,6 +3626,13 @@
 
     <!-- ==================== PAGE: ملخص الدورة وتقرير نهاية الدورة ==================== -->
     <section id="page-summary" class="page">
+      <div class="sync-bar no-print" id="sync-bar-summary">
+        <div class="sync-bar-info" id="sync-info-summary">الملخص — محدّث تلقائياً من صفحة اليومية</div>
+        <div class="sync-bar-btns">
+          <button type="button" class="btn btn-outline btn-sm" data-sync-dl="summary">تحميل صورة</button>
+          <button type="button" class="btn btn-primary btn-sm" data-sync-share="summary">إرسال</button>
+        </div>
+      </div>
       <div class="card">
         <h2 class="card-title">ملخص الدورة <span class="badge" id="sum-day-badge">حتى اليوم 1</span></h2>
         <div class="metrics-grid" id="sum-kpi-grid"></div>
@@ -4052,7 +4182,9 @@
           date: '',
           mort: { h1: '', h2: '', h3: '', h4: '', iso: '' },
           cull: '',
+          cullH: { h1: '', h2: '', h3: '', h4: '' },
           sold: '',
+          soldH: { h1: '', h2: '', h3: '', h4: '' },
           soldWeight: '',
           temp: '',
           water: '',
@@ -4183,14 +4315,20 @@
           const m4 = num(d.mort && d.mort.h4);
           const mIso = num(d.mort && d.mort.iso);
           const dayMort = m1 + m2 + m3 + m4 + mIso;
-          const dayCull = num(d.cull);
-          const daySold = num(d.sold);
+          const ch = d.cullH || {};
+          const sh = d.soldH || {};
+          const c1 = num(ch.h1), c2 = num(ch.h2), c3 = num(ch.h3), c4 = num(ch.h4);
+          const s1 = num(sh.h1), s2 = num(sh.h2), s3 = num(sh.h3), s4 = num(sh.h4);
+          const hasCullH = (c1 + c2 + c3 + c4 > 0) || ['h1','h2','h3','h4'].some(function (k) { return ch[k] !== '' && ch[k] !== undefined && ch[k] !== null; });
+          const hasSoldH = (s1 + s2 + s3 + s4 > 0) || ['h1','h2','h3','h4'].some(function (k) { return sh[k] !== '' && sh[k] !== undefined && sh[k] !== null; });
+          const dayCull = hasCullH ? (c1 + c2 + c3 + c4) : num(d.cull);
+          const daySold = hasSoldH ? (s1 + s2 + s3 + s4) : num(d.sold);
           const daySoldWeightKg = num(d.soldWeight);
 
-          hBal.h1 = Math.max(0, hBal.h1 - m1);
-          hBal.h2 = Math.max(0, hBal.h2 - m2);
-          hBal.h3 = Math.max(0, hBal.h3 - m3);
-          hBal.h4 = Math.max(0, hBal.h4 - m4);
+          hBal.h1 = Math.max(0, hBal.h1 - m1 - c1 - s1);
+          hBal.h2 = Math.max(0, hBal.h2 - m2 - c2 - s2);
+          hBal.h3 = Math.max(0, hBal.h3 - m3 - c3 - s3);
+          hBal.h4 = Math.max(0, hBal.h4 - m4 - c4 - s4);
           cumMortH.h1 += m1;
           cumMortH.h2 += m2;
           cumMortH.h3 += m3;
@@ -4201,7 +4339,7 @@
           cumSold += daySold;
           cumSoldWeightKg += daySoldWeightKg;
 
-          const closingBirds = totalPlaced - (cumMortOnly + cumCull + cumSold);
+          const closingBirds = Math.max(0, totalPlaced - (cumMortOnly + cumCull + cumSold));
           const cumMortAndCull = cumMortOnly + cumCull;
 
           const sIn = num(d.solarIn);
@@ -4321,11 +4459,17 @@
         if (tab === 'dashboard' && window.renderSmartAlertsModule) window.renderSmartAlertsModule();
         if (tab === 'setup') renderSetup();
         if (tab === 'daily') renderDaily();
+        if (tab === 'daily' && window.syncPerHouseCullSold) window.syncPerHouseCullSold();
         if (tab === 'weekly') renderWeekly();
+        if (tab === 'accum' && window.syncAllFromDaily) window.syncAllFromDaily();
         if (tab === 'accum') renderAccumTab();
+        if (tab === 'meds' && window.syncAllFromDaily) window.syncAllFromDaily();
         if (tab === 'meds') renderMedsTab();
+        if (tab === 'health' && window.syncAllFromDaily) window.syncAllFromDaily();
         if (tab === 'health') renderHealthTab();
+        if (tab === 'env' && window.syncAllFromDaily) window.syncAllFromDaily();
         if (tab === 'env') renderEnvTab();
+        if (tab === 'summary' && window.syncAllFromDaily) window.syncAllFromDaily();
         if (tab === 'summary') renderSummaryTab();
         if (tab === 'summary' && window.renderReportsModule) window.renderReportsModule();
         if (tab === 'summary' && window.renderFinanceModule) window.renderFinanceModule();
@@ -4487,11 +4631,21 @@
         document.getElementById('strip-solar').textContent = fmtDec(calc.solarCurr, 0) + ' ل';
 
         document.getElementById('daily-farm-name').textContent = (state.setup.farmName || '').trim() || '—';
-        document.getElementById('daily-opening-birds').textContent = fmtInt(calc.openingBirds);
-        document.getElementById('hdr-h1').textContent = fmtInt(calc.openH.h1);
-        document.getElementById('hdr-h2').textContent = fmtInt(calc.openH.h2);
-        document.getElementById('hdr-h3').textContent = fmtInt(calc.openH.h3);
-        document.getElementById('hdr-h4').textContent = fmtInt(calc.openH.h4);
+        document.getElementById('daily-opening-birds').textContent = fmtInt(calc.closingBirds);
+        const liveH = calc.closeH || calc.openH;
+        document.getElementById('hdr-h1').textContent = fmtInt(liveH.h1);
+        document.getElementById('hdr-h2').textContent = fmtInt(liveH.h2);
+        document.getElementById('hdr-h3').textContent = fmtInt(liveH.h3);
+        document.getElementById('hdr-h4').textContent = fmtInt(liveH.h4);
+        const balNote = document.getElementById('cur-bal-note');
+        if (balNote) {
+          const moved = num(calc.dayMort) + num(calc.dayCull) + num(calc.daySold);
+          if (moved > 0) {
+            balNote.textContent = 'رصيد اليوم السابق: ' + fmtInt(calc.openingBirds) + ' — تم خصم ' + fmtInt(moved) + ' (نافق/إعدام/بيع) تلقائياً.';
+          } else {
+            balNote.textContent = 'رصيد اليوم السابق: ' + fmtInt(calc.openingBirds) + ' — لم تُسجل حركة اليوم، تم الاحتفاظ بنفس الرصيد.';
+          }
+        }
 
         document.getElementById('calc-total-mort').textContent = fmtInt(calc.dayMort);
         document.getElementById('calc-closing-birds').textContent = fmtInt(calc.closingBirds);
@@ -12266,6 +12420,624 @@
 
         window.renderCyclesArchiveModule = renderArchive;
         renderArchive();
+      })();
+
+
+      /* === v26 Auto-Sync from Daily + Download/Share for 5 Tabs === */
+      (function () {
+        function syEsc(s) {
+          return String(s === undefined || s === null ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+        function syFmt(v, d) {
+          if (v === null || v === undefined || !isFinite(Number(v))) return '0';
+          return Number(v).toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+        }
+        function syDayFeedKg(d) {
+          if (!d || !Array.isArray(d.feeds)) return 0;
+          return d.feeds.reduce(function (s, f) {
+            return s + ((f.outType || 'consumption') === 'consumption' ? (num(f.outTon) * 1000 + num(f.outKg)) : 0);
+          }, 0);
+        }
+        function syDayMort(d) {
+          if (!d || !d.mort) return 0;
+          return num(d.mort.h1) + num(d.mort.h2) + num(d.mort.h3) + num(d.mort.h4) + num(d.mort.iso);
+        }
+        function getActiveDayNums() {
+          const daysObj = state.days || {};
+          return Object.keys(daysObj).map(Number)
+            .filter(function (n) { return !isNaN(n) && n >= 1; })
+            .sort(function (a, b) { return a - b; })
+            .filter(function (n) {
+              const d = daysObj[n];
+              if (!d) return false;
+              const hasMed = Array.isArray(d.meds) && d.meds.some(function (m) {
+                return (m.name && m.name.trim()) || num(m.inKg) > 0 || num(m.inG) > 0 || num(m.outKg) > 0 || num(m.outG) > 0;
+              });
+              return syDayMort(d) > 0 || num(d.cull) > 0 || num(d.sold) > 0 ||
+                syDayFeedKg(d) > 0 || num(d.water) > 0 || num(d.solarOut) > 0 ||
+                hasMed || String(d.temp || '').trim() !== '' ||
+                String(d.humidity || '').trim() !== '' || String(d.airSpeed || '').trim() !== '';
+            });
+        }
+
+        // Sync daily temp / humidity / airSpeed into state.envLogs without duplicating
+        function syncDailyEnvToLogs() {
+          if (!Array.isArray(state.envLogs)) state.envLogs = [];
+          const dayNums = getActiveDayNums();
+          let changed = false;
+          dayNums.forEach(function (n) {
+            const d = state.days[n];
+            if (!d) return;
+            const hasT = d.temp !== '' && d.temp !== undefined && d.temp !== null;
+            const hasH = d.humidity !== '' && d.humidity !== undefined && d.humidity !== null;
+            const hasA = d.airSpeed !== '' && d.airSpeed !== undefined && d.airSpeed !== null;
+            if (!hasT && !hasH && !hasA) return;
+            const sid = 'daily_day_' + n;
+            const dateStr = d.date || new Date().toISOString().slice(0, 10);
+            const existingIdx = state.envLogs.findIndex(function (e) { return e && e.sourceId === sid; });
+            const entry = {
+              id: existingIdx >= 0 ? state.envLogs[existingIdx].id : ('env_' + sid),
+              sourceId: sid,
+              house: 'عام (اليومية)',
+              date: dateStr,
+              time: 'اليوم ' + n,
+              temp: hasT ? Number(d.temp) : '',
+              humidity: hasH ? Number(d.humidity) : '',
+              airSpeed: hasA ? Number(d.airSpeed) : ''
+            };
+            if (existingIdx >= 0) {
+              const old = state.envLogs[existingIdx];
+              if (old.temp !== entry.temp || old.humidity !== entry.humidity || old.airSpeed !== entry.airSpeed || old.date !== entry.date) {
+                state.envLogs[existingIdx] = entry;
+                changed = true;
+              }
+            } else {
+              state.envLogs.push(entry);
+              changed = true;
+            }
+          });
+          if (changed && typeof saveState === 'function') saveState();
+          return changed;
+        }
+
+        function renderSyncAutoBoxes() {
+          const activeDays = getActiveDayNums();
+          const daysCount = activeDays.length;
+
+          const labels = {
+            accum: 'التراكمات',
+            meds: 'الأدوية',
+            health: 'الصحي',
+            env: 'البيئة',
+            summary: 'الملخص'
+          };
+          Object.keys(labels).forEach(function (k) {
+            const info = document.getElementById('sync-info-' + k);
+            if (info) {
+              info.textContent = labels[k] + ' — محدّث تلقائياً من اليومية (' + daysCount + ' يوم مسجل)';
+            }
+          });
+
+          // Auto box for Accum
+          const abox = document.getElementById('sync-auto-accum');
+          if (abox) {
+            if (!daysCount) {
+              abox.style.display = 'none';
+            } else {
+              abox.style.display = 'block';
+              let rows = '';
+              activeDays.slice(-10).forEach(function (n) {
+                const d = state.days[n] || {};
+                rows += '<tr><td>يوم ' + n + '</td><td>' + syEsc(d.date || '-') + '</td><td>' + syFmt(syDayFeedKg(d), 1) + '</td><td>' + syFmt(num(d.water), 0) + '</td><td>' + syFmt(num(d.solarOut), 1) + '</td></tr>';
+              });
+              abox.innerHTML = '<div class="sync-auto-title">ملخص تلقائي من اليوميات (آخر ' + Math.min(10, daysCount) + ' أيام مسجلة)</div>' +
+                '<table class="sync-auto-table"><thead><tr><th>اليوم</th><th>التاريخ</th><th>العلف (كجم)</th><th>المياه (لتر)</th><th>السولار (لتر)</th></tr></thead><tbody>' + rows + '</tbody></table>';
+            }
+          }
+
+          // Auto box for Meds
+          const mbox = document.getElementById('sync-auto-meds');
+          if (mbox) {
+            const medRows = [];
+            activeDays.forEach(function (n) {
+              const d = state.days[n] || {};
+              if (Array.isArray(d.meds)) {
+                d.meds.forEach(function (m) {
+                  const inG = num(m.inKg) * 1000 + num(m.inG);
+                  const outG = num(m.outKg) * 1000 + num(m.outG);
+                  if ((m.name && m.name.trim()) || inG > 0 || outG > 0) {
+                    medRows.push({ day: n, date: d.date || '-', name: (m.name || 'غير مسمى').trim(), inG: inG, outG: outG });
+                  }
+                });
+              }
+            });
+            if (!medRows.length) {
+              mbox.style.display = 'none';
+            } else {
+              mbox.style.display = 'block';
+              mbox.innerHTML = '<div class="sync-auto-title">الأدوية المسحوبة تلقائياً من صفحة اليومية (' + medRows.length + ' حركة)</div>' +
+                '<table class="sync-auto-table"><thead><tr><th>اليوم</th><th>التاريخ</th><th>اسم الدواء</th><th>الوارد (جم)</th><th>المنصرف (جم)</th></tr></thead><tbody>' +
+                medRows.slice(-12).map(function (r) {
+                  return '<tr><td>يوم ' + r.day + '</td><td>' + syEsc(r.date) + '</td><td>' + syEsc(r.name) + '</td><td>' + syFmt(r.inG, 0) + '</td><td>' + syFmt(r.outG, 0) + '</td></tr>';
+                }).join('') + '</tbody></table>';
+            }
+          }
+
+          // Auto box for Health
+          const hbox = document.getElementById('sync-auto-health');
+          if (hbox) {
+            const hRows = [];
+            activeDays.forEach(function (n) {
+              const d = state.days[n] || {};
+              const mort = syDayMort(d);
+              const iso = d.mort ? num(d.mort.iso) : 0;
+              const medNames = Array.isArray(d.meds)
+                ? d.meds.filter(function (m) { return (m.name && m.name.trim()) && (num(m.outKg) > 0 || num(m.outG) > 0); }).map(function (m) { return m.name.trim(); }).join('، ')
+                : '';
+              if (mort > 0 || iso > 0 || medNames) {
+                hRows.push({ day: n, date: d.date || '-', mort: mort, iso: iso, meds: medNames || '-' });
+              }
+            });
+            if (!hRows.length) {
+              hbox.style.display = 'none';
+            } else {
+              hbox.style.display = 'block';
+              hbox.innerHTML = '<div class="sync-auto-title">ملخص صحي تلقائي من صفحة اليومية (النافق / العزل / الأدوية المنصرفة)</div>' +
+                '<table class="sync-auto-table"><thead><tr><th>اليوم</th><th>التاريخ</th><th>إجمالي النافق</th><th>العزل</th><th>الأدوية المنصرفة</th></tr></thead><tbody>' +
+                hRows.slice(-12).map(function (r) {
+                  return '<tr><td>يوم ' + r.day + '</td><td>' + syEsc(r.date) + '</td><td>' + syFmt(r.mort, 0) + '</td><td>' + syFmt(r.iso, 0) + '</td><td>' + syEsc(r.meds) + '</td></tr>';
+                }).join('') + '</tbody></table>';
+            }
+          }
+        }
+
+        function buildPageSummary(key) {
+          const today = new Date().toISOString().slice(0, 10);
+          let agg = null;
+          try { if (typeof computeCycleAggregates === 'function') agg = computeCycleAggregates(); } catch (e) {}
+          const activeDays = getActiveDayNums();
+          let title = '';
+          let lines = [];
+
+          if (key === 'accum') {
+            title = 'تقرير التراكمات (تلقائي من اليومية)';
+            if (agg) {
+              lines = [
+                'العمر المسجل: يوم ' + agg.maxDay,
+                'إجمالي العلف المستهلك: ' + syFmt(agg.totalFeedConsKg, 1) + ' كجم',
+                'إجمالي المياه: ' + syFmt(agg.totalWaterL, 0) + ' لتر',
+                'إجمالي السولار المنصرف: ' + syFmt(agg.totalSolarOut, 1) + ' لتر',
+                'رصيد السولار الحالي: ' + syFmt(agg.solarCurr, 1) + ' لتر',
+                'عدد الأيام المسجلة: ' + activeDays.length
+              ];
+            }
+          } else if (key === 'meds') {
+            title = 'تقرير الأدوية (تلقائي من اليومية)';
+            if (agg) {
+              lines = [
+                'إجمالي وارد الأدوية: ' + syFmt(agg.totalMedInG, 0) + ' جم',
+                'إجمالي منصرف الأدوية: ' + syFmt(agg.totalMedOutG, 0) + ' جم',
+                'إجمالي الرصيد المتبقي: ' + syFmt(agg.totalMedBalG, 0) + ' جم',
+                'عدد أصناف قاعدة البيانات: ' + (Array.isArray(state.vetDrugsDb) ? state.vetDrugsDb.length : 0)
+              ];
+            }
+          } else if (key === 'health') {
+            title = 'التقرير الصحي (تلقائي من اليومية)';
+            const cases = Array.isArray(state.healthCases) ? state.healthCases.length : 0;
+            const vax = Array.isArray(state.vaccinations) ? state.vaccinations : [];
+            const vDone = vax.filter(function (v) { return !!v.done; }).length;
+            lines = [
+              'إجمالي النافق التراكمي: ' + (agg ? syFmt(agg.totalMort, 0) + ' (' + syFmt(agg.mortPct, 2) + '%)' : 'غير متاح'),
+              'عدد الحالات المرضية المسجلة: ' + cases,
+              'التحصينات المنفذة: ' + vDone + ' / ' + vax.length,
+              'الأيام اليومية النشطة: ' + activeDays.length
+            ];
+          } else if (key === 'env') {
+            title = 'تقرير البيئة (تلقائي من اليومية)';
+            syncDailyEnvToLogs();
+            const logs = Array.isArray(state.envLogs) ? state.envLogs : [];
+            const last = logs.length ? logs[logs.length - 1] : null;
+            lines = [
+              'إجمالي القراءات المسجلة: ' + logs.length,
+              'آخر قراءة — حرارة: ' + (last && last.temp !== '' ? last.temp + '°م' : 'غير مسجلة'),
+              'آخر قراءة — رطوبة: ' + (last && last.humidity !== '' ? last.humidity + '%' : 'غير مسجلة'),
+              'آخر قراءة — سرعة هواء: ' + (last && last.airSpeed !== '' ? last.airSpeed + ' م/ث' : 'غير مسجلة')
+            ];
+          } else {
+            title = 'ملخص الدورة (تلقائي من اليومية)';
+            if (agg) {
+              lines = [
+                'التسكين: ' + syFmt(agg.totalPlaced, 0) + ' طائر',
+                'العدد الحي الحالي: ' + syFmt(agg.closingBirds, 0) + ' طائر',
+                'النافق التراكمي: ' + syFmt(agg.totalMort, 0) + ' (' + syFmt(agg.mortPct, 2) + '%)',
+                'نسبة الحيوية: ' + syFmt(agg.livabilityPct, 2) + '%',
+                'إجمالي العلف: ' + syFmt(agg.totalFeedConsKg, 1) + ' كجم',
+                'إجمالي المياه: ' + syFmt(agg.totalWaterL, 0) + ' لتر'
+              ];
+            }
+          }
+          return { title: title, date: today, lines: lines };
+        }
+
+        function generateSummaryCanvas(info) {
+          const canvas = document.createElement('canvas');
+          const W = 820;
+          const H = 170 + info.lines.length * 44;
+          canvas.width = W; canvas.height = H;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#0f5c3d'; ctx.fillRect(0, 0, W, 84);
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 26px Tahoma, Arial, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(info.title, W - 28, 42);
+          ctx.fillStyle = '#dcfce7'; ctx.font = '16px Tahoma, Arial, sans-serif';
+          ctx.fillText('تاريخ التقرير: ' + info.date + ' — يومية تسمين', W - 28, 68);
+
+          info.lines.forEach(function (ln, idx) {
+            const y = 112 + idx * 44;
+            ctx.fillStyle = idx % 2 === 0 ? '#f8fafc' : '#ffffff';
+            ctx.fillRect(24, y - 24, W - 48, 36);
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.strokeRect(24, y - 24, W - 48, 36);
+            ctx.fillStyle = '#0f172a'; ctx.font = 'bold 18px Tahoma, Arial, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText(ln, W - 40, y);
+          });
+
+          ctx.fillStyle = '#64748b'; ctx.font = '13px Tahoma, Arial, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('تم إنشاء هذا التقرير تلقائياً من البيانات المسجلة في صفحة اليومية', W / 2, H - 18);
+          return canvas;
+        }
+
+        function downloadPagePng(key) {
+          const info = buildPageSummary(key);
+          const canvas = generateSummaryCanvas(info);
+          const a = document.createElement('a');
+          a.download = 'yomia-' + key + '-' + info.date + '.png';
+          a.href = canvas.toDataURL('image/png');
+          a.click();
+          showToast('تم تحميل صورة ' + info.title, 'success');
+        }
+
+        async function sharePage(key) {
+          const info = buildPageSummary(key);
+          const text = '*' + info.title + '*\nتاريخ: ' + info.date + '\n\n' + info.lines.map(function (l) { return '• ' + l; }).join('\n');
+          try {
+            if (navigator.share) {
+              const canvas = generateSummaryCanvas(info);
+              const blob = await new Promise(function (resolve) { canvas.toBlob(resolve, 'image/png'); });
+              if (blob && typeof File === 'function') {
+                const file = new File([blob], 'yomia-' + key + '.png', { type: 'image/png' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                  await navigator.share({ title: info.title, text: text, files: [file] });
+                  return;
+                }
+              }
+              await navigator.share({ title: info.title, text: text });
+              return;
+            }
+          } catch (e) {
+            if (e && e.name === 'AbortError') return;
+          }
+          window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+        }
+
+        function syncAllFromDaily() {
+          syncDailyEnvToLogs();
+          renderSyncAutoBoxes();
+        }
+
+        document.querySelectorAll('button[data-sync-dl]').forEach(function (btn) {
+          btn.addEventListener('click', function () { downloadPagePng(btn.getAttribute('data-sync-dl')); });
+        });
+        document.querySelectorAll('button[data-sync-share]').forEach(function (btn) {
+          btn.addEventListener('click', function () { sharePage(btn.getAttribute('data-sync-share')); });
+        });
+
+        window.syncAllFromDaily = syncAllFromDaily;
+        syncAllFromDaily();
+      })();
+
+
+      /* === v27 Per-House Culling & Sales Deductions === */
+      (function () {
+        function ensureHouseCullSold(d) {
+          if (!d.cullH || typeof d.cullH !== 'object') d.cullH = { h1: '', h2: '', h3: '', h4: '' };
+          if (!d.soldH || typeof d.soldH !== 'object') d.soldH = { h1: '', h2: '', h3: '', h4: '' };
+        }
+
+        function syncPerHouseFields() {
+          const d = getDayObj(state.currentDay);
+          ensureHouseCullSold(d);
+          ['h1', 'h2', 'h3', 'h4'].forEach(function (k) {
+            const ce = document.getElementById('cull-' + k);
+            const se = document.getElementById('sold-' + k);
+            if (ce) ce.value = d.cullH[k] !== undefined ? d.cullH[k] : '';
+            if (se) se.value = d.soldH[k] !== undefined ? d.soldH[k] : '';
+          });
+          const calc = (typeof computeUpToDay === 'function') ? computeUpToDay(state.currentDay) : null;
+          if (calc) {
+            const mc = document.getElementById('m-cull');
+            const ms = document.getElementById('m-sold');
+            if (mc) mc.value = (calc.dayCull !== undefined && calc.dayCull > 0) ? calc.dayCull : (d.cull || '');
+            if (ms) ms.value = (calc.daySold !== undefined && calc.daySold > 0) ? calc.daySold : (d.sold || '');
+            if (calc.closeH) {
+              ['h1', 'h2', 'h3', 'h4'].forEach(function (k) {
+                const el = document.getElementById('calc-close-' + k);
+                if (el) el.textContent = fmtInt(calc.closeH[k]);
+              });
+            }
+          }
+        }
+
+        ['h1', 'h2', 'h3', 'h4'].forEach(function (k) {
+          const ce = document.getElementById('cull-' + k);
+          if (ce) ce.addEventListener('input', function () {
+            const d = getDayObj(state.currentDay);
+            ensureHouseCullSold(d);
+            d.cullH[k] = ce.value;
+            const totalC = num(d.cullH.h1) + num(d.cullH.h2) + num(d.cullH.h3) + num(d.cullH.h4);
+            d.cull = totalC > 0 ? String(totalC) : '';
+            const mc = document.getElementById('m-cull');
+            if (mc) mc.value = d.cull;
+            saveState();
+            if (typeof updateDailyCalculatedUI === 'function') updateDailyCalculatedUI();
+            syncPerHouseFields();
+          });
+
+          const se = document.getElementById('sold-' + k);
+          if (se) se.addEventListener('input', function () {
+            const d = getDayObj(state.currentDay);
+            ensureHouseCullSold(d);
+            d.soldH[k] = se.value;
+            const totalS = num(d.soldH.h1) + num(d.soldH.h2) + num(d.soldH.h3) + num(d.soldH.h4);
+            d.sold = totalS > 0 ? String(totalS) : '';
+            const ms = document.getElementById('m-sold');
+            if (ms) ms.value = d.sold;
+            saveState();
+            if (typeof updateDailyCalculatedUI === 'function') updateDailyCalculatedUI();
+            syncPerHouseFields();
+          });
+        });
+
+        // Also update house closing balances when mortality changes
+        ['m-h1', 'm-h2', 'm-h3', 'm-h4', 'm-iso'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('input', function () { setTimeout(syncPerHouseFields, 0); });
+        });
+        ['btn-prev-day', 'btn-next-day'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('click', function () { setTimeout(syncPerHouseFields, 20); });
+        });
+
+        window.syncPerHouseCullSold = syncPerHouseFields;
+        syncPerHouseFields();
+      })();
+
+
+      /* === v29 Health Case Camera/Gallery + Auto-Analysis + Download/Share === */
+      (function () {
+        function hEsc(s) {
+          return String(s === undefined || s === null ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        // Bridge camera input into the existing #hr-photo-input change handler
+        const camInp = document.getElementById('hr-photo-camera');
+        const galInp = document.getElementById('hr-photo-input');
+        if (camInp && galInp) {
+          camInp.addEventListener('change', function () {
+            if (!camInp.files || !camInp.files.length) return;
+            try {
+              const dt = new DataTransfer();
+              Array.from(camInp.files).forEach(function (f) { dt.items.add(f); });
+              galInp.files = dt.files;
+              galInp.dispatchEvent(new Event('change', { bubbles: true }));
+            } catch (e) {
+              // Fallback: show toast if browser blocks DataTransfer assignment
+              showToast('تم التقاط الصورة — استخدم تحميل صور إذا لم تظهر في المعاينة', 'warning');
+            }
+          });
+        }
+
+        function localAnalyzeSymptoms(text, age) {
+          const t = String(text || '').toLowerCase();
+          if (/عطس|حشرج|تنفس|خنفر|مخاط|إفرازات|افرازات|تورم وجه|التهاب عيون|أكياس هوائية/.test(t)) {
+            return {
+              disease: 'اشتباه إصابة تنفسية (تفريقي: ميكوبلازما / IB / نيوكاسل / إجهاد تهوية)',
+              prelim: 'اشتباه تنفسي — يحتاج فحصاً تشريحياً وتأكيداً بيطرياً',
+              meds: 'مقترح مبدئي للطبيب: موسع شعب / داعم مناعة، ولا يُصرف مضاد حيوي إلا بعد تأكيد عدوى بكتيرية',
+              active: 'مراجعة الطبيب البيطري (فحص MG/IB/E.coli قبل اختيار المادة الفعالة)',
+              note: 'تُحظر فلوروكينولونات مثل إنروفلوكساسين وكلورامفينيكول؛ راجع التهوية وسرعة الهواء أولاً.'
+            };
+          }
+          if (/دم|كوكسيديا|مخاطي|بني|أعور/.test(t)) {
+            return {
+              disease: 'اشتباه كوكسيديا (تفريقي: التهاب أمعاء نخرى / سالمونيلا)',
+              prelim: 'اشتباه كوكسيديا معوية/أعورية (غير مؤكد معملياً)',
+              meds: 'مقترح مبدئي للطبيب: مضاد كوكسيديا مناسب للعمر وفترة السحب + فيتامين K/A داعم',
+              active: 'يُحدد بعد فحص الفضلات/الأعورين (تولترازوريل أو أمبروليوم وفق النشرة)',
+              note: 'لا تخترع جرعات — التزم بنشرة الشركة وفترة السحب وجفاف الفرشة.'
+            };
+          }
+          if (/اسهال|إسهال|كلوستريديا|أصفر|أخضر|رغوي|علف غير مهضوم/.test(t)) {
+            return {
+              disease: 'اشتباه اضطراب معوي / التهاب أمعاء نخرى',
+              prelim: 'اشتباه معوي (كلوستريديا / سوء هضم / سموم فطرية)',
+              meds: 'مقترح مبدئي للطبيب: داعم معوي/بروبيوتيك + فحص مدى الحاجة لمضاد بكتيري متخصص',
+              active: 'يُحدد بعد التشريح البيطري (تجنب المضادات العشوائية)',
+              note: 'افحص جودة المياه والفرشة والعلف، وصوّر الفضلات والأمعاء.'
+            };
+          }
+          if (/كبد|كل[يى]|يوريك|نقرس|تضخم|صفار|استسقاء|بطن منتفخ/.test(t)) {
+            return {
+              disease: 'اشتباه إجهاد كبدي/كلوي أو سموم فطرية',
+              prelim: 'اشتباه خلل كبد/كلى/نقرس حشوي/سموم فطرية',
+              meds: 'مقترح مبدئي للطبيب: غسيل كلوي ومنشط كبد ومضاد سموم فطرية مرخص',
+              active: 'أوقف أي مضادات حيوية غير ضرورية فوراً لحماية الكلى',
+              note: 'تحقق من ملوحة المياه وجودة تخزين العلف ونسبة التهوية.'
+            };
+          }
+          if (/التواء|شلل|عصبي|رعش|عرج|نفوق مفاجئ|ورم مفاصل/.test(t)) {
+            return {
+              disease: 'اشتباه عصبي/حركي (تفريقي: نيوكاسل / التهاب مفاصل / نقص عناصر)',
+              prelim: 'اشتباه عصبي أو حركي — يتطلب تشريحاً فورياً وعزلاً',
+              meds: 'مقترح مبدئي للطبيب: فيتامينات داعمة للأعصاب/العظام وعزل الحالات المصابة',
+              active: 'لا يُوصى بمضاد حيوي قبل التشخيص البيطري المؤكد',
+              note: 'عند الاشتباه بمرض وبائي (نيوكاسل/إنفلونزا) اعزل العنبر وأبلغ الطبيب البيطري فوراً.'
+            };
+          }
+          return {
+            disease: 'حالة غير محددة — يتطلب فحصاً وتشريحاً إكلينيكياً',
+            prelim: 'أعراض عامة (عمر يوم ' + (age || '-') + ') — يُرجى استكمال الفحص التشريحي',
+            meds: 'لا يُقترح مضاد حيوي بدون تشخيص واضح — اكتفِ بالدعم الحيوي والفيتامينات لحين فحص الطبيب',
+            active: 'مراجعة الطبيب البيطري المشرف',
+            note: 'لتحليل الصور الحية بدقة أعلى، اربط رابط الخادم الوسيط الآمن (HTTPS) من تبويب الشات.'
+          };
+        }
+
+        const analyzeBtn = document.getElementById('btn-hr-analyze');
+        if (analyzeBtn) analyzeBtn.addEventListener('click', async function () {
+          const signs = ((document.getElementById('hr-signs') || {}).value || '').trim();
+          const necropsy = ((document.getElementById('hr-necropsy') || {}).value || '').trim();
+          const age = ((document.getElementById('hr-age') || {}).value || '').trim();
+          const resBox = document.getElementById('hr-ai-result-box');
+          if (!signs && !necropsy) {
+            showToast('اكتب الأعراض الإكلينيكية أو نتائج التشريح أولاً', 'warning');
+            return;
+          }
+
+          let suggestion = null;
+          const proxyUrl = (state.setup && state.setup.aiProxyUrl) ? state.setup.aiProxyUrl.trim() : '';
+          if (proxyUrl && /^https:\/\//i.test(proxyUrl)) {
+            try {
+              const r = await fetch(proxyUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  systemInstruction: 'أنت طبيب دواجن متخصص. بناءً على الأعراض ونتائج التشريح التالية اقترح: المرض المحتمل، التشخيص التفريقي، والأدوية/الإجراءات المرجعية بدون اختراع جرعات ومع ذكر التحذيرات وفترة السحب.',
+                  messages: [{ role: 'user', text: 'العمر: ' + (age || 'غير محدد') + ' يوم\nالأعراض: ' + signs + '\nالتشريح: ' + necropsy }]
+                })
+              });
+              if (r.ok) {
+                const data = await r.json();
+                const reply = data.reply || data.text || data.answer || '';
+                if (reply && resBox) {
+                  resBox.style.display = 'block';
+                  resBox.innerHTML = '<b>تحليل ذكاء اصطناعي (مبدئي — ليس تشخيصاً قطعياً):</b><br>' + hEsc(reply).replace(/\n/g, '<br>');
+                  const preInp = document.getElementById('hr-prelim');
+                  if (preInp && !preInp.value.trim()) preInp.value = reply.slice(0, 120);
+                  showToast('تم التحليل عبر الخادم الوسيط الآمن', 'success');
+                  return;
+                }
+              }
+            } catch (e) {}
+          }
+
+          suggestion = localAnalyzeSymptoms(signs + ' ' + necropsy, age);
+          const dInp = document.getElementById('hr-disease');
+          const pInp = document.getElementById('hr-prelim');
+          const mInp = document.getElementById('hr-meds');
+          const aInp = document.getElementById('hr-active');
+          if (dInp && !dInp.value.trim()) dInp.value = suggestion.disease;
+          if (pInp && !pInp.value.trim()) pInp.value = suggestion.prelim;
+          if (mInp && !mInp.value.trim()) mInp.value = suggestion.meds;
+          if (aInp && !aInp.value.trim()) aInp.value = suggestion.active;
+
+          if (resBox) {
+            resBox.style.display = 'block';
+            resBox.innerHTML =
+              '<b>نتيجة التحليل المبدئي (تلقائي — ليس تشخيصاً قطعياً):</b><br>' +
+              '• <b>المرض المحتمل:</b> ' + hEsc(suggestion.disease) + '<br>' +
+              '• <b>التوصية الدوائية المرجعية:</b> ' + hEsc(suggestion.meds) + '<br>' +
+              '• <b>تحذير مهم:</b> ' + hEsc(suggestion.note);
+          }
+          showToast('تمت تعبئة التشخيص المبدئي والأدوية المقترحة', 'success');
+        });
+
+        function collectCaseInfo() {
+          const gv = function (id) { return ((document.getElementById(id) || {}).value || '').trim(); };
+          return {
+            title: 'تقرير حالة مرضية — يومية تسمين',
+            date: gv('hr-date') || new Date().toISOString().slice(0, 10),
+            lines: [
+              'المرض / الحالة: ' + (gv('hr-disease') || 'غير محدد'),
+              'التاريخ: ' + (gv('hr-date') || '-') + ' | العمر: ' + (gv('hr-age') || '-') + ' يوم | العنبر: ' + (gv('hr-house') || 'الكل'),
+              'الأعراض: ' + (gv('hr-signs') || '-'),
+              'التشريح: ' + (gv('hr-necropsy') || '-'),
+              'التشخيص المبدئي: ' + (gv('hr-prelim') || '-'),
+              'الأدوية المقترحة/المستخدمة: ' + (gv('hr-meds') || '-'),
+              'المادة الفعالة: ' + (gv('hr-active') || '-'),
+              'الجرعة/المدة: ' + (gv('hr-dose') || '-') + ' | الاستجابة: ' + (gv('hr-response') || '-'),
+              'النفوق قبل/بعد العلاج: ' + (gv('hr-mort-before') || '0') + ' / ' + (gv('hr-mort-after') || '0')
+            ]
+          };
+        }
+
+        function caseCanvas(info) {
+          const c = document.createElement('canvas');
+          const W = 820, H = 180 + info.lines.length * 42;
+          c.width = W; c.height = H;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#0f5c3d'; ctx.fillRect(0, 0, W, 82);
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 24px Tahoma, Arial, sans-serif'; ctx.textAlign = 'right';
+          ctx.fillText(info.title, W - 28, 42);
+          ctx.fillStyle = '#dcfce7'; ctx.font = '15px Tahoma, Arial, sans-serif';
+          ctx.fillText('التاريخ: ' + info.date, W - 28, 66);
+
+          info.lines.forEach(function (ln, idx) {
+            const y = 112 + idx * 42;
+            ctx.fillStyle = idx % 2 === 0 ? '#f8fafc' : '#ffffff';
+            ctx.fillRect(24, y - 24, W - 48, 34);
+            ctx.strokeStyle = '#cbd5e1'; ctx.strokeRect(24, y - 24, W - 48, 34);
+            ctx.fillStyle = '#0f172a'; ctx.font = 'bold 16px Tahoma, Arial, sans-serif'; ctx.textAlign = 'right';
+            ctx.fillText(ln.slice(0, 75), W - 36, y);
+          });
+
+          ctx.fillStyle = '#991b1b'; ctx.font = '13px Tahoma, Arial, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('تنبيه: التحليل مبدئي ولا يغني عن فحص وتشخيص الطبيب البيطري المعتمد', W / 2, H - 18);
+          return c;
+        }
+
+        const dlBtn = document.getElementById('btn-hr-dl-case');
+        if (dlBtn) dlBtn.addEventListener('click', function () {
+          const info = collectCaseInfo();
+          const c = caseCanvas(info);
+          const a = document.createElement('a');
+          a.download = 'health-case-' + info.date + '.png';
+          a.href = c.toDataURL('image/png');
+          a.click();
+          showToast('تم تحميل صورة الحالة المرضية', 'success');
+        });
+
+        const shBtn = document.getElementById('btn-hr-share-case');
+        if (shBtn) shBtn.addEventListener('click', async function () {
+          const info = collectCaseInfo();
+          const text = '*' + info.title + '*\n' + info.lines.map(function (l) { return '• ' + l; }).join('\n') + '\n\n⚠️ التحليل مبدئي ولا يغني عن فحص الطبيب البيطري.';
+          try {
+            if (navigator.share) {
+              const c = caseCanvas(info);
+              const blob = await new Promise(function (resolve) { c.toBlob(resolve, 'image/png'); });
+              if (blob && typeof File === 'function') {
+                const file = new File([blob], 'health-case.png', { type: 'image/png' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                  await navigator.share({ title: info.title, text: text, files: [file] });
+                  return;
+                }
+              }
+              await navigator.share({ title: info.title, text: text });
+              return;
+            }
+          } catch (e) {
+            if (e && e.name === 'AbortError') return;
+          }
+          window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+        });
       })();
 
 </script>
