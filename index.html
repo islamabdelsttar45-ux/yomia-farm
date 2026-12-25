@@ -3063,7 +3063,7 @@
         </button>
 
         <div class="field" style="margin-bottom:10px;background:#f4faf7;border:1px solid #cce7d8;border-radius:10px;padding:10px;">
-          <label for="dose-ref-select" style="color:#0f6b47;font-weight:700;">مرجع سريع: الجرعة وفترة السحب (من ملفاتك على Drive)</label>
+          <label for="dose-ref-select" style="color:#0f6b47;font-weight:700;">مرجع سريع: الجرعة وفترة السحب</label>
           <select id="dose-ref-select" style="margin-top:4px;">
             <option value="">-- اختر مضاداً حيوياً للتعبئة التلقائية --</option>
             <option value="20|3–7 أيام (غير مخصص للبياض)|normal">أموكسيسيلين (20 مجم/كجم | سحب: 3–7 أيام)</option>
@@ -3075,7 +3075,11 @@
             <option value="20|3–7 أيام (غير مخصص للبياض)|normal">لينكومايسين (20 مجم/كجم | سحب: 3–7 أيام)</option>
             <option value="50|5–7 أيام شرب / 15 يوماً حقن|normal">سبكتينوميسين (50–100 مجم/كجم | سحب: 5–7 شرب)</option>
             <option value="25|5–7 أيام شرب (غير مخصص للبياض)|warn">أبرامايسين (25–50 شرب | تحذير كلى عند الحقن)</option>
-            <option value="11|4 أيام شرب / 30 يوماً حقن|normal">نيومايسين (11–22 مجم/كجم | سحب: 4 شرب، 30 حقن)</option>
+            <option value="0|رومي: 0 يوم — راجع نشرة الدجاج|normal">نيومايسين (راجع نشرة الدجاج — سحب الرومي: 0 يوم)</option>
+            <option value="0|لحم: 4 أيام شرب / 30 يوماً حقن | بيض: 0 شرب / 9 حقن|normal">ستربتومايسين (سحب: 4 شرب / 30 حقن)</option>
+            <option value="0|للكتكوت عمر يوم فقط — اللحم: 5 أسابيع|warn">جنتاميسين (عمر يوم فقط | سحب اللحم: 5 أسابيع)</option>
+            <option value="0|لا يُستخدم في الدواجن|danger">بنسلين G (لا يُستخدم في الدواجن)</option>
+            <option value="0|لا يُستخدم في الدواجن|danger">كلوكساسيلين (لا يُستخدم في الدواجن)</option>
             <option value="2.5|راجع نشرة العبوة|normal">كولستين (2.5 مجم/كجم أو 75–100 ألف وحدة)</option>
             <option value="20|راجع نشرة العبوة|normal">تلميكوزين (20–50 مجم/كجم)</option>
             <option value="50|راجع نشرة العبوة|normal">سبايرامايسين (50–70 مجم/كجم | لا يُخلط مع لينكوسبكتين)</option>
@@ -6368,6 +6372,10 @@
         box.scrollTop = box.scrollHeight;
       }
 
+      function getSavedGeminiKey() {
+        try { return (typeof localStorage !== 'undefined' && localStorage.getItem('yomia_gemini_api_key_v1')) || ''; } catch (e) { return ''; }
+      }
+
       function updateApiKeyStatus() {
         const key = getSavedGeminiKey();
         const el = document.getElementById('api-key-status');
@@ -6777,7 +6785,8 @@
       }
 
       function renderDashboardTab() {
-        const agg = computeCycleAggregates();
+        const agg = (typeof computeCycleAggregates === 'function') ? computeCycleAggregates() : (window.computeCycleAggregates ? window.computeCycleAggregates() : null);
+        if (!agg) return;
         const ageDay = agg.maxDay || 1;
         const latestDayObj = getDayObj(ageDay);
         const latestDayMort = num(latestDayObj.mort && latestDayObj.mort.h1) +
@@ -7888,7 +7897,7 @@
           interactions: 'تُراجع نشرة الشركة قبل الخلط مع مضادات موقفة لنمو البكتيريا (مثل التتراسيكلينات أو الماكروليدات) لاحتمال تعارض التأثير.',
           contraindications: 'فرط الحساسية للبنسلينات؛ الدجاج البياض المنتج للبيض.',
           warnings: 'يُحفظ المحلول طازجاً؛ يتحلل سريعاً في المياه عالية الحموضة أو القلوية.',
-          sourceRef: 'مرجع التطبيق (Antibiotics فقرة سحب.pdf)'
+          sourceRef: 'مرجع التطبيق'
         },
         {
           id: 'def_tylosin',
@@ -7903,7 +7912,7 @@
           interactions: 'يُفصل عن الكوليستين أو أي مستحضرات غير موثق توافقها كيميائياً؛ راجع نشرة الشركة.',
           contraindications: 'فرط الحساسية للماكروليدات.',
           warnings: 'يتطلب ذوباناً جيداً قبل الإضافة لخط المياه.',
-          sourceRef: 'مرجع التطبيق (Antibiotics فقرة سحب.pdf)'
+          sourceRef: 'مرجع التطبيق'
         },
         {
           id: 'def_oxytet',
@@ -7918,7 +7927,7 @@
           interactions: 'يرتبط بأيونات الكالسيوم والماغنيسيوم والحديد (ترسّب وتراجع امتصاص). لا يُخلط مع محاليل الأملاح المعدنية أو الفيتامينات الغنية بالمعادن.',
           contraindications: 'تجنب الاستخدام غير المبرر مع ضعف الكلى/الكبد أو مع عسر المياه الشديد.',
           warnings: 'تُراجع ملوحة/عسر الماء (TDS) قبل السقوة.',
-          sourceRef: 'مرجع التطبيق (Antibiotics فقرة سحب.pdf)'
+          sourceRef: 'مرجع التطبيق'
         },
         {
           id: 'def_doxy',
@@ -7933,7 +7942,7 @@
           interactions: 'قد يتأثر بأيونات الكالسيوم والماغنيسيوم والمعادن ثنائية التكافؤ؛ لا يُخلط مع مركبات الأملاح أو البنسلينات دون توثيق.',
           contraindications: 'راجع نشرة الشركة المصنعة.',
           warnings: 'لا تخلطه بمطهرات أو أحماض قوية في نفس السقوة.',
-          sourceRef: 'مرجع التطبيق (Antibiotics فقرة سحب.pdf)'
+          sourceRef: 'مرجع التطبيق'
         },
         {
           id: 'def_linco',
@@ -7963,7 +7972,7 @@
           interactions: 'مع اللينكومايسين يُشكّل تركيبة معروفة (لينكوسبكتين) عند التصنيع المعتمد؛ لكن لا يُخلط لينكوسبكتين مع سبايرامايسين.',
           contraindications: 'راجع نشرة العبوة.',
           warnings: 'راجع فترة السحب بدقة قبل البيع.',
-          sourceRef: 'مرجع التطبيق (Antibiotics فقرة سحب.pdf)'
+          sourceRef: 'مرجع التطبيق'
         },
         {
           id: 'def_spiramycin',
@@ -7993,7 +8002,7 @@
           interactions: 'يُراجع التوافق مع النيومايسين/الأمينوجليكوزيدات لتجنب إجهاد الكلى؛ تجنّب الخلط غير الموثّق.',
           contraindications: 'الجرعات الزائدة أو الاستخدام المطول.',
           warnings: 'حساس للتخزين السيئ؛ يُحضر طازجاً.',
-          sourceRef: 'مرجع التطبيق (Antibiotics فقرة سحب.pdf)'
+          sourceRef: 'مرجع التطبيق'
         },
         {
           id: 'def_neomycin',
@@ -8008,7 +8017,7 @@
           interactions: 'قد يزداد خطر التأثير الكلوي مع أمينوجليكوزيدات أخرى أو بولي ميكسينات دون إشراف بيطري.',
           contraindications: 'مشاكل الكلى الحادة.',
           warnings: 'الالتزام الصارم بفترة السحب خصوصاً في الحقن.',
-          sourceRef: 'مرجع التطبيق (Antibiotics فقرة سحب.pdf)'
+          sourceRef: 'مرجع التطبيق'
         },
         {
           id: 'def_enro',
@@ -8255,12 +8264,11 @@
         }
       }
 
-      // Hook renderVdbList into renderMedsTab
-      const _origRenderMedsTab = renderMedsTab;
-      renderMedsTab = function () {
-        _origRenderMedsTab();
-        renderVdbList();
-      };
+      // Hook renderVdbList into renderMedsTab safely
+      if (typeof renderMedsTab === 'function') {
+        const _origRenderMedsTab = renderMedsTab;
+        renderMedsTab = function () { _origRenderMedsTab(); renderVdbList(); };
+      } else { window.renderVdbList = renderVdbList; }
 
       const vdbSearch = document.getElementById('vdb-search');
       if (vdbSearch) vdbSearch.addEventListener('input', renderVdbList);
@@ -8769,7 +8777,7 @@
         if (!document.getElementById('er-date').value) document.getElementById('er-date').value = getTodayISO();
         if (!document.getElementById('er-time').value) document.getElementById('er-time').value = getNowTimeHHMM();
 
-        const agg = computeCycleAggregates();
+        const agg = (typeof computeCycleAggregates === 'function') ? computeCycleAggregates() : (window.computeCycleAggregates ? window.computeCycleAggregates() : null);
         const ageDay = agg.maxDay || 1;
         const targets = getCobbEnvTargets(ageDay);
         const ageBadge = document.getElementById('env-age-badge');
@@ -8983,7 +8991,7 @@
         const threshold = Math.max(0, num(state.setup.feedLowThresholdKg));
         if (thInp && document.activeElement !== thInp) thInp.value = threshold;
 
-        const agg = computeCycleAggregates();
+        const agg = (typeof computeCycleAggregates === 'function') ? computeCycleAggregates() : (window.computeCycleAggregates ? window.computeCycleAggregates() : null);
         const ageDay = agg.maxDay || 1;
         const ageBadge = document.getElementById('fm-age-badge');
         if (ageBadge) ageBadge.textContent = 'العمر: يوم ' + ageDay;
@@ -9194,12 +9202,11 @@
         renderFeedMgmt();
       });
 
-      // Hook into renderAccumTab
-      const _origRenderAccumTab = renderAccumTab;
-      renderAccumTab = function () {
-        _origRenderAccumTab();
-        renderFeedMgmt();
-      };
+      // Hook into renderAccumTab safely
+      if (typeof renderAccumTab === 'function') {
+        const _origRenderAccumTab = renderAccumTab;
+        renderAccumTab = function () { _origRenderAccumTab(); renderFeedMgmt(); };
+      } else { window.renderFeedMgmt = renderFeedMgmt; }
 
       // -------------------- Init --------------------
       bindSetupInputs();
@@ -9211,8 +9218,8 @@
       renderDaily();
       renderWeekly();
       renderVetTab();
-      renderDashboardTab();
-    })();
+      setTimeout(function () { if (typeof renderDashboardTab === 'function') renderDashboardTab(); }, 0);
+    
   
       (function () {
         const sel = document.getElementById('dose-ref-select');
@@ -9248,9 +9255,7 @@
             mgInput.dispatchEvent(new Event('input', { bubbles: true }));
           }
         });
-      })();
-    
-      // ==================== Cycle Aggregation Helpers (v8) ====================
+        // ==================== Cycle Aggregation Helpers (v8) ====================
       function getRecordedDayNumbers() {
         const nums = Object.keys(state.days || {})
           .map(function (k) { return parseInt(k, 10); })
@@ -9434,7 +9439,7 @@
 
       // -------------------- Page: التراكمات --------------------
       function renderAccumTab() {
-        const agg = computeCycleAggregates();
+        const agg = (typeof computeCycleAggregates === 'function') ? computeCycleAggregates() : (window.computeCycleAggregates ? window.computeCycleAggregates() : null);
         const badge = document.getElementById('accum-day-badge');
         if (badge) badge.textContent = 'حتى اليوم ' + agg.maxDay;
 
@@ -9490,7 +9495,7 @@
 
       // -------------------- Page: الأدوية --------------------
       function renderMedsTab() {
-        const agg = computeCycleAggregates();
+        const agg = (typeof computeCycleAggregates === 'function') ? computeCycleAggregates() : (window.computeCycleAggregates ? window.computeCycleAggregates() : null);
         const names = Object.keys(agg.medStats);
         const badge = document.getElementById('meds-count-badge');
         if (badge) badge.textContent = names.length + ' صنف';
@@ -9852,8 +9857,12 @@
         return canvas;
       }
 
+      window.computeCycleAggregates = computeCycleAggregates;
+      window.renderAccumTab = renderAccumTab;
+      window.renderMedsTab = renderMedsTab;
+      setTimeout(function () { try { renderAccumTab(); renderMedsTab(); if (window.syncAllFromDaily) window.syncAllFromDaily(); } catch (e) {} }, 0);
       function renderSummaryTab() {
-        const agg = computeCycleAggregates();
+        const agg = (typeof computeCycleAggregates === 'function') ? computeCycleAggregates() : (window.computeCycleAggregates ? window.computeCycleAggregates() : null);
         const badge = document.getElementById('sum-day-badge');
         if (badge) badge.textContent = 'حتى اليوم ' + agg.maxDay;
 
@@ -9986,7 +9995,7 @@
         });
         const dlBtn = document.getElementById('btn-eoc-dl');
         if (dlBtn) dlBtn.addEventListener('click', function () {
-          const agg = computeCycleAggregates();
+          const agg = (typeof computeCycleAggregates === 'function') ? computeCycleAggregates() : (window.computeCycleAggregates ? window.computeCycleAggregates() : null);
           const canvas = generateEocCanvas(agg);
           const link = document.createElement('a');
           link.download = 'yomia-end-of-cycle-report.png';
@@ -9996,7 +10005,7 @@
         });
         const shBtn = document.getElementById('btn-eoc-share');
         if (shBtn) shBtn.addEventListener('click', async function () {
-          const agg = computeCycleAggregates();
+          const agg = (typeof computeCycleAggregates === 'function') ? computeCycleAggregates() : (window.computeCycleAggregates ? window.computeCycleAggregates() : null);
           const text = buildEocTextSummary(agg);
           try {
             if (navigator.share) {
@@ -12846,59 +12855,252 @@
 
         function localAnalyzeSymptoms(text, age) {
           const t = String(text || '').toLowerCase();
-          if (/عطس|حشرج|تنفس|خنفر|مخاط|إفرازات|افرازات|تورم وجه|التهاب عيون|أكياس هوائية/.test(t)) {
+          const ageNum = parseFloat(age);
+          const hasAge = !isNaN(ageNum) && ageNum > 0;
+
+          const rules = [
+            {
+              disease: 'ILT (التهاب الحنجرة والقصبة الهوائية)',
+              prelim: 'فيروسي تنفسي — يحتاج عزلاً وتأكيداً معملياً',
+              meds: 'داعم تنفسي وفيتامينات؛ مضاد بكتيري للعدوى الثانوية فقط',
+              active: 'بقرار الطبيب البيطري',
+              warn: 'هبوط شرب الماء وكحة مدممة: اعزل العنبر فوراً.',
+              keys: [['مدمم',4],['بصق دم',5],['كحة مدممة',5],['مخاط مدمم',5],['دم بالقصبة',5],['شرب المياه',3],['انخفاض الماء',3],['رغوة',3],['عين لوزية',4],['مسح العين',4],['شهقة',3],['صياح',3],['حنجرة',3],['نزيف قصبة',4],['ilt',5]]
+            },
+            {
+              disease: 'جمبورو (IBD)',
+              prelim: 'فيروسي مثبط للمناعة (غالباً 3–6 أسابيع)',
+              meds: 'إلكتروليتات + فيتامينات + خافض حرارة + غسيل كلوي ومنشط كبد',
+              active: 'تجنّب المضادات الحيوية',
+              warn: 'المضادات الحيوية تُفاقم إجهاد الكلى في الجمبورو.',
+              ageBoost: (hasAge && ageNum >= 18 && ageNum <= 45) ? 2 : 0,
+              keys: [['جمبورو',6],['ibd',6],['جراب',5],['فابريشيس',5],['برسا',5],['bursa',5],['نقر المخرج',5],['فتحة المجمع',4],['مجمع',3],['ارتعاش',3],['رعش',2],['نزيف فخذ',5],['فخذ',3],['يورات',3],['يوريك',3],['تورم كلى',3]]
+            },
+            {
+              disease: 'نيوكاسل (NDV)',
+              prelim: 'فيروسي حاد (تنفسي / معوي / عصبي)',
+              meds: 'رافع مناعة وفيتامينات؛ مضاد بكتيري فقط بعد اختبار حساسية',
+              active: 'لا يوجد علاج مباشر للفيروس',
+              warn: 'اعزل العنبر وأبلغ الطبيب؛ لا تحصّن حياً أثناء التفشي.',
+              keys: [['نيوكاسل',6],['ndv',6],['التواء رقبة',5],['التواء الرقبة',5],['التواء',4],['رقبة ملتوية',5],['شلل',3],['عصبي',3],['إسهال أخضر',5],['اسهال اخضر',5],['أخضر مبيض',5],['معدة غدية',5],['نزيف معدة',4],['أعورين',2],['قرح زر',5],['نفوق عالي',3]]
+            },
+            {
+              disease: 'إنفلونزا الطيور (AI)',
+              prelim: 'اشتباه وبائي عالي الخطورة',
+              meds: 'عزل فوري وتشديد الأمن الحيوي وفحص PCR',
+              active: 'إجراء بيطري عاجل فقط',
+              warn: 'ممنوع نقل الطيور أو صرف علاج عشوائي.',
+              keys: [['إنفلونزا',6],['انفلونزا',6],['hpai',6],['lpai',5],['h9',5],['h5',6],['تورم رأس',5],['ازرقاق',5],['زرقة',4],['نفوق مفاجئ',3],['مفاجئ عالي',4],['نزيف ساق',4]]
+            },
+            {
+              disease: 'التهاب الشعب الهوائية (IB)',
+              prelim: 'فيروسي تنفسي سريع الانتشار',
+              meds: 'موسع شعب / مذيب مخاط + خافض حرارة + إلكتروليتات',
+              active: 'تايلوزين/دوكسي فقط للعدوى الثانوية بقرار الطبيب',
+              warn: 'قارن بالـ MG وH9 عند وجود سدادات متجبنة.',
+              keys: [['شعب هوائية',5],['ib',5],['ibv',5],['سدادات',5],['متجبن',4],['تجبن',4],['قصبة هوائية',3],['عطس',2],['كحة',2],['شخير',2],['حشرج',2],['لهاث',2],['ضيق تنفس',3],['خنفر',2]]
+            },
+            {
+              disease: 'ميكوبلازما / المركب التنفسي (CRD / MG)',
+              prelim: 'بكتيري تنفسي مزمن أو مركب مع E.coli',
+              meds: 'تقييم مضاد ميكوبلازما (تايلوزين / تلميكوزين / دوكسي) حسب النشرة والسحب',
+              active: 'تجنّب إنروفلوكساسين وكلورامفينيكول',
+              warn: 'افحص التهوية والأمونيا فوراً لأنها تُضاعف الشدة.',
+              keys: [['ميكوبلازما',6],['crd',6],['mg',5],['أكياس هوائية',5],['اكياس هوائية',5],['غشاء قلب',4],['كبد مغطى',4],['مخاط',2],['إفرازات أنف',3],['افرازات',2],['تورم عين',3],['تورم وجه',4],['كوريزا',5],['انتفاخ وجه',4],['عكارة',4]]
+            },
+            {
+              disease: 'الرشاشيات (فطريات التنفس)',
+              prelim: 'فطري تنفسي شائع في الأسبوع الأول',
+              meds: 'إزالة الفرشة/العلف المتعفن + تحسين التهوية + مضاد فطريات مرخص',
+              active: 'لا تستجيب للمضادات الحيوية البكتيرية',
+              warn: '',
+              ageBoost: (hasAge && ageNum <= 10) ? 3 : 0,
+              keys: [['رشاشيات',6],['اسبرجلس',6],['فطر',4],['عقد رئة',5],['رئتين',3],['نقط صفراء رئة',5],['عفن',4],['نشارة رطبة',3]]
+            },
+            {
+              disease: 'كوكسيديا معوية / أعورية',
+              prelim: 'طفيلي معوي — يُؤكد بفحص الفضلات والأعورين',
+              meds: 'مضاد كوكسيديا مرخص (تولترازوريل أو أمبروليوم حسب النشرة) + فيتامين K/A',
+              active: 'يُحدد بعد فحص الأمعاء/الأعورين',
+              warn: 'رطوبة الفرشة تسرّع الانتشار وتمهّد للكلوستريديا.',
+              keys: [['كوكسيديا',6],['إسهال دموي',6],['اسهال دموي',6],['براز دموي',6],['دم في البراز',6],['دم بالبراز',6],['دم في الفرشة',5],['زرق دموي',6],['دموي',3],['أعور منتفخ',5],['اعور',3],['مخاط برتقالي',5]]
+            },
+            {
+              disease: 'التهاب معوي نخري (كلوستريديا)',
+              prelim: 'بكتيري لاهوائي (غالباً 2–7 أسابيع)',
+              meds: 'أموكسيسيلين / أمبيسيلين / لينكومايسين (حسب النشرة وفترة السحب) + ضبط الكوكسيديا',
+              active: 'لا تستخدم بنسلين G أو كلوكساسيلين في الدواجن',
+              warn: 'قد ينتكس العلاج إذا بقيت الكوكسيديا أو سوء الفرشة.',
+              ageBoost: (hasAge && ageNum >= 14 && ageNum <= 49) ? 1 : 0,
+              keys: [['كلوستريديا',6],['كولسترديا',6],['نخري',6],['تنكرزي',6],['necrotic',6],['انتفاخ أمعاء',5],['أمعاء منتفخة',5],['أمعاء هشة',5],['غازات',3],['رائحة كريهة',4],['بني',3],['فيبرين أصفر',5],['علف غير مهضوم',3],['نقط كبد',4],['إسهال أصفر',2],['رغوي',2]]
+            },
+            {
+              disease: 'التهاب معوي تقرحي',
+              prelim: 'بكتيري معوي مصحوب بتقرحات وتنكرز كبد',
+              meds: 'مضاد بكتيري مناسب بقرار الطبيب + منشط كبد وفيتامينات',
+              active: 'يُحدد بعد التشريح البيطري',
+              warn: '',
+              keys: [['تقرحي',6],['قرح أمعاء',5],['تقرحات',5],['تحدب',4],['هزال',2],['أنيميا',2]]
+            },
+            {
+              disease: 'التهاب الجلد الغرغريني',
+              prelim: 'عدوى كلوستريديا جلدية (حرارة/رطوبة/ضعف مناعة)',
+              meds: 'عزل المصاب + تطهير الفرشة والتهوية + مضاد حيوي بقرار الطبيب',
+              active: 'راجع الطبيب فوراً لارتفاع النفوق',
+              warn: '',
+              keys: [['غرغرين',6],['جلد رطب',5],['غاز تحت الجلد',5],['احمرار جلد',4],['تعفن جناح',5]]
+            },
+            {
+              disease: 'الرقبة الرخوة (البوتيوليزم)',
+              prelim: 'تسممي بكتيري من علف أو مياه ملوثة',
+              meds: 'إزالة العلف/المياه الملوثة والنافق فوراً + استشارة الطبيب',
+              active: 'لا يوجد مضاد حيوي يعادل السم',
+              warn: '',
+              keys: [['رقبة رخوة',6],['بوتيوليزم',6],['شلل رخو',5],['تدلي الرقبة',5]]
+            },
+            {
+              disease: 'سموم فطرية / إجهاد كبدي كلوي',
+              prelim: 'خلل غير معدي مرتبط بالعلف أو المياه',
+              meds: 'مضاد سموم فطرية مرخص + غسيل كلوي + منشط كبد',
+              active: 'أوقف المضادات الحيوية غير الضرورية',
+              warn: 'افحص تخزين العلف ونسبة الملوحة بالمياه.',
+              keys: [['سموم فطرية',6],['سموم',4],['كبد',3],['كلية',3],['كلى',3],['تضخم كبد',5],['صفار',3],['استسقاء',4],['بطن منتفخ',4],['نقرس',5],['ترسبات يورات',5]]
+            },
+            {
+              disease: 'كساح / عرج / نقص عناصر',
+              prelim: 'نقص Ca/P/Vit D3 أو سموم فطرية أو التهاب مفاصل',
+              meds: 'مراجعة Ca/P/Vit D3 + مضاد سموم فطرية',
+              active: 'افحص جودة العلف والمفاصل أولاً',
+              warn: 'السموم الفطرية تخفض كالسيوم الدم ≥20% وتسبب الكساح.',
+              keys: [['عرج',6],['كساح',6],['ترقق عظام',5],['أرجل مطاطية',5],['رقود',4],['التواء أصابع',5],['تورم مفصل',5],['مفاصل',4],['زحف',3],['ضعف أرجل',4]]
+            },
+            {
+              disease: 'إجهاد بيئي / تهوية / أمونيا',
+              prelim: 'عامل إداري غير معدي',
+              meds: 'ضبط التهوية والحرارة والرطوبة والفرشة + فيتامين C وإلكتروليتات',
+              active: 'لا يُستخدم مضاد حيوي لمشكلة تهوية',
+              warn: '',
+              keys: [['أمونيا',5],['امونيا',5],['تهوية',4],['كتمة',5],['حرارة',4],['إجهاد حراري',6],['اجهاد',3],['تجمع',4],['برد',3],['رطوبة فرشة',4],['بلل',3],['انقطاع ماء',5]]
+            }
+          ];
+
+          let best = null, second = null, third = null;
+          let bestScore = 0, secondScore = 0, thirdScore = 0;
+
+          for (let i = 0; i < rules.length; i++) {
+            const r = rules[i];
+            let score = r.ageBoost || 0;
+            let hit = false;
+            const ks = r.keys;
+            for (let j = 0; j < ks.length; j++) {
+              if (t.indexOf(ks[j][0]) !== -1) {
+                score += ks[j][1];
+                hit = true;
+              }
+            }
+            if (!hit || score <= 0) continue;
+            if (score > bestScore) {
+              third = second; thirdScore = secondScore;
+              second = best; secondScore = bestScore;
+              best = r; bestScore = score;
+            } else if (score > secondScore) {
+              third = second; thirdScore = secondScore;
+              second = r; secondScore = score;
+            } else if (score > thirdScore) {
+              third = r; thirdScore = score;
+            }
+          }
+
+          if (best) {
+            const others = [];
+            if (second) others.push(second.disease);
+            if (third) others.push(third.disease);
             return {
-              disease: 'اشتباه إصابة تنفسية (تفريقي: ميكوبلازما / IB / نيوكاسل / إجهاد تهوية)',
-              prelim: 'اشتباه تنفسي — يحتاج فحصاً تشريحياً وتأكيداً بيطرياً',
-              meds: 'مقترح مبدئي للطبيب: موسع شعب / داعم مناعة، ولا يُصرف مضاد حيوي إلا بعد تأكيد عدوى بكتيرية',
-              active: 'مراجعة الطبيب البيطري (فحص MG/IB/E.coli قبل اختيار المادة الفعالة)',
-              note: 'تُحظر فلوروكينولونات مثل إنروفلوكساسين وكلورامفينيكول؛ راجع التهوية وسرعة الهواء أولاً.'
+              disease: best.disease,
+              differential: others.join(' • '),
+              prelim: best.prelim,
+              meds: best.meds,
+              active: best.active,
+              warn: best.warn
             };
           }
-          if (/دم|كوكسيديا|مخاطي|بني|أعور/.test(t)) {
-            return {
-              disease: 'اشتباه كوكسيديا (تفريقي: التهاب أمعاء نخرى / سالمونيلا)',
-              prelim: 'اشتباه كوكسيديا معوية/أعورية (غير مؤكد معملياً)',
-              meds: 'مقترح مبدئي للطبيب: مضاد كوكسيديا مناسب للعمر وفترة السحب + فيتامين K/A داعم',
-              active: 'يُحدد بعد فحص الفضلات/الأعورين (تولترازوريل أو أمبروليوم وفق النشرة)',
-              note: 'لا تخترع جرعات — التزم بنشرة الشركة وفترة السحب وجفاف الفرشة.'
-            };
-          }
-          if (/اسهال|إسهال|كلوستريديا|أصفر|أخضر|رغوي|علف غير مهضوم/.test(t)) {
-            return {
-              disease: 'اشتباه اضطراب معوي / التهاب أمعاء نخرى',
-              prelim: 'اشتباه معوي (كلوستريديا / سوء هضم / سموم فطرية)',
-              meds: 'مقترح مبدئي للطبيب: داعم معوي/بروبيوتيك + فحص مدى الحاجة لمضاد بكتيري متخصص',
-              active: 'يُحدد بعد التشريح البيطري (تجنب المضادات العشوائية)',
-              note: 'افحص جودة المياه والفرشة والعلف، وصوّر الفضلات والأمعاء.'
-            };
-          }
-          if (/كبد|كل[يى]|يوريك|نقرس|تضخم|صفار|استسقاء|بطن منتفخ/.test(t)) {
-            return {
-              disease: 'اشتباه إجهاد كبدي/كلوي أو سموم فطرية',
-              prelim: 'اشتباه خلل كبد/كلى/نقرس حشوي/سموم فطرية',
-              meds: 'مقترح مبدئي للطبيب: غسيل كلوي ومنشط كبد ومضاد سموم فطرية مرخص',
-              active: 'أوقف أي مضادات حيوية غير ضرورية فوراً لحماية الكلى',
-              note: 'تحقق من ملوحة المياه وجودة تخزين العلف ونسبة التهوية.'
-            };
-          }
-          if (/التواء|شلل|عصبي|رعش|عرج|نفوق مفاجئ|ورم مفاصل/.test(t)) {
-            return {
-              disease: 'اشتباه عصبي/حركي (تفريقي: نيوكاسل / التهاب مفاصل / نقص عناصر)',
-              prelim: 'اشتباه عصبي أو حركي — يتطلب تشريحاً فورياً وعزلاً',
-              meds: 'مقترح مبدئي للطبيب: فيتامينات داعمة للأعصاب/العظام وعزل الحالات المصابة',
-              active: 'لا يُوصى بمضاد حيوي قبل التشخيص البيطري المؤكد',
-              note: 'عند الاشتباه بمرض وبائي (نيوكاسل/إنفلونزا) اعزل العنبر وأبلغ الطبيب البيطري فوراً.'
-            };
-          }
-          return {
-            disease: 'حالة غير محددة — يتطلب فحصاً وتشريحاً إكلينيكياً',
-            prelim: 'أعراض عامة (عمر يوم ' + (age || '-') + ') — يُرجى استكمال الفحص التشريحي',
-            meds: 'لا يُقترح مضاد حيوي بدون تشخيص واضح — اكتفِ بالدعم الحيوي والفيتامينات لحين فحص الطبيب',
-            active: 'مراجعة الطبيب البيطري المشرف',
-            note: 'لتحليل الصور الحية بدقة أعلى، اربط رابط الخادم الوسيط الآمن (HTTPS) من تبويب الشات.'
-          };
+          return null;
         }
+
+        let lastAttachedImages = [];
+        function captureFilesBase64(fileList) {
+          if (!fileList || !fileList.length) return;
+          Array.from(fileList).slice(0, 3).forEach(function (file) {
+            if (!file.type || file.type.indexOf('image/') !== 0) return;
+            const reader = new FileReader();
+            reader.onload = function () {
+              if (typeof reader.result === 'string') {
+                lastAttachedImages.push({ mimeType: file.type, dataUrl: reader.result });
+                if (lastAttachedImages.length > 3) lastAttachedImages.shift();
+              }
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+        if (camInp) camInp.addEventListener('change', function () { captureFilesBase64(camInp.files); });
+        if (galInp) galInp.addEventListener('change', function () { captureFilesBase64(galInp.files); });
+
+        function setAutoField(id, value) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (!el.value.trim() || el.dataset.autofilled === '1') {
+            el.value = value;
+            el.dataset.autofilled = '1';
+          }
+        }
+        ['hr-disease', 'hr-prelim', 'hr-meds', 'hr-active'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('input', function () { el.dataset.autofilled = '0'; });
+        });
+
+        function applyLocalAutoDiagnosis(showToastMsg) {
+          const signs = ((document.getElementById('hr-signs') || {}).value || '').trim();
+          const necropsy = ((document.getElementById('hr-necropsy') || {}).value || '').trim();
+          const age = ((document.getElementById('hr-age') || {}).value || '').trim();
+          const resBox = document.getElementById('hr-ai-result-box');
+          const combined = (signs + ' ' + necropsy).trim();
+          if (!combined) {
+            if (resBox) resBox.style.display = 'none';
+            return;
+          }
+          const s = localAnalyzeSymptoms(combined, age);
+          if (!s) {
+            if (resBox) {
+              resBox.style.display = 'block';
+              resBox.innerHTML = 'اكتب عرضاً أو صفة تشريحية واضحة (مثل: عطس، كحة مدممة، إسهال دموي، التواء رقبة، عرج، جراب متضخم).';
+            }
+            return;
+          }
+          setAutoField('hr-disease', s.disease);
+          setAutoField('hr-prelim', s.prelim);
+          setAutoField('hr-meds', s.meds);
+          setAutoField('hr-active', s.active);
+
+          if (resBox) {
+            resBox.style.display = 'block';
+            resBox.innerHTML =
+              '<b>المرض المحتمل:</b> ' + hEsc(s.disease) +
+              (s.differential ? ('<br><b>تفريقي:</b> ' + hEsc(s.differential)) : '') +
+              '<br><b>الإجراء:</b> ' + hEsc(s.meds) +
+              (s.warn ? ('<br><b style="color:#b91c1c;">تنبيه:</b> ' + hEsc(s.warn)) : '');
+          }
+          if (showToastMsg) showToast('تم التشخيص التلقائي', 'success');
+        }
+
+        let autoDiagTimer = null;
+        ['hr-signs', 'hr-necropsy'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener('input', function () {
+            clearTimeout(autoDiagTimer);
+            autoDiagTimer = setTimeout(function () { applyLocalAutoDiagnosis(false); }, 100);
+          });
+        });
 
         const analyzeBtn = document.getElementById('btn-hr-analyze');
         if (analyzeBtn) analyzeBtn.addEventListener('click', async function () {
@@ -12906,12 +13108,11 @@
           const necropsy = ((document.getElementById('hr-necropsy') || {}).value || '').trim();
           const age = ((document.getElementById('hr-age') || {}).value || '').trim();
           const resBox = document.getElementById('hr-ai-result-box');
-          if (!signs && !necropsy) {
-            showToast('اكتب الأعراض الإكلينيكية أو نتائج التشريح أولاً', 'warning');
+          if (!signs && !necropsy && !lastAttachedImages.length) {
+            showToast('اكتب الأعراض الإكلينيكية أو ارفع صورة التشريح أولاً', 'warning');
             return;
           }
 
-          let suggestion = null;
           const proxyUrl = (state.setup && state.setup.aiProxyUrl) ? state.setup.aiProxyUrl.trim() : '';
           if (proxyUrl && /^https:\/\//i.test(proxyUrl)) {
             try {
@@ -12919,8 +13120,9 @@
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                  systemInstruction: 'أنت طبيب دواجن متخصص. بناءً على الأعراض ونتائج التشريح التالية اقترح: المرض المحتمل، التشخيص التفريقي، والأدوية/الإجراءات المرجعية بدون اختراع جرعات ومع ذكر التحذيرات وفترة السحب.',
-                  messages: [{ role: 'user', text: 'العمر: ' + (age || 'غير محدد') + ' يوم\nالأعراض: ' + signs + '\nالتشريح: ' + necropsy }]
+                  systemInstruction: 'أنت طبيب دواجن متخصص. بناءً على الأعراض ونتائج التشريح وصور التشريح المرفقة اقترح: المرض المحتمل، التشخيص التفريقي، والأدوية/الإجراءات المرجعية بدون اختراع جرعات ومع ذكر التحذيرات وفترة السحب.',
+                  messages: [{ role: 'user', text: 'العمر: ' + (age || 'غير محدد') + ' يوم\nالأعراض: ' + (signs || 'غير مكتوبة') + '\nالتشريح: ' + (necropsy || 'غير مكتوب') }],
+                  images: lastAttachedImages
                 })
               });
               if (r.ok) {
@@ -12928,35 +13130,16 @@
                 const reply = data.reply || data.text || data.answer || '';
                 if (reply && resBox) {
                   resBox.style.display = 'block';
-                  resBox.innerHTML = '<b>تحليل ذكاء اصطناعي (مبدئي — ليس تشخيصاً قطعياً):</b><br>' + hEsc(reply).replace(/\n/g, '<br>');
-                  const preInp = document.getElementById('hr-prelim');
-                  if (preInp && !preInp.value.trim()) preInp.value = reply.slice(0, 120);
-                  showToast('تم التحليل عبر الخادم الوسيط الآمن', 'success');
+                  resBox.innerHTML = '<b>تحليل ذكاء اصطناعي (نص + صورة — مبدئي وليس قطعياً):</b><br>' + hEsc(reply).replace(/\n/g, '<br>');
+                  setAutoField('hr-prelim', reply.slice(0, 120));
+                  showToast('تم تحليل الأعراض والصورة عبر الخادم الوسيط الآمن', 'success');
                   return;
                 }
               }
             } catch (e) {}
           }
 
-          suggestion = localAnalyzeSymptoms(signs + ' ' + necropsy, age);
-          const dInp = document.getElementById('hr-disease');
-          const pInp = document.getElementById('hr-prelim');
-          const mInp = document.getElementById('hr-meds');
-          const aInp = document.getElementById('hr-active');
-          if (dInp && !dInp.value.trim()) dInp.value = suggestion.disease;
-          if (pInp && !pInp.value.trim()) pInp.value = suggestion.prelim;
-          if (mInp && !mInp.value.trim()) mInp.value = suggestion.meds;
-          if (aInp && !aInp.value.trim()) aInp.value = suggestion.active;
-
-          if (resBox) {
-            resBox.style.display = 'block';
-            resBox.innerHTML =
-              '<b>نتيجة التحليل المبدئي (تلقائي — ليس تشخيصاً قطعياً):</b><br>' +
-              '• <b>المرض المحتمل:</b> ' + hEsc(suggestion.disease) + '<br>' +
-              '• <b>التوصية الدوائية المرجعية:</b> ' + hEsc(suggestion.meds) + '<br>' +
-              '• <b>تحذير مهم:</b> ' + hEsc(suggestion.note);
-          }
-          showToast('تمت تعبئة التشخيص المبدئي والأدوية المقترحة', 'success');
+          applyLocalAutoDiagnosis(true);
         });
 
         function collectCaseInfo() {
@@ -13040,6 +13223,9 @@
         });
       })();
 
+
+    })();
+    })();
 </script>
   <div class="hr-img-modal" id="hr-img-modal">
     <div class="hr-img-modal-inner">

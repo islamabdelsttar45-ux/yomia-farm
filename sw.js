@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yomia-tasmeen-v29';
+const CACHE_NAME = 'yomia-tasmeen-v33';
 const ASSETS = [
   './',
   './index.html',
