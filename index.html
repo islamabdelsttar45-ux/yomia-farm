@@ -2134,6 +2134,12 @@
   <main class="container">
     <!-- ==================== PAGE 0: SMART DASHBOARD ==================== -->
     <section id="page-dashboard" class="page active">
+      <div class="sync-bar no-print" id="html-share-bar-dashboard">
+        <div class="sync-bar-info">الرئيسية — تقرير انسيابي قابل للتمرير</div>
+        <div class="sync-bar-btns">
+          <button type="button" class="btn btn-primary btn-sm" data-html-share="dashboard">إرسال صفحة</button>
+        </div>
+      </div>
       <div class="dash-banner">
         <div class="dash-banner-top">
           <h2>لوحة التحكم الذكية</h2>
@@ -2254,8 +2260,21 @@
       </div>
 
       <div class="card">
-        <h2 class="card-title">تطور النفوق اليومي <span class="badge" id="dash-mort-badge">0 طائر</span></h2>
-        <canvas id="dash-chart-mort" class="dash-chart-canvas" width="800" height="230"></canvas>
+        <h2 class="card-title">النافق اليومي لكل عنبر <span class="badge" id="dash-mort-badge">0 طائر</span></h2>
+        <div id="dash-mort-filters" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+          <button type="button" class="btn btn-primary btn-sm" data-dmf="all" style="padding:4px 10px;font-size:0.74rem;">الكل</button>
+          <button type="button" class="btn btn-outline btn-sm" data-dmf="h1" style="padding:4px 10px;font-size:0.74rem;">ع1</button>
+          <button type="button" class="btn btn-outline btn-sm" data-dmf="h2" style="padding:4px 10px;font-size:0.74rem;">ع2</button>
+          <button type="button" class="btn btn-outline btn-sm" data-dmf="h3" style="padding:4px 10px;font-size:0.74rem;">ع3</button>
+          <button type="button" class="btn btn-outline btn-sm" data-dmf="h4" style="padding:4px 10px;font-size:0.74rem;">ع4</button>
+        </div>
+        <canvas id="dash-chart-mort" class="dash-chart-canvas" width="800" height="250"></canvas>
+        <div class="dash-legend">
+          <span><i class="dash-dot" style="background:#dc2626;"></i> ع1</span>
+          <span><i class="dash-dot" style="background:#2563eb;"></i> ع2</span>
+          <span><i class="dash-dot" style="background:#16a34a;"></i> ع3</span>
+          <span><i class="dash-dot" style="background:#d97706;"></i> ع4</span>
+        </div>
       </div>
 
       <div class="card">
@@ -2338,6 +2357,12 @@
 
     <!-- ==================== PAGE 1: SETUP ==================== -->
     <section id="page-setup" class="page">
+      <div class="sync-bar no-print" id="html-share-bar-setup">
+        <div class="sync-bar-info">الإعداد — بيانات الدورة والعنابر</div>
+        <div class="sync-bar-btns">
+          <button type="button" class="btn btn-primary btn-sm" data-html-share="setup">إرسال صفحة</button>
+        </div>
+      </div>
       <div class="card">
         <h2 class="card-title">
           إعداد الدورة
@@ -2505,6 +2530,12 @@
 
     <!-- ==================== PAGE 2: DAILY SHEET ==================== -->
     <section id="page-daily" class="page">
+      <div class="sync-bar no-print" id="html-share-bar-daily">
+        <div class="sync-bar-info">اليومية — بيانات اليوم الحالي</div>
+        <div class="sync-bar-btns">
+          <button type="button" class="btn btn-primary btn-sm" data-html-share="daily">إرسال صفحة</button>
+        </div>
+      </div>
       <div class="day-nav no-print">
         <button type="button" id="btn-prev-day" aria-label="اليوم السابق">&#8594;</button>
         <div class="day-center">
@@ -2758,6 +2789,12 @@
 
     <!-- ==================== PAGE 3: WEEKLY COBB 500 ==================== -->
     <section id="page-weekly" class="page">
+      <div class="sync-bar no-print" id="html-share-bar-weekly">
+        <div class="sync-bar-info">الوزن — مقارنة Cobb 500 والوزن</div>
+        <div class="sync-bar-btns">
+          <button type="button" class="btn btn-primary btn-sm" data-html-share="weekly">إرسال صفحة</button>
+        </div>
+      </div>
       <div class="card">
         <h2 class="card-title">
           الوزن الأسبوعي — كوب 500 (مختلط)
@@ -3871,6 +3908,12 @@
     </section>
 
     <section id="page-vet" class="page">
+      <div class="sync-bar no-print" id="html-share-bar-vet">
+        <div class="sync-bar-info">المساعد البيطري — المحادثة والتوصيات</div>
+        <div class="sync-bar-btns">
+          <button type="button" class="btn btn-primary btn-sm" data-html-share="vet">إرسال صفحة</button>
+        </div>
+      </div>
       <!-- === v21 Specialized Broiler Vet Assistant === -->
       <div class="card" id="vet-pro-card">
         <h2 class="card-title">
@@ -6568,7 +6611,11 @@
 
 
       // -------------------- Page: لوحة التحكم الذكية --------------------
+      window._dashMortFilter = window._dashMortFilter || 'all';
+      window._lastDashMortSeries = [];
       function drawDashMortChart(series) {
+        if (series) window._lastDashMortSeries = series;
+        const data = window._lastDashMortSeries || [];
         const canvas = document.getElementById('dash-chart-mort');
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
@@ -6576,14 +6623,38 @@
         ctx.clearRect(0, 0, W, H);
         ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
 
-        if (!series || series.length === 0) {
+        if (!data.length) {
           ctx.fillStyle = '#64748b'; ctx.textAlign = 'center'; ctx.font = '18px system-ui, sans-serif';
           ctx.fillText('لا توجد بيانات نفوق مسجلة بعد', W / 2, H / 2);
           return;
         }
-        const padL = 54, padR = 22, padT = 22, padB = 34;
+
+        const houseMeta = [
+          { key: 'h1', label: 'ع1', color: '#dc2626' },
+          { key: 'h2', label: 'ع2', color: '#2563eb' },
+          { key: 'h3', label: 'ع3', color: '#16a34a' },
+          { key: 'h4', label: 'ع4', color: '#d97706' }
+        ];
+        const filter = window._dashMortFilter || 'all';
+        const activeHouses = filter === 'all' ? houseMeta : houseMeta.filter(function (h) { return h.key === filter; });
+
+        const getVal = function (s, hk) {
+          if (s.mortH && typeof s.mortH[hk] !== 'undefined') return Number(s.mortH[hk]) || 0;
+          const d = (typeof state !== 'undefined' && state.days) ? state.days[s.day] : null;
+          if (d && d.mort && typeof d.mort[hk] !== 'undefined') return Number(d.mort[hk]) || 0;
+          return 0;
+        };
+
+        let maxVal = 5;
+        data.forEach(function (s) {
+          activeHouses.forEach(function (h) {
+            const v = getVal(s, h.key);
+            if (v > maxVal) maxVal = v;
+          });
+        });
+
+        const padL = 56, padR = 20, padT = 26, padB = 38;
         const plotW = W - padL - padR, plotH = H - padT - padB;
-        const maxVal = Math.max(5, ...series.map(function (s) { return s.mort || 0; }));
 
         ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
         for (let g = 0; g <= 4; g++) {
@@ -6593,21 +6664,39 @@
           ctx.fillText(Math.round(maxVal * (1 - g / 4)), padL - 8, gy + 4);
         }
 
-        const n = series.length;
+        const n = data.length;
+        const hCount = activeHouses.length;
         const slotW = plotW / Math.max(1, n);
-        const barW = Math.max(6, Math.min(28, slotW * 0.65));
-        series.forEach(function (s, i) {
-          const val = s.mort || 0;
-          const bh = (val / maxVal) * plotH;
-          const bx = padL + i * slotW + (slotW - barW) / 2;
-          const by = padT + plotH - bh;
-          ctx.fillStyle = val > 0 ? '#dc2626' : '#e2e8f0';
-          ctx.fillRect(bx, by, barW, Math.max(2, bh));
+        const groupW = slotW * 0.82;
+        const barGap = hCount > 1 ? 2 : 0;
+        const barW = Math.max(3, Math.min(26, (groupW - barGap * (hCount - 1)) / hCount));
+        const usedGroupW = barW * hCount + barGap * (hCount - 1);
+
+        data.forEach(function (s, i) {
+          const gx = padL + i * slotW + (slotW - usedGroupW) / 2;
+          activeHouses.forEach(function (h, hi) {
+            const val = getVal(s, h.key);
+            const bh = val > 0 ? Math.max(3, (val / maxVal) * plotH) : 2;
+            const bx = gx + hi * (barW + barGap);
+            const by = padT + plotH - bh;
+            ctx.fillStyle = val > 0 ? h.color : '#e2e8f0';
+            ctx.fillRect(bx, by, barW, bh);
+
+            if (val > 0 && (hCount === 1 || n <= 10)) {
+              ctx.fillStyle = '#0f172a'; ctx.textAlign = 'center';
+              ctx.font = hCount === 1 ? 'bold 11px system-ui, sans-serif' : '10px system-ui, sans-serif';
+              ctx.fillText(String(val), bx + barW / 2, by - 4);
+            }
+          });
+
           if (n <= 18 || i % Math.ceil(n / 12) === 0 || i === n - 1) {
             ctx.fillStyle = '#475569'; ctx.textAlign = 'center'; ctx.font = '11px system-ui, sans-serif';
-            ctx.fillText('ي' + s.day, bx + barW / 2, H - 12);
+            ctx.fillText('ي' + s.day, gx + usedGroupW / 2, H - 14);
           }
         });
+
+        ctx.fillStyle = '#64748b'; ctx.textAlign = 'left'; ctx.font = '11px system-ui, sans-serif';
+        ctx.fillText('عدد النافق', 8, 15);
       }
 
       function drawDashFeedChart(series) {
@@ -9359,6 +9448,7 @@
             dailySeries.push({
               day: day,
               mort: dMort,
+              mortH: { h1: m1, h2: m2, h3: m3, h4: m4, iso: mIso },
               feedConsKg: dayFeedCons,
               cumFeedKg: cumFeedRun,
               solarOut: sOut,
@@ -13226,6 +13316,196 @@
 
     })();
     })();
+
+      /* === v34 Per-House Mortality Filter & Scrollable HTML Page Sharing (All 10 Pages) === */
+      (function () {
+        const PAGE_TITLES = {
+          dashboard: 'الرئيسية — لوحة التحكم',
+          setup: 'إعداد الدورة والعنابر',
+          daily: 'يومية التسمين',
+          weekly: 'الوزن ومنحنى النمو',
+          accum: 'التراكمات وإدارة العلف',
+          meds: 'الأدوية وحاسبة الجرعات',
+          health: 'السجل الصحي والتشخيص',
+          env: 'البيئة والتهوية',
+          summary: 'الملخص والتقارير المالية',
+          vet: 'المساعد البيطري'
+        };
+
+        function escHtml(s) {
+          return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function buildScrollablePageHtml(key) {
+          const section = document.getElementById('page-' + key);
+          if (!section) return null;
+
+          const clone = section.cloneNode(true);
+
+          // Convert live canvases from original section to embedded crisp PNG images in clone
+          const origCanvases = section.querySelectorAll('canvas');
+          const cloneCanvases = clone.querySelectorAll('canvas');
+          origCanvases.forEach(function (oc, idx) {
+            const cc = cloneCanvases[idx];
+            if (!cc) return;
+            try {
+              const dataUrl = oc.toDataURL('image/png');
+              if (dataUrl && dataUrl.length > 100) {
+                const img = document.createElement('img');
+                img.src = dataUrl;
+                img.alt = 'رسم بياني';
+                img.style.cssText = 'width:100%;max-width:100%;height:auto;display:block;border-radius:10px;border:1px solid #e2e8f0;background:#fff;margin:6px 0;';
+                cc.parentNode.replaceChild(img, cc);
+              }
+            } catch (e) {}
+          });
+
+          // Replace form controls with clean readable static values
+          const origFields = section.querySelectorAll('input, select, textarea');
+          const cloneFields = clone.querySelectorAll('input, select, textarea');
+          origFields.forEach(function (of, idx) {
+            const cf = cloneFields[idx];
+            if (!cf || !cf.parentNode) return;
+            const tag = of.tagName.toLowerCase();
+            const type = (of.type || '').toLowerCase();
+            if (type === 'file' || type === 'hidden') {
+              cf.parentNode.removeChild(cf);
+              return;
+            }
+            let val = '';
+            if (type === 'checkbox' || type === 'radio') {
+              val = of.checked ? '✓ نعم' : '—';
+            } else if (tag === 'select') {
+              const opt = of.options && of.options[of.selectedIndex];
+              val = opt ? opt.textContent.trim() : (of.value || '—');
+            } else {
+              val = (of.value || '').trim() || '—';
+            }
+            const span = document.createElement('div');
+            span.className = 'exp-val';
+            span.textContent = val;
+            cf.parentNode.replaceChild(span, cf);
+          });
+
+          // Remove non-content interactive controls & toolbars
+          clone.querySelectorAll('.no-print, .sync-bar, button, #dash-mort-filters').forEach(function (el) {
+            if (el && el.parentNode) el.parentNode.removeChild(el);
+          });
+
+          // Remove empty/hidden elements
+          clone.querySelectorAll('[style*="display:none"], [style*="display: none"]').forEach(function (el) {
+            if (el && el.parentNode) el.parentNode.removeChild(el);
+          });
+
+          const farmName = (typeof state !== 'undefined' && state.setup && state.setup.farmName)
+            ? state.setup.farmName : 'مزرعة تسمين';
+          const title = PAGE_TITLES[key] || key;
+          const nowDate = new Date().toISOString().slice(0, 10);
+
+          const html = '<!DOCTYPE html><html lang="ar" dir="rtl"><head>' +
+            '<meta charset="UTF-8">' +
+            '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+            '<title>' + escHtml(title + ' — ' + farmName) + '</title>' +
+            '<style>' +
+            '*{box-sizing:border-box}body{margin:0;padding:0;background:#f4f7f5;color:#0f172a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}' +
+            '.exp-head{position:sticky;top:0;z-index:10;background:#0f6b47;color:#fff;padding:12px 14px;box-shadow:0 2px 10px rgba(0,0,0,.12)}' +
+            '.exp-head h1{margin:0;font-size:1.05rem}.exp-head p{margin:3px 0 0;font-size:0.78rem;opacity:.9}' +
+            '.exp-wrap{max-width:860px;margin:0 auto;padding:12px 10px 36px}' +
+            '.card,.sync-auto-card{background:#fff;border:1px solid #d9e5de;border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:0 1px 4px rgba(15,23,42,.04);overflow-x:auto}' +
+            '.card-title,h2,h3{margin:0 0 8px;color:#0f6b47;font-size:0.95rem}' +
+            '.badge{display:inline-block;background:#e6f4ee;color:#0f6b47;border-radius:999px;padding:2px 8px;font-size:0.72rem;font-weight:700;margin-right:4px}' +
+            '.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}' +
+            '.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}' +
+            '.kpi-grid,.dash-kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}' +
+            '.kpi,.dk-card,.ai-house-pill{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px}' +
+            '.dk-label{font-size:0.72rem;color:#475569}.dk-val{font-size:1.02rem;font-weight:800;color:#0f172a;margin:2px 0}.dk-sub{font-size:0.68rem;color:#64748b}' +
+            'table{width:100%;border-collapse:collapse;font-size:0.78rem;min-width:340px}' +
+            'th,td{border:1px solid #dce6e0;padding:6px 7px;text-align:center;vertical-align:middle}' +
+            'th{background:#0f6b47;color:#fff;font-weight:700;white-space:nowrap}' +
+            'tr:nth-child(even) td{background:#f8fbf9}' +
+            'label{display:block;font-size:0.74rem;color:#475569;margin-bottom:2px;font-weight:600}' +
+            '.exp-val{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px;font-size:0.84rem;font-weight:600;color:#0f172a;word-break:break-word;white-space:pre-wrap}' +
+            '.dash-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:0.74rem;color:#334155;margin-top:6px}' +
+            '.dash-dot{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:middle;margin-left:4px}' +
+            'img{max-width:100%;height:auto;border-radius:10px}' +
+            '.exp-foot{text-align:center;color:#64748b;font-size:0.72rem;padding:12px 0}' +
+            '@media (max-width:480px){.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}' +
+            '</style></head><body>' +
+            '<div class="exp-head"><h1>' + escHtml(title) + '</h1><p>' + escHtml(farmName) + ' • تاريخ التقرير: ' + escHtml(nowDate) + ' • اسحب لأعلى ولأسفل لعرض كل البيانات</p></div>' +
+            '<div class="exp-wrap">' + clone.innerHTML +
+            '<div class="exp-foot">تم التصدير من تطبيق يومية تسمين (صفحة انسيابية تفاعلية تعمل بدون إنترنت)</div>' +
+            '</div></body></html>';
+
+          return { html: html, fileName: 'yomia-' + key + '-' + nowDate + '.html', title: title + ' — ' + farmName };
+        }
+
+        async function shareScrollablePageHtml(key) {
+          const pkg = buildScrollablePageHtml(key);
+          if (!pkg) return;
+          const blob = new Blob([pkg.html], { type: 'text/html;charset=utf-8' });
+          try {
+            if (navigator.share && typeof File === 'function') {
+              const file = new File([blob], pkg.fileName, { type: 'text/html' });
+              if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+                await navigator.share({ title: pkg.title, files: [file] });
+                showToast('تم فتح مشاركة الصفحة الانسيابية', 'success');
+                return;
+              }
+            }
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+          // Fallback: direct download of standalone scrollable HTML file
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = pkg.fileName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+          showToast('تم تحميل الصفحة الانسيابية (.html) — جاهزة للإرسال', 'success');
+        }
+
+        window.shareScrollablePageHtml = shareScrollablePageHtml;
+
+        // Wire new "إرسال صفحة" buttons on the 5 pages
+        document.querySelectorAll('button[data-html-share]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            shareScrollablePageHtml(btn.getAttribute('data-html-share'));
+          });
+        });
+
+        // Upgrade existing "إرسال" buttons in the 5 sync-bar pages to send scrollable HTML instead of PNG screenshot
+        document.querySelectorAll('button[data-sync-share]').forEach(function (btn) {
+          const key = btn.getAttribute('data-sync-share');
+          const cloneBtn = btn.cloneNode(true);
+          cloneBtn.textContent = 'إرسال صفحة';
+          cloneBtn.addEventListener('click', function () {
+            shareScrollablePageHtml(key);
+          });
+          if (btn.parentNode) btn.parentNode.replaceChild(cloneBtn, btn);
+        });
+
+        // Wire per-house mortality chart filter pills
+        document.querySelectorAll('#dash-mort-filters button[data-dmf]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const val = btn.getAttribute('data-dmf') || 'all';
+            window._dashMortFilter = val;
+            document.querySelectorAll('#dash-mort-filters button[data-dmf]').forEach(function (b) {
+              if (b.getAttribute('data-dmf') === val) {
+                b.classList.remove('btn-outline'); b.classList.add('btn-primary');
+              } else {
+                b.classList.remove('btn-primary'); b.classList.add('btn-outline');
+              }
+            });
+            if (typeof drawDashMortChart === 'function') drawDashMortChart();
+          });
+        });
+      })();
+
 </script>
   <div class="hr-img-modal" id="hr-img-modal">
     <div class="hr-img-modal-inner">
